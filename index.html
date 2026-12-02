@@ -213,6 +213,16 @@ td.amt{color:var(--primary);font-weight:600}
 }
 /* 휴대폰 주문 카드 */
 .ocards{display:flex;flex-direction:column}
+tr.grp td{padding:4px 10px 8px!important;border-bottom:2px solid color-mix(in srgb,var(--primary) 35%,var(--border))!important;background:color-mix(in srgb,var(--primary) 6%,transparent)}
+.grpin,.ogrp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.ogrp{padding:6px 12px 10px;border-bottom:2px solid color-mix(in srgb,var(--primary) 35%,var(--border));background:color-mix(in srgb,var(--primary) 6%,transparent)}
+.gname{font-weight:700}.gsum{color:var(--muted)}.gsum b{color:var(--text)}.gpm{display:flex;gap:4px;margin-left:auto}
+.pmb{font:inherit;font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;white-space:nowrap}
+.pmb.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}.pmb.cp{border-color:var(--primary);color:var(--primary)}
+/* 화면 밖 칸은 그리지 않아 스크롤·클릭이 가벼워요 */
+#tableWrap tbody tr{content-visibility:auto;contain-intrinsic-size:auto 44px}
+.ocard{content-visibility:auto;contain-intrinsic-size:auto 96px}
+#panels3>section,#panels3 .stack>section,#panels2>section,#productPanel,#topPanels>section,#chartPanel,#costPanel,#statement{content-visibility:auto;contain-intrinsic-size:auto 420px}
 .ocard{padding:12px;border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent);display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center}
 .ocard.sel{background:color-mix(in srgb,var(--primary) 10%,transparent)}
 .ocard .who{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:baseline;min-width:0}
@@ -414,8 +424,9 @@ html.pc-only header,html.pc-only #app{display:none!important}
 
   <div class="g2" id="panels3"></div>
   <div class="g2" id="panels2"></div>
-  <div class="g2" id="panels4"></div>
   <section class="card pad" id="productPanel"></section>
+  <div class="g2" id="topPanels"></div>
+  <section class="card pad chart" id="chartPanel"></section>
   <section class="card pad" id="costPanel">
     <div class="row between"><h2 class="ttl">🏷 상품 원가표 <span class="muted" style="font-size:11.5px;font-weight:400">등록하면 순이익이 더 정확해져요</span></h2>
       <div class="row" style="gap:6px"><button class="btn sm w" id="bCostImport" type="button"><span class="always" style="display:inline">📥 엑셀로 올리기</span></button><button class="btn sm" id="bCostExport" type="button"><span class="always" style="display:inline">⬇ 엑셀 양식·받기</span></button></div></div>
@@ -427,8 +438,6 @@ html.pc-only header,html.pc-only #app{display:none!important}
     <div id="costMissing"></div>
     <div id="costList"></div>
   </section>
-  <section class="card pad chart" id="chartPanel"></section>
-  <div class="g2" id="topPanels"></div>
 </main>
 <footer class="pvfoot"><a href="https://hye-market.github.io/live/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></footer>
 </div>
@@ -442,22 +451,27 @@ html.pc-only header,html.pc-only #app{display:none!important}
 /* ───────── helpers ───────── */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const won = (n) => (n == null || isNaN(n) ? 0 : Number(n)).toLocaleString("ko-KR") + "원";
+// 금액 표시 — 정수는 빠른 방법으로(화면 그릴 때 수천 번 불려요)
+let NF; try { NF = new Intl.NumberFormat("ko-KR"); } catch { NF = null; }
+const won = (n) => { const v = n == null || isNaN(n) ? 0 : Number(n); if (Number.isInteger(v) && Math.abs(v) < 1e15) return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원"; return (NF ? NF.format(v) : v.toLocaleString("ko-KR")) + "원"; };
 const pad = (n) => String(n).padStart(2, "0");
 const toShort = (d) => `${String(d.getFullYear()).slice(2)}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const toFull = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const shortToFull = (s) => { const p = String(s).split("-"); return p.length === 3 ? `20${p[0]}-${p[1]}-${p[2]}` : ""; };
 const fullToShort = (s) => s ? s.slice(2) : "";
 let collator; try { collator = new Intl.Collator("ko"); } catch { collator = null; }
-const cmp = (a, b) => collator ? collator.compare(a || "", b || "") : String(a || "").localeCompare(String(b || ""));
+const cmp = (a, b) => a === b ? 0 : collator ? collator.compare(a || "", b || "") : String(a || "").localeCompare(String(b || ""));
 const amt = (o) => (Number(o.quantity) || 0) * (Number(o.unitPrice) || 0);
 // 자동 택배비 줄 / 할인·쿠폰 줄 (마이너스 금액) = "부속 줄"
 const SHIP_NAME = "🚚 택배비";
 const isAutoShip = (o) => o.productNumber === SHIP_NAME;
 const isDiscount = (o) => Number(o.unitPrice) < 0;
 const isExtra = (o) => isAutoShip(o) || isDiscount(o);
-const monthOf = (short) => { const p = String(short).split("-"); return p.length >= 2 ? `${p[0]}-${p[1]}` : ""; };
-const isCurrentMonth = (short) => { const p = String(short).split("-"); if (p.length !== 3) return false; const n = new Date(); return 2000 + Number(p[0]) === n.getFullYear() && Number(p[1]) - 1 === n.getMonth(); };
+const xr = (o) => (isAutoShip(o) ? 2 : isDiscount(o) ? 1 : 0); // 고객 묶음 안에서 상품 → 할인 → 택배비 순서
+const monthOf = (short) => { const s = String(short); if (s.length >= 5 && s[2] === "-") return s.slice(0, 5); const p = s.split("-"); return p.length >= 2 ? `${p[0]}-${p[1]}` : ""; };
+// 이번 달 "yy-mm-" — 1분마다만 새로 계산해요
+const CM = { t: 0, p: "" };
+const isCurrentMonth = (short) => { const now = Date.now(); if (now - CM.t > 60000) { CM.t = now; CM.p = toShort(new Date()).slice(0, 6); } const s = String(short); return s.length === 8 && s.startsWith(CM.p); };
 const curMonthKey = () => { const n = new Date(); return `${n.getFullYear()}-${pad(n.getMonth() + 1)}`; };
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -473,7 +487,7 @@ const INKS = { gold: "#1a1306", pink: "#2a0612", mint: "#03201a", blue: "#ffffff
 const DEFAULT_ORDER_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문 내역이에요.\n\n{내역}\n\n총 주문 {금액}\n{입금상태}";
 const DEFAULT_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문하신 내역이에요.\n{내역}\n\n📦 상품 금액: {상품금액}\n🚚 배송비: {택배비} {무배기준}\n💰 입금액: {금액}\n{계좌}\n{결제링크}\n{카드링크}\n\n입금 부탁드려요 🙏";
 const DEFAULT_YEAR_TEMPLATE = "{고객}님 안녕하세요.\n거파금액이 확인되어 앞으로 거래가 제한됨을 알려드립니다.\n\n{내역}\n\n거파금액 합계: {금액}\n{계좌}";
-const DEFAULT_CONFIG = { storeName: "", color: "gold", profitRate: 20, vipLine: 500000, vipAuto: true, vipNames: [], yearHide: {}, cardFee: 0, payLink: "", cardLink: "", payLinkOn: true, cardLinkOn: true, keepNames: [], avoidNames: [], shipMode: {}, jejuCharge: 7000, jejuFreeCharge: 0, shipFee: 0, packFee: 0, shipAuto: false, shipCharge: 4000, shipFreeLine: 100000, bank: "", account: "", holder: "", template: DEFAULT_TEMPLATE, templateYear: DEFAULT_YEAR_TEMPLATE, templateOrder: DEFAULT_ORDER_TEMPLATE };
+const DEFAULT_CONFIG = { storeName: "", color: "gold", profitRate: 20, vipLine: 500000, vipAuto: true, vipNames: [], yearHide: {}, cardFee: 0, payLink: "", cardLink: "", payLinkOn: true, cardLinkOn: true, keepNames: [], avoidNames: [], shipMode: {}, payMethod: {}, jejuCharge: 7000, jejuFreeCharge: 0, shipFee: 0, packFee: 0, shipAuto: false, shipCharge: 4000, shipFreeLine: 100000, bank: "", account: "", holder: "", template: DEFAULT_TEMPLATE, templateYear: DEFAULT_YEAR_TEMPLATE, templateOrder: DEFAULT_ORDER_TEMPLATE };
 
 /* ───────── state ───────── */
 const S = {
@@ -753,7 +767,7 @@ function derive() {
   else if (S.payFilter === "paid") filtered = filtered.filter((x) => x.isPaid && !x.isCard);
   else if (S.payFilter === "card") filtered = filtered.filter((x) => x.isCard);
   else if (S.payFilter === "keep") filtered = filtered.filter((x) => isKeep(x.customerName));
-  const sorted = [...filtered].sort((a, b) => cmp(a.customerName, b.customerName) || cmp(a.date, b.date) || (a.createdAt || 0) - (b.createdAt || 0));
+  const sorted = [...filtered].sort((a, b) => cmp(a.customerName, b.customerName) || cmp(a.date, b.date) || xr(a) - xr(b) || (a.createdAt || 0) - (b.createdAt || 0));
   return {
     daily, monthly, sorted, rate, profitInfo,
     metrics: { dTotal, dPaid, dUnpaid: dTotal - dPaid, mTotal, mPaid, mProfit },
@@ -772,6 +786,7 @@ const vip = (t, name) => (isVipPick(name) ? "💎 VIP" : (S.config.vipAuto !== f
 const isKeep = (name) => !!name && ((S.config.keepNames || []).includes(name) || PCL.keepOf(name));
 const isAvoid = (name) => !!name && (S.config.avoidNames || []).includes(name);
 const custAddr = (name) => ((S.customers[name] && S.customers[name].address) || "") + " " + PCL.addrOf(name);
+const payMethodOf = (name) => (S.config.payMethod || {})[name] || ""; // "" = 둘 다, "pay" = 계좌이체, "card" = 카드
 const shipModeOf = (name) => (S.config.shipMode || {})[name] || "auto";
 const isJeju = (name) => { const m = shipModeOf(name); return m === "jeju" || (m === "auto" && PCL.isRemote(custAddr(name))); };
 const tagsOf = (name) => `${isAvoid(name) ? ' <span class="ctag avoid" title="기피 고객">🚫기피</span>' : ""}${isKeep(name) ? ' <span class="ctag keep" title="킵 고객">🔖킵</span>' : ""}`;
@@ -812,7 +827,7 @@ function renderNow() {
   document.body.classList.toggle("ro", !S.canWrite);
   renderMetrics(D); renderFormMeta(); renderMemo(); renderFilters(D); renderTable(D);
   refreshCustList();
-  renderStatement(); renderPanels(D); renderFlagPanels(); renderProducts(D); renderCosts(D); renderChart(); renderTop(D);
+  renderStatement(); renderPanels(D); renderProducts(D); renderCosts(D); renderChart(); renderTop(D);
 }
 function renderMetrics(D) {
   const m = D.metrics;
@@ -875,6 +890,18 @@ function renderTable(D) {
   const mobile = window.matchMedia("(max-width:700px)").matches;
   // 한 번에 300건까지만 그려요 (더 보기로 300건씩 추가) — 전체 날짜 보기에서도 버벅이지 않게
   const limit = S.tableLimit || TABLE_PAGE; const list = D.sorted.slice(0, limit); const rest = D.sorted.length - list.length;
+  // 고객(날짜) 묶음 합계 — 한 번만 훑어요
+  const gsum = new Map(); for (const o of (S.showAll ? S.orders : D.daily)) { const k = o.date + "\u0001" + o.customerName; const g = gsum.get(k) || (gsum.set(k, { t: 0, p: 0, card: false }), gsum.get(k)); const a = amt(o); g.t += a; if (o.isPaid || o.isCard) g.p += a; if (o.isCard) g.card = true; }
+  const gc = wrap.__gc || (wrap.__gc = new Map()); if (gc.size > 3000) gc.clear();
+  const grpRow = (o) => {
+    const g = gsum.get(o.date + "\u0001" + o.customerName) || { t: 0, p: 0 }; const m = payMethodOf(o.customerName);
+    const gk = [HTML_V, mobile ? 1 : 0, o.date, o.customerName, g.t, g.p, g.card ? 1 : 0, m].join("\u0001"); const hit = gc.get(gk); if (hit) return hit;
+    const left = g.t - g.p; const nm = esc(o.customerName), dt = esc(o.date);
+    const st = left <= 0 ? `<span class="c-success">✔ ${g.card ? "카드결제" : "입금"} 완료</span>` : g.p > 0 ? `남음 <b class="c-danger">${won(left)}</b>` : `<span class="c-danger">미입금</span>`;
+    const inner = `<span class="gname">${nm}</span><span class="gsum">합계 <b>${won(g.t)}</b> · ${st}</span><span class="gpm"><button type="button" class="pmb${m === "pay" ? " on" : ""}" data-act="pm" data-m="pay" data-name="${nm}" title="계좌이체 손님 — 송금 링크와 계좌로 안내">💸 계좌</button><button type="button" class="pmb${m === "card" ? " on" : ""}" data-act="pm" data-m="card" data-name="${nm}" title="카드 손님 — 카드결제 링크로 안내">💳 카드</button><button type="button" class="pmb cp" data-act="grpcopy" data-name="${nm}" data-date="${dt}" title="이 고객 주문내역 안내 복사">💬 안내</button></span>`;
+    const html = mobile ? `<div class="ogrp">${inner}</div>` : `<tr class="grp"><td colspan="11"><div class="grpin">${inner}</div></td></tr>`; gc.set(gk, html); return html;
+  };
+  const withGroups = (rows) => { if (S.editingId) return rows; const out = []; for (let i = 0; i < list.length; i++) { out.push(rows[i]); const o = list[i], n = list[i + 1]; if (!n || n.customerName !== o.customerName || n.date !== o.date) out.push(grpRow(o)); } return out; };
   const moreBtn = rest > 0 ? `<button class="more" data-act="tmore" style="width:100%">▼ ${Math.min(rest, TABLE_PAGE)}건 더 보기 (남은 ${rest.toLocaleString()}건)</button>` : "";
   let head, foot, rows;
   if (mobile) {
@@ -893,7 +920,7 @@ function renderTable(D) {
           ${isAutoShip(o) ? `<button class="ib w" data-act="shipdel" data-id="${id}" title="이 고객 택배비 빼기" style="margin-left:auto;color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>` : ""}<button class="ib w" data-act="medit" data-id="${id}" title="수정" ${isAutoShip(o) ? "" : 'style="margin-left:auto"'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
         </div></div>`;
     }));
-    if (!list.length) rows = [`<div class="empty">주문이 없습니다</div>`];
+    if (!list.length) rows = [`<div class="empty">주문이 없습니다</div>`]; else rows = withGroups(rows);
   } else {
     head = `<table><thead><tr><th class="c" style="width:38px"><input type="checkbox" data-act="selall" ${allSel ? "checked" : ""} title="보이는 주문 전체 선택"></th><th>날짜</th><th>고객명</th><th>상품/품목</th><th>사이즈</th><th class="r">수량</th><th class="r">단가</th><th class="r">합계</th><th class="c">입금</th><th class="c">카드</th><th class="c">수정</th></tr></thead><tbody>`;
     foot = "</tbody></table>" + moreBtn;
@@ -909,7 +936,7 @@ function renderTable(D) {
       return `<tr>${chk}<td>${esc(o.date)}</td><td style="font-weight:600"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(o.customerName)}">${esc(o.customerName)}</button>${tagsOf(o.customerName)}</td><td>${esc(o.productNumber)}</td><td>${esc(o.size)}</td><td class="r">${esc(o.quantity)}</td><td class="r">${o.unitPrice ? won(o.unitPrice) : ""}</td><td class="r amt" ${a < 0 ? 'style="color:var(--danger)"' : ""}>${a ? won(a) : ""}</td>${pay}<td class="c" style="white-space:nowrap">${isAutoShip(o) ? `<button class="ib w" data-act="shipdel" data-id="${id}" title="이 고객 택배비 빼기 (휴지통으로)" style="color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>` : ""}<button class="ib w" data-act="edit" data-id="${id}" title="수정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></td></tr>`;
     }
     }));
-    if (!list.length) rows = [`<tr><td colspan="11" class="empty">주문이 없습니다</td></tr>`];
+    if (!list.length) rows = [`<tr><td colspan="11" class="empty">주문이 없습니다</td></tr>`]; else rows = withGroups(rows);
   }
   // 틀(제목줄·더보기)이 같고 줄 수가 같으면 바뀐 줄만 바꿔 끼워요
   const frame = HTML_V + "|" + head + "|" + foot;
@@ -984,16 +1011,19 @@ async function loadYearUnpaid() {
 function renderPanels(D) {
   const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
   if (S.yearUnpaid && S.yearUnpaid.yy !== yy && !S.yearUnpaidLoading) { S.yearUnpaidLoading = true; loadYearUnpaid().finally(() => { S.yearUnpaidLoading = false; }); }
-  setHTML($("#panels3"), panelBuyPaid(D) + `<div class="stack">`
+  setHTML($("#panels3"), panelBuyPaid(D) + `<div class="stack">` + flagPanelsHTML()
     + panel("unpaid", `⚠ ${S.showAll ? "전체" : "당일"} 고객별 미입금 <span class='muted' style='font-size:11px;font-weight:400'>📋 = 입금 안내 복사</span>`, D.unpaidCust, { copy: true })
     + panel("yearunpaid", `📌 고객별 누적 미입금 <span class='muted' style='font-size:11px;font-weight:400'>20${yy}년 전체</span>`, yearUnpaidRows(), { excel: `누적_미입금_20${yy}년`, copyYear: true })
     + `</div>`);
   setHTML($("#panels2"), panel("monthly", "📆 월 누적 합계", D.monthlyCust, { grade: true, excel: "월_누적_합계" }) + panel("grand", "👥 고객별 총 누적 합계", D.grandCust, { grade: true, excel: "고객별_총_누적_합계" }));
 }
 // 🔖 킵 고객 · 🚫 기피 고객 따로 보기
-function renderFlagPanels() {
-  const names = [...new Set([...(S.config.keepNames || []), ...S.orders.map((o) => o.customerName).filter((n) => PCL.keepOf(n))])].sort(cmp);
-  const rowsK = names.map((n) => { const mine = S.orders.filter((o) => o.customerName === n); const un = mine.filter((o) => !o.isPaid && !o.isCard); return { n, cnt: un.filter((o) => !isExtra(o)).length, sum: un.reduce((s, o) => s + amt(o), 0), last: mine.map((o) => o.date).sort().pop() || "" }; });
+function flagPanelsHTML() {
+  // 주문을 한 번만 훑어서 킵 고객별 보관 건수·금액을 모아요
+  const by = new Map(); const keepCfg = new Set(S.config.keepNames || []);
+  for (const o of S.orders) { const n = o.customerName; if (!keepCfg.has(n) && !PCL.keepOf(n)) continue; const r = by.get(n) || (by.set(n, { n, cnt: 0, sum: 0, last: "" }), by.get(n)); if (o.date > r.last) r.last = o.date; if (!o.isPaid && !o.isCard) { r.sum += amt(o); if (!isExtra(o)) r.cnt++; } }
+  keepCfg.forEach((n) => { if (!by.has(n)) by.set(n, { n, cnt: 0, sum: 0, last: "" }); });
+  const rowsK = [...by.values()].sort((a, b) => cmp(a.n, b.n)); const names = rowsK.map((r) => r.n);
   let h = `<section class="card pad"><div class="row between"><h2 class="ttl">🔖 킵 고객 <span class="muted" style="font-size:12px;font-weight:400">${names.length}명</span></h2>${names.length ? `<button class="btn sm" data-act="keepview"><span class="always" style="display:inline">📋 킵 주문만 보기</span></button>` : ""}</div>`;
   h += names.length ? `<div class="list">${rowsK.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.n)}">${esc(r.n)}</button>${r.last ? ` <small class="muted">마지막 ${esc(r.last)}</small>` : ""}</span></div><span class="row" style="gap:6px;flex-wrap:nowrap"><span style="text-align:right;line-height:1.3;font-size:12px">${r.cnt ? `보관 <b>${r.cnt}건</b><br><b class="c-danger">${won(r.sum)}</b>` : `<span class="muted">보관 주문 없음</span>`}</span>${(S.config.keepNames || []).includes(r.n) ? `<button class="btn sm" data-act="keepoff" data-name="${esc(r.n)}" title="킵 풀기"><span class="always" style="display:inline">풀기</span></button>` : ""}</span></div>`).join("")}</div>`
     : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">고객 이름을 눌러 「🔖 킵 고객」을 체크하면 여기에 모여요. 택배 주소록에서 킵으로 한 고객도 함께 보여요.</p>`;
@@ -1002,7 +1032,7 @@ function renderFlagPanels() {
   h += `<section class="card pad"><h2 class="ttl">🚫 기피 고객 <span class="muted" style="font-size:12px;font-weight:400">${av.length}명</span></h2>`;
   h += av.length ? `<div class="list">${av.map((n, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(n)}">${esc(n)}</button></span></div><button class="btn sm" data-act="avoidoff" data-name="${esc(n)}"><span class="always" style="display:inline">풀기</span></button></div>`).join("")}</div>`
     : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">고객 이름을 눌러 「🚫 기피 고객」을 체크하면 여기에 모이고, 그 이름으로 주문을 넣을 때 경고가 떠요.</p>`;
-  setHTML($("#panels4"), h + `</section>`);
+  return h + `</section>`;
 }
 // 📈 이번 달 단골 TOP 5 · 많이 팔린 상품 TOP 10
 function renderTop(D) {
@@ -1113,15 +1143,15 @@ function fillTpl(tpl, v) {
   const ship = list.filter(isAutoShip).reduce((s, o) => s + amt(o), 0);
   const goods = list.filter((o) => !isAutoShip(o)).reduce((s, o) => s + amt(o), 0);
   const pay = v.pay != null ? v.pay : v.total;
-  const pl = c.payLinkOn !== false ? payLinkLine("pay", c.payLink, pay) : "", cl = c.cardLinkOn !== false ? payLinkLine("card", c.cardLink, pay) : "";
+  const pl = c.payLinkOn !== false && v.method !== "card" ? payLinkLine("pay", c.payLink, pay) : "", cl = c.cardLinkOn !== false && v.method !== "pay" ? payLinkLine("card", c.cardLink, pay) : "";
   let t = String(tpl);
   if (pl && !t.includes("{결제링크}")) t += "\n\n{결제링크}";
   if (cl && !t.includes("{카드링크}")) t += (t.includes("{결제링크}") ? "\n" : "\n\n") + "{카드링크}";
   const map = { "{고객}": v.name, "{날짜}": v.date, "{내역}": v.items, "{금액}": won(v.total), "{입금상태}": v.st || "", "{계좌}": v.acc,
     "{상품금액}": won(goods), "{택배비}": ship > 0 ? won(ship) : "무료", "{무배기준}": c.shipAuto && c.shipFreeLine ? `(${won(c.shipFreeLine)} 초과 무료배송)` : "", "{결제링크}": pl, "{카드링크}": cl };
   const lines = t.split("\n").filter((ln) => !((ln.includes("{결제링크}") && !pl) || (ln.includes("{카드링크}") && !cl) || (ln.includes("{무배기준}") && !map["{무배기준}"] && ln.replace("{무배기준}", "").trim() === "")));
-  t = lines.join("\n");
-  for (const [k, val] of Object.entries(map)) t = t.replaceAll(k, val);
+  // 값이 비어 버린 칸만 있던 줄(예: 카드 손님의 {계좌})은 통째로 빼요
+  t = lines.map((ln) => { let x = ln; for (const [k, val] of Object.entries(map)) x = x.replaceAll(k, val); return /\{[^}]+\}/.test(ln) && !x.trim() ? null : x; }).filter((x) => x !== null).join("\n");
   return t.split("\n").map((x) => x.replace(/\s+$/, "")).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 function copyText(text, okMsg) {
@@ -1129,23 +1159,27 @@ function copyText(text, okMsg) {
   try { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast(okMsg)).catch(fallback); } catch { fallback(); }
 }
 function unpaidText(name) {
-  const list = (S.showAll ? S.orders : S.orders.filter((o) => o.date === S.dateFilter)).filter((o) => o.customerName === name && !o.isPaid && !o.isCard).sort((a, b) => cmp(a.date, b.date));
+  const list = (S.showAll ? S.orders : S.orders.filter((o) => o.date === S.dateFilter)).filter((o) => o.customerName === name && !o.isPaid && !o.isCard).sort((a, b) => cmp(a.date, b.date) || xr(a) - xr(b) || (a.createdAt || 0) - (b.createdAt || 0));
   const total = list.reduce((s, o) => s + amt(o), 0);
   const items = list.map((o) => `· ${S.showAll ? o.date + " " : ""}${o.productNumber || "상품"}${o.size ? " / " + o.size : ""} ×${o.quantity} = ${won(amt(o))}`).join("\n");
-  const acc = accountLine() || "(계좌는 설정에서 입력해 주세요)";
+  const acc = payMethodOf(name) === "card" ? "" : accountLine() || "(계좌는 설정에서 입력해 주세요)";
   const tpl = S.config.template || DEFAULT_TEMPLATE;
-  return fillTpl(tpl, { name, date: S.showAll ? "그동안" : S.dateFilter, items, total, acc, list });
+  return fillTpl(tpl, { name, date: S.showAll ? "그동안" : S.dateFilter, items, total, acc, list, method: payMethodOf(name) });
 }
 
 // 고객별 주문내역 (입금된 것 포함) — 당일 고객별 구매·입금 패널의 💬
-function orderText(name) {
-  const list = (S.showAll ? S.orders : S.orders.filter((o) => o.date === S.dateFilter)).filter((o) => o.customerName === name).sort((a, b) => cmp(a.date, b.date) || (a.createdAt || 0) - (b.createdAt || 0));
+function orderText(name, date) {
+  const one = date || (S.showAll ? "" : S.dateFilter);
+  const list = (one ? S.orders.filter((o) => o.date === one) : S.orders).filter((o) => o.customerName === name).sort((a, b) => cmp(a.date, b.date) || xr(a) - xr(b) || (a.createdAt || 0) - (b.createdAt || 0));
   const total = list.reduce((s, o) => s + amt(o), 0), paid = list.filter((o) => o.isPaid || o.isCard).reduce((s, o) => s + amt(o), 0), left = total - paid;
-  const items = list.map((o) => `· ${S.showAll ? o.date + " " : ""}${o.productNumber || "상품"}${o.size ? " / " + o.size : ""} ×${o.quantity} = ${won(amt(o))}${o.isPaid || o.isCard ? " ✔" : ""}`).join("\n");
-  const acc = accountLine() || "(계좌는 설정에서 입력해 주세요)";
-  const st = left <= 0 ? "✅ 입금 확인됐어요. 감사합니다!" : paid > 0 ? `입금 ${won(paid)} · 남은 금액 ${won(left)}\n${acc}` : `${won(left)} 입금 부탁드려요 🙏\n${acc}`;
+  const items = list.map((o) => `· ${one ? "" : o.date + " "}${o.productNumber || "상품"}${o.size ? " / " + o.size : ""} ×${o.quantity} = ${won(amt(o))}${o.isPaid || o.isCard ? " ✔" : ""}`).join("\n");
+  const card = payMethodOf(name) === "card";
+  const acc = card ? "" : accountLine() || "(계좌는 설정에서 입력해 주세요)";
+  const st = left <= 0 ? (list.some((o) => o.isCard) ? "✅ 카드결제 확인됐어요. 감사합니다!" : "✅ 입금 확인됐어요. 감사합니다!")
+    : card ? `${paid > 0 ? `결제 ${won(paid)} · 남은 금액 ${won(left)}\n` : ""}💳 아래 카드결제 링크로 ${won(left)} 결제 부탁드려요 🙏`
+    : paid > 0 ? `입금 ${won(paid)} · 남은 금액 ${won(left)}\n${acc}` : `${won(left)} 입금 부탁드려요 🙏\n${acc}`;
   const tpl = S.config.templateOrder || DEFAULT_ORDER_TEMPLATE;
-  return fillTpl(tpl, { name, date: S.showAll ? "그동안" : S.dateFilter, items, total, st, acc, list, pay: left });
+  return fillTpl(tpl, { name, date: one || "그동안", items, total, st, acc, list, pay: left, method: payMethodOf(name) });
 }
 // 폰·태블릿: 공유창(카카오톡 고르기)을 열고, 컴퓨터: 복사해요.
 function shareText(text, okMsg) {
@@ -1374,7 +1408,7 @@ function yearUnpaidText(name) {
   let items = list.map((o) => `· ${o.date} ${o.productNumber || "상품"}${o.size ? " / " + o.size : ""} ×${o.quantity} = ${won(amt(o))}`).join("\n");
   if (total > loadedSum) items += (items ? "\n" : "") + `· 그 이전 주문 ${won(total - loadedSum)}`;
   const tpl = S.config.templateYear || DEFAULT_YEAR_TEMPLATE;
-  return fillTpl(tpl, { name, date: `20${yy}년`, items, total, acc: accountLine() || "(계좌는 설정에서 입력해 주세요)", list });
+  return fillTpl(tpl, { name, date: `20${yy}년`, items, total, acc: payMethodOf(name) === "card" ? "" : accountLine() || "(계좌는 설정에서 입력해 주세요)", list, method: payMethodOf(name) });
 }
 
 /* ───────── excel import ───────── */
@@ -1513,7 +1547,7 @@ const HELP = [
   ] },
   { id: "month", tab: "월말", steps: [
     ["매출 확인", "「월 판매총액」「월 순매출」「월 순이익(추정)」과 아래 매출 그래프로 한 달을 확인해요. 순이익 카드에 마우스를 올리면 계산 방법이 나와요."],
-    ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 고객별 누적 미입금」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·기피 고객", "고객 이름을 누르고 「🔖 킵 고객」「🚫 기피 고객」을 체크하면 아래 「🔖 킵 고객」「🚫 기피 고객」 칸에 따로 모여요. 기피 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
+    ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 고객별 누적 미입금」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·기피 고객", "고객 이름을 누르고 「🔖 킵 고객」「🚫 기피 고객」을 체크하면 아래 「🔖 킵 고객」「🚫 기피 고객」 칸에 따로 모여요. 기피 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
     ["월초기화", "새 달이 시작되면 「💾 백업 → 전체 백업」을 받은 뒤 「월초기화」를 눌러요. 지난달 주문은 지워지지만 매출 그래프와 고객 누적 합계는 남아요. 이때 ♻ 휴지통도 함께 비워져요."],
     ["비용 점검", "⚙ 설정의 순이익 비율, 카드 수수료, 택배비, 포장비가 실제와 맞는지 한 번씩 확인해요."],
   ] },
@@ -1966,6 +2000,8 @@ function bind() {
     if (b.dataset.act === "edit") { const o = S.orders.find((x) => x.id === b.dataset.id); if (!o) return; S.editingId = o.id; S.editData = { date: o.date, customerName: o.customerName, productNumber: o.productNumber, size: o.size || "", quantity: o.quantity, unitPrice: o.unitPrice }; renderNow(); const f = tw.querySelector("[data-edit=customerName]"); f && f.focus(); }
     else if (b.dataset.act === "medit") openEditModal(b.dataset.id);
     else if (b.dataset.act === "cust") openCustomer(b.dataset.name);
+    else if (b.dataset.act === "pm") { const n = b.dataset.name, v = b.dataset.m; const m = { ...(S.config.payMethod || {}) }; if (m[n] === v) delete m[n]; else m[n] = v; patchConfig({ payMethod: m }).then(() => toast(m[n] ? `${n}님은 ${v === "card" ? "💳 카드결제" : "💸 계좌이체"} 문구로 안내돼요` : `${n}님은 계좌·카드 모두 안내돼요`)); }
+    else if (b.dataset.act === "grpcopy") { shareText(orderText(b.dataset.name, b.dataset.date), `${b.dataset.name}님 주문내역을 복사했어요 — 카톡에 붙여넣으세요`); }
     else if (b.dataset.act === "tmore") { S.tableLimit = (S.tableLimit || TABLE_PAGE) + TABLE_PAGE; renderNow(); }
     else if (b.dataset.act === "shipdel") {
       // 자동 택배비 줄 빼기: 휴지통으로 보내면 그날 그 고객은 다시 붙지 않아요

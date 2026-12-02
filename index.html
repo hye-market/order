@@ -421,16 +421,25 @@ body:not(.light) .pc-tag.ok{background:rgba(52,165,111,.16);color:#6fd19f}
 .ic-truck{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5V16h-7%22/%3E%3Ccircle cx=%226.5%22 cy=%2217.5%22 r=%221.8%22/%3E%3Ccircle cx=%2217%22 cy=%2217.5%22 r=%221.8%22/%3E%3C/svg%3E")}.ic-chev{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E")}
 .ic-group{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223.2%22/%3E%3Cpath d=%22M3 20a6 6 0 0 1 12 0%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.6%22/%3E%3Cpath d=%22M15.5 14.2A5 5 0 0 1 21.5 19%22/%3E%3C/svg%3E")}
 .c-warn{color:var(--warn)}
-.fl-group .item{flex-wrap:wrap;row-gap:6px}.gdates{display:flex;gap:10px;flex-wrap:wrap;flex-basis:100%;padding-left:26px;order:3}.gdates label{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted)}.gdates .inp{width:142px;height:30px;font-size:12.5px;padding:0 8px}
+.fl-group .item{flex-wrap:wrap;row-gap:4px;column-gap:10px}.fl-group .item>.l{flex:0 1 auto}
+.gdates{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-right:auto;order:2}.fl-group .item>.row{order:3}
+.gdl{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.gdk{font-size:11.5px;font-weight:600;color:var(--muted)}
+.gdp{position:relative;display:inline-flex;align-items:center;height:28px;padding:0 9px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--card2);font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;cursor:pointer}
+.gdp:hover{border-color:var(--primary)}.gdp.empty .gdv{color:var(--muted);font-weight:500}
+.gdp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;font-size:16px}
+.gdp input:disabled{cursor:default}.gdp:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:1px}
+@media(max-width:640px){.gdates{flex-basis:100%;order:4;padding-left:26px}}
+@media(max-width:400px){.gdates{padding-left:0;gap:6px}.gdk{font-size:11px}.gdp{padding:0 7px;font-size:12.5px}}
 .dd{font-size:11px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--muted) 15%,transparent);color:var(--muted)}.dd.soon{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}.dd.today{background:var(--primary);color:var(--primary-ink)}.dd.late{background:color-mix(in srgb,var(--danger) 15%,transparent);color:var(--danger)}
-.gdates label{white-space:nowrap}
-@media(max-width:520px){.gdates{padding-left:0;flex-wrap:nowrap;gap:8px}.gdates label{flex:1;min-width:0;flex-direction:column;align-items:stretch;gap:3px}.gdates .inp{width:100%;height:36px}}
+
 .ctag.grp{background:#fbe4f4;color:#a3137f}body:not(.light) .ctag.grp{background:rgba(214,51,170,.16);color:#f08ad6}
 .pmb.gg.on{background:#b5179e;border-color:#b5179e;color:#fff}
 .shipsum{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .ssl{font-size:12px;font-weight:650;color:var(--muted);margin-right:2px}.ssl small{font-weight:500;margin-left:2px}
 .ssb{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;font-weight:550;padding:5px 11px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
 .ssb b{font-size:14px;font-variant-numeric:tabular-nums}.ssb small{color:var(--muted);font-size:11px;margin-left:2px}
+.ssb.sg{border-color:color-mix(in srgb,#b5179e 45%,var(--border))}.ssb.sg .ic{color:#b5179e}
+.fl-group.flash{box-shadow:0 0 0 2px #b5179e}
 .ssb.s0 .ic{color:#3b5bdb}.ssb.s1 .ic{color:#5b4bc4}.ssb.s2 .ic{color:#1f6fd1}.ssb:hover{border-color:var(--muted)}
 .ctag.caut{background:#fff1d6;color:#8a5a00}body:not(.light) .ctag.caut{background:rgba(217,152,47,.16);color:#e9b45c}
 /* 거파 · 주의 고객 칸 */
@@ -989,10 +998,25 @@ const isVipPick = (name) => !!name && (S.config.vipNames || []).includes(name);
 const vip = (t, name) => (isVipPick(name) ? "💎 VIP" : (S.config.vipAuto !== false && Number(t) >= Number(S.config.vipLine || 500000)) ? "💎 VIP" : "🟢 일반");
 // 🔖 킵 · 🚫 거파 · 고객별 택배비(자동/제주·산간/무료)
 const isGroup = (name) => !!name && (S.config.groupNames || []).includes(name); // 🤝 공구 고객
-const ginfo = (name) => (S.config.groupInfo || {})[name] || {}; // { od: 주문일, sd: 예상 출고일 } (yyyy-mm-dd)
-// D-day: 예상 출고일까지 남은 날
+const ginfo = (name) => (S.config.groupInfo || {})[name] || {}; // { od: 주문일, sd: 출고일 } (yyyy-mm-dd로 저장, 화면엔 26-12-03)
+const ymd2 = (ymd) => (ymd ? ymd.slice(2) : ""); // 2026-12-03 → 26-12-03
+const DOW = "일월화수목금토"; const dowOf = (ymd) => (ymd ? DOW[new Date(ymd + "T00:00:00").getDay()] : "");
+// 공구 고객의 기준 주문(주문일의 주문, 없으면 마지막 주문 날짜) — 안내 문구·상품별 묶음에 써요
+function groupOrders(name) {
+  const od = ginfo(name).od; const mine = S.orders.filter((o) => o.customerName === name && !isExtra(o)); if (!mine.length) return [];
+  const d = od ? fullToShort(od) : mine.reduce((m, o) => (o.date > m ? o.date : m), ""); const l = mine.filter((o) => o.date === d); return l.length ? l : mine.filter((o) => o.date === mine.reduce((m, o) => (o.date > m ? o.date : m), ""));
+}
+// D-day: 출고일까지 남은 날
 function dday(ymd) { if (!ymd) return null; const t = new Date(); t.setHours(0, 0, 0, 0); const d = new Date(ymd + "T00:00:00"); return Math.round((d - t) / 864e5); }
 const ddTag = (ymd) => { const n = dday(ymd); if (n === null || isNaN(n)) return ""; return n > 0 ? `<span class="dd${n <= 2 ? " soon" : ""}">D-${n}</span>` : n === 0 ? `<span class="dd today">오늘 출고</span>` : `<span class="dd late">${-n}일 지남</span>`; };
+// 공구 출고일 안내 문구 (고객별 카톡용)
+function groupNoticeText(name) {
+  const g = ginfo(name), l = groupOrders(name); const od = g.od || (l[0] ? shortToFull(l[0].date) : "");
+  const items = {}; l.forEach((o) => { const k = `${o.productNumber || "상품"}${o.size ? " " + o.size : ""}`; items[k] = (items[k] || 0) + (Number(o.quantity) || 0); });
+  const all = S.orders.filter((o) => o.customerName === name && (!od || o.date === fullToShort(od))); const due = all.filter((o) => !o.isPaid && !o.isCard).reduce((a, o) => a + amt(o), 0);
+  const c = S.config; const acct = [c.bank, c.account, c.holder].filter(Boolean).join(" ");
+  return [`[${S.config.storeName || CFG.title || "혜마켓"}] ${name}님 공구 주문 안내`, od ? `· 주문일: ${ymd2(od)} (${dowOf(od)})` : "", g.sd ? `· 출고일: ${ymd2(g.sd)} (${dowOf(g.sd)})` : "· 출고일: 정해지면 다시 알려드릴게요", Object.keys(items).length ? `· 주문 상품: ${Object.entries(items).map(([k, q]) => `${k} ${q}개`).join(", ")}` : "", due > 0 ? `· 입금하실 금액: ${won(due)}${acct ? `\n  (${acct})` : ""}` : "· 결제: 완료", "", g.sd ? "출고일에 맞춰 보내드릴게요. 감사합니다 :)" : "감사합니다 :)"].filter((x, i) => x !== "" || i === 5).join("\n");
+}
 const isKeep = (name) => !!name && ((S.config.keepNames || []).includes(name) || PCL.keepOf(name));
 const isAvoid = (name) => !!name && (S.config.avoidNames || []).includes(name);
 const isCaution = (name) => !!name && (S.config.cautionNames || []).includes(name);
@@ -1070,7 +1094,7 @@ const payMethodOf = (name) => (S.config.payMethod || {})[name] || ""; // "" = �
 const shipModeOf = (name) => (S.config.shipMode || {})[name] || "auto";
 const isJeju = (name) => { const m = shipModeOf(name); return m === "jeju" || (m === "auto" && PCL.isRemote(custAddr(name))); };
 const OIC = { box: '<i class="ic ic-box"></i>' };
-const tagsOf = (name) => `${isAvoid(name) ? ' <span class="ctag avoid" title="거파 고객"><i class="ic ic-avoid"></i>거파</span>' : ""}${isCaution(name) ? ` <span class="ctag caut" title="주의 고객${cmemo(name) ? " — " + esc(cmemo(name)) : ""}"><i class="ic ic-warn"></i>주의</span>` : ""}${isKeep(name) ? ' <span class="ctag keep" title="킵 고객"><i class="ic ic-keep"></i>킵</span>' : ""}${isGroup(name) ? ` <span class="ctag grp" title="공구 고객${ginfo(name).sd ? " — 출고 예정 " + esc(ginfo(name).sd) : ""}"><i class="ic ic-group"></i>공구</span>` : ""}`;
+const tagsOf = (name) => `${isAvoid(name) ? ' <span class="ctag avoid" title="거파 고객"><i class="ic ic-avoid"></i>거파</span>' : ""}${isCaution(name) ? ` <span class="ctag caut" title="주의 고객${cmemo(name) ? " — " + esc(cmemo(name)) : ""}"><i class="ic ic-warn"></i>주의</span>` : ""}${isKeep(name) ? ' <span class="ctag keep" title="킵 고객"><i class="ic ic-keep"></i>킵</span>' : ""}${isGroup(name) ? ` <span class="ctag grp" title="공구 고객${ginfo(name).sd ? " — 출고일 " + ymd2(ginfo(name).sd) : ""}"><i class="ic ic-group"></i>공구</span>` : ""}`;
 async function setNameFlag(key, name, on) { const set = new Set(S.config[key] || []); on ? set.add(name) : set.delete(name); await patchConfig({ [key]: [...set].sort(cmp) }); invalidateHTML(); render(); }
 async function patchConfig(p) { const prev = S.config; const c = { ...S.config, ...p }; S.config = { ...DEFAULT_CONFIG, ...c }; render(); try { await api.setConfig(c); } catch (e) { console.error(e); S.config = prev; invalidateHTML(); render(); toast(errMsg(e), "err"); } }
 
@@ -1118,7 +1142,9 @@ function renderMetrics(D) {
   // 🚚 출고 요약: 보고 있는 날짜 기준 고객 수(택배는 송장 완료 수 함께)
   const od = S.orders.filter((o) => o.date === S.dateFilter && !isExtra(o)); const os = [new Set(), new Set(), new Set()]; od.forEach((o) => os[shipOf(o)].add(o.customerName));
   const isToday = S.dateFilter === toShort(new Date()); const inv = isToday ? [...os[0]].filter((n) => PCL.shipped(n)).length : 0;
-  const shipBar = od.length ? `<div class="shipsum"><span class="ssl">출고 요약 <small>${esc(S.dateFilter)}</small></span><button type="button" class="ssb s0" data-act="shipfilter" data-v="parcel"><i class="ic ic-truck"></i>택배 <b>${os[0].size}</b>건${isToday && os[0].size ? ` <small>송장✓ ${inv}</small>` : ""}</button><button type="button" class="ssb s1" data-act="shipfilter" data-v="consign"><i class="ic ic-consign"></i>위탁 <b>${os[1].size}</b>건</button><button type="button" class="ssb s2" data-act="shipfilter" data-v="direct"><i class="ic ic-direct"></i>바로출고 <b>${os[2].size}</b>건</button></div>` : "";
+  const tdy = toFull(new Date()); const gdue = (S.config.groupNames || []).filter((n) => { const sd = ginfo(n).sd; return sd && sd <= tdy; }); const glate = gdue.filter((n) => ginfo(n).sd < tdy).length;
+  const gChip = gdue.length ? `<button type="button" class="ssb sg" data-act="gojump" title="출고일이 오늘이거나 지난 공구 고객"><i class="ic ic-group"></i>공구 출고 <b>${gdue.length}</b>명${glate ? ` <small class="c-danger">지남 ${glate}</small>` : ""}</button>` : "";
+  const shipBar = od.length || gChip ? `<div class="shipsum"><span class="ssl">출고 요약 <small>${esc(S.dateFilter)}</small></span><button type="button" class="ssb s0" data-act="shipfilter" data-v="parcel"><i class="ic ic-truck"></i>택배 <b>${os[0].size}</b>건${isToday && os[0].size ? ` <small>송장✓ ${inv}</small>` : ""}</button><button type="button" class="ssb s1" data-act="shipfilter" data-v="consign"><i class="ic ic-consign"></i>위탁 <b>${os[1].size}</b>건</button><button type="button" class="ssb s2" data-act="shipfilter" data-v="direct"><i class="ic ic-direct"></i>바로출고 <b>${os[2].size}</b>건</button>${gChip}</div>` : "";
   setHTML($("#metrics"), shipBar + `<div class="metrics" style="margin-bottom:8px">
     ${card("당일 판매총액", m.dTotal, "c-primary", "📈")}${card("당일 입금액", m.dPaid, "c-success", "✔")}${card("당일 미입금", m.dUnpaid, "c-danger", "⚠")}</div>
     <div class="metrics">${card("월 판매총액", m.mTotal, "c-primary", "🗓")}${card("월 순매출(입금)", m.mPaid, "c-success", "💳")}${card("월 순이익(추정)", m.mProfit, "c-primary", "🐷", pSub, pTip)}</div>`);
@@ -1396,6 +1422,22 @@ function renderPanels(D) {
 }
 // 🔖 킵 고객 · 🚫 거파 고객 따로 보기
 function flagPanelsHTML() { return flagPanel("keep") + flagPanel("group"); }
+// 🤝 공구 상품별 묶어 보기 — 공구 고객의 기준 주문(주문일)을 상품마다 모아요
+function openGroupProducts() {
+  const names = [...(S.config.groupNames || [])]; const by = new Map();
+  for (const n of names) for (const o of groupOrders(n)) { const k = `${o.productNumber || "상품"}${o.size ? " / " + o.size : ""}`; const r = by.get(k) || (by.set(k, { k, q: 0, c: new Map() }), by.get(k)); const q = Number(o.quantity) || 0; r.q += q; r.c.set(n, (r.c.get(n) || 0) + q); }
+  const rows = [...by.values()].sort((a, b) => b.q - a.q || cmp(a.k, b.k));
+  const text = rows.map((r) => `${r.k} — ${r.q}개\n  ${[...r.c].map(([n, q]) => `${n}(${q})`).join(", ")}`).join("\n");
+  modal({ title: `공구 상품별 보기 · ${rows.length}종`, okText: "닫기", cancelText: null,
+    bodyHTML: rows.length ? `<div class="muted" style="font-size:12px;margin:-2px 0 8px">공구 고객 ${names.length}명의 주문일 주문 기준</div><div class="list" style="max-height:56vh;overflow:auto;margin-top:0">${rows.map((r, i) => `<div class="item" style="flex-wrap:wrap"><div class="l"><span class="n">${i + 1}</span><span class="nm">${esc(r.k)}</span></div><span class="v">${r.q}개</span><div class="muted" style="flex-basis:100%;font-size:12.5px;padding-left:28px">${[...r.c].map(([n, q]) => `${esc(n)} ${q}`).join(" · ")}</div></div>`).join("")}</div><button type="button" class="btn sm" id="gpCopy" style="margin-top:10px"><span class="always" style="display:inline"><i class="ic ic-copy"></i>목록 복사</span></button>` : `<p class="muted">공구 고객 주문이 아직 없어요.</p>`,
+    onMount: (r) => { r.querySelector(".modal").style.maxWidth = "480px"; const c = r.querySelector("#gpCopy"); if (c) c.addEventListener("click", () => shareText(`[공구 상품별]\n${text}`, "공구 상품별 목록을 복사했어요")); } });
+}
+// 🤝 공구 고객 주문일·출고일 (한 줄, 26-12-03 형식) — 누르면 달력이 열려요
+function groupDates(r) {
+  const g = ginfo(r.n), od = g.od || (r.last ? shortToFull(r.last) : ""), dis = S.canWrite ? "" : "disabled";
+  const chip = (k, v, lab) => `<span class="gdl"><span class="gdk">${lab}</span><span class="gdp${v ? "" : " empty"}"><span class="gdv">${v ? ymd2(v) : "날짜"}</span><input type="date" data-gi="${k}" data-name="${esc(r.n)}" value="${esc(v)}" ${dis} aria-label="${esc(r.n)} ${lab}"></span></span>`;
+  return `<span class="gdates">${chip("od", od, "주문일")}${chip("sd", g.sd || "", "출고일")}${ddTag(g.sd)}</span>`;
+}
 // 🔖 킵 · 🤝 공구 고객 칸 (같은 모양) — 주문을 한 번만 훑어서 고객별 보관(미입금) 건수·금액을 모아요
 function flagPanel(kind) {
   const keep = kind === "keep", key = keep ? "keepNames" : "groupNames", label = keep ? "킵" : "공구";
@@ -1403,10 +1445,10 @@ function flagPanel(kind) {
   const by = new Map();
   for (const o of S.orders) { const n = o.customerName; if (!inK(n)) continue; const r = by.get(n) || (by.set(n, { n, cnt: 0, sum: 0, last: "" }), by.get(n)); if (o.date > r.last) r.last = o.date; if (!o.isPaid && !o.isCard) { r.sum += amt(o); if (!isExtra(o)) r.cnt++; } }
   cfg.forEach((n) => { if (!by.has(n)) by.set(n, { n, cnt: 0, sum: 0, last: "" }); });
-  // 공구는 예상 출고일이 빠른 순서(정한 고객 먼저), 킵은 이름 순
+  // 공구는 출고일이 빠른 순서(정한 고객 먼저), 킵은 이름 순
   const rows = [...by.values()].sort(keep ? (a, b) => cmp(a.n, b.n) : (a, b) => { const x = ginfo(a.n).sd || "9", y = ginfo(b.n).sd || "9"; return cmp(x, y) || cmp(a.n, b.n); });
-  let h = `<section class="card pad fl-${kind}"><div class="row between"><h2 class="ttl">${label} 고객 <span class="muted" style="font-size:12px;font-weight:400">${rows.length}명</span></h2>${rows.length ? `<button class="btn sm" data-act="${keep ? "keepview" : "groupview"}"><span class="always" style="display:inline"><i class="ic ic-copy"></i>${label} 주문만 보기</span></button>` : ""}</div>`;
-  h += rows.length ? `<div class="list">${rows.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.n)}">${esc(r.n)}</button>${keep && r.last ? ` <small class="muted">마지막 ${esc(r.last)}</small>` : ""}${!keep ? ddTag(ginfo(r.n).sd) : ""}</span></div><span class="row" style="gap:6px;flex-wrap:nowrap"><span style="text-align:right;line-height:1.3;font-size:12px">${r.cnt ? `보관 <b>${r.cnt}건</b><br><b class="c-danger">${won(r.sum)}</b>` : `<span class="muted">보관 주문 없음</span>`}</span>${cfg.has(r.n) ? `<button class="btn sm" data-act="${keep ? "keepoff" : "groupoff"}" data-name="${esc(r.n)}" title="${label} 풀기"><span class="always" style="display:inline">풀기</span></button>` : ""}</span>${!keep ? `<span class="gdates"><label>주문일<input type="date" class="inp sm" data-gi="od" data-name="${esc(r.n)}" value="${esc(ginfo(r.n).od || (r.last ? shortToFull(r.last) : ""))}" ${S.canWrite ? "" : "disabled"}></label><label>예상 출고일<input type="date" class="inp sm" data-gi="sd" data-name="${esc(r.n)}" value="${esc(ginfo(r.n).sd || "")}" ${S.canWrite ? "" : "disabled"}></label></span>` : ""}</div>`).join("")}</div>`
+  let h = `<section class="card pad fl-${kind}"><div class="row between"><h2 class="ttl">${label} 고객 <span class="muted" style="font-size:12px;font-weight:400">${rows.length}명</span></h2>${rows.length ? `<span class="row" style="gap:6px">${keep ? "" : `<button class="btn sm" data-act="groupprod" title="공구 상품마다 누가 몇 개 주문했는지"><span class="always" style="display:inline"><i class="ic ic-list"></i>상품별 보기</span></button>`}<button class="btn sm" data-act="${keep ? "keepview" : "groupview"}"><span class="always" style="display:inline"><i class="ic ic-copy"></i>${label} 주문만 보기</span></button></span>` : ""}</div>`;
+  h += rows.length ? `<div class="list">${rows.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.n)}">${esc(r.n)}</button>${keep && r.last ? ` <small class="muted">마지막 ${esc(r.last)}</small>` : ""}</span></div><span class="row" style="gap:6px;flex-wrap:nowrap"><span style="text-align:right;line-height:1.3;font-size:12px">${r.cnt ? `보관 <b>${r.cnt}건</b><br><b class="c-danger">${won(r.sum)}</b>` : `<span class="muted">보관 주문 없음</span>`}</span>${!keep ? `<button class="ib" data-act="gnotice" data-name="${esc(r.n)}" title="출고일 안내 문구 복사 (카톡용)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>` : ""}${cfg.has(r.n) ? `<button class="btn sm" data-act="${keep ? "keepoff" : "groupoff"}" data-name="${esc(r.n)}" title="${label} 풀기"><span class="always" style="display:inline">풀기</span></button>` : ""}</span>${!keep ? groupDates(r) : ""}</div>`).join("")}</div>`
     : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">고객 이름을 누르거나 묶음 줄 「${label}」${keep ? "을" : "를"} 누르면 여기에 모여요.${keep ? " 택배 주소록에서 킵으로 한 고객도 함께 보여요." : ""}</p>`;
   return h + `</section>`;
 }
@@ -2013,7 +2055,7 @@ const HELP = [
   ] },
   { id: "cust", tab: "고객 관리", steps: [
     ["킵 고객", "주문 리스트 묶음 줄 「킵」을 누르거나 고객 창에서 체크해요. 「킵 고객」 칸에 모이고 「킵 주문만 보기」로 보관 주문만 볼 수 있어요."],
-    ["공구 고객", "공동구매 고객은 묶음 줄 「킵」 옆 「공구」를 누르거나 고객 창에서 「공구 고객」을 체크해요. 「킵 고객」 칸 바로 아래 「공구 고객」 칸에 모이고, 고객마다 「주문일」과 「예상 출고일」을 달력에서 바로 고칠 수 있어요(주문일은 처음엔 마지막 주문 날짜). 예상 출고일이 빠른 고객이 위로 오고, D-3·오늘 출고·○일 지남 표시가 붙어요. 보관(미입금) 건수·금액도 함께 보이고, 「풀기」로 빼요. 「공구 주문만 보기」나 목록 필터 「공구 고객만」으로 그 고객 주문만 볼 수 있어요."],
+    ["공구 고객", "공동구매 고객은 묶음 줄 「킵」 옆 「공구」를 누르거나 고객 창에서 「공구 고객」을 체크해요. 「킵 고객」 칸 바로 아래 「공구 고객」 칸에 모이고, 고객마다 「주문일 26-12-03 · 출고일 26-12-05」가 한 줄로 보여요. 날짜를 누르면 달력이 열려 바로 고칠 수 있어요(주문일은 처음엔 마지막 주문 날짜). 출고일이 빠른 고객이 위로 오고 D-2·오늘 출고·○일 지남 표시가 붙어요. 복사 버튼으로 고객별 출고일 안내 문구(주문일·출고일·상품·입금 금액)를 카톡용으로 복사하고, 「상품별 보기」로 공구 상품마다 누가 몇 개 주문했는지 봐요. 출고일이 오늘이거나 지난 공구 고객은 위쪽 「출고 요약」에 「공구 출고 ○명」으로 알려 줘요. 「풀기」로 빼고, 「공구 주문만 보기」나 필터 「공구 고객만」으로 그 고객 주문만 봐요."],
     ["거파 고객", "묶음 줄 「거파」나 고객 창에서 표시해요. 주문 입력 위 「거파 고객」 칸과 「거파고객별 누적액」 맨 위에 바로 나타나요. 「풀기」나 누적액의 「선택 삭제」를 하면 두 곳에서 모두 자동으로 빠져요."],
     ["주의 고객", "주문 입력 위 「주의 고객」 칸에 이름(쉼표로 여러 명)과 메모(선택, 예: 반품 잦음)를 넣고 「추가」해요. 메모는 이름 옆과 경고 문구에 같이 보이고, 같은 이름에 메모를 다시 쓰면 바뀌어요. 고객 창에서 체크해도 돼요. 목록 필터 「주의 고객만」으로 그 고객 주문만 봐요. 이름 옆 ×로 빼고, 실수로 뺐으면 알림창 「되돌리기」로 다시 넣어요. 주문 리스트 이름 옆에 「주의」 표시가 붙어요."],
     ["거파고객별 누적액", "년도 구분 없이 전체 기간 미입금이 고객별로 모여요. 작업자가 「선택 삭제」하거나 「풀기」할 때까지 계속 보여요. 복사 버튼으로 한 명씩, 「○명 한 번에」로 거파 안내 문구를 보내요. 「삭제한 고객」에서 되돌려요."],
@@ -2630,6 +2672,12 @@ function bind() {
       setNameFlag("keepNames", b.dataset.name, false).then(() => toast(`${b.dataset.name}님 킵을 풀었어요`));
     } else if (act === "avoidoff") {
       setNameFlag("avoidNames", b.dataset.name, false).then(() => toast(`${b.dataset.name}님 거파를 풀었어요`));
+    } else if (act === "gojump") {
+      const el = document.querySelector(".fl-group"); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); }
+    } else if (act === "gnotice") {
+      shareText(groupNoticeText(b.dataset.name), `${b.dataset.name}님 출고일 안내 문구를 복사했어요`);
+    } else if (act === "groupprod") {
+      openGroupProducts();
     } else if (act === "groupoff") {
       const n = b.dataset.name, gi = { ...(S.config.groupInfo || {}) }; delete gi[n]; const set = new Set(S.config.groupNames || []); set.delete(n);
       patchConfig({ groupNames: [...set].sort(cmp), groupInfo: gi }).then(() => { invalidateHTML(); render(); toast(`${n}님 공구를 풀었어요`); });
@@ -2698,13 +2746,14 @@ function bind() {
       modal({ title: "원가를 삭제할까요?", message: `「${name}」 원가를 지우면 이 상품은 순이익 비율로 계산돼요.`, okText: "삭제", danger: true }).then(async (ok) => { if (!ok) return; try { await api.deleteCost(name); toast("원가를 삭제했어요"); } catch (e) { toast(errMsg(e), "err"); } });
     }
   });
+  document.addEventListener("click", (e) => { const t = e.target; if (t && t.dataset && t.dataset.gi && t.showPicker) { try { t.showPicker(); } catch (_) {} } });
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (t.id === "stSel") { S.statementCustomer = t.value; t.blur(); render(); }
     if (t.dataset && t.dataset.gi) {
-      // 🤝 공구 고객 주문일·예상 출고일 저장
+      // 🤝 공구 고객 주문일·출고일 저장
       const n = t.dataset.name, k = t.dataset.gi, gi = { ...(S.config.groupInfo || {}) }; const cur = { ...(gi[n] || {}) }; if (t.value) cur[k] = t.value; else delete cur[k]; gi[n] = cur;
-      patchConfig({ groupInfo: gi }).then(() => { invalidateHTML(); render(); toast(`${n}님 ${k === "od" ? "주문일" : "예상 출고일"}을 ${t.value ? t.value.replace(/-/g, ".") + "로 바꿨어요" : "지웠어요"}`); }); return;
+      patchConfig({ groupInfo: gi }).then(() => { invalidateHTML(); render(); toast(`${n}님 ${k === "od" ? "주문일" : "출고일"}을 ${t.value ? ymd2(t.value) + "로 바꿨어요" : "지웠어요"}`); }); return;
     }
     if (t.dataset && t.dataset.act === "psel") { const k = t.dataset.key; t.checked ? S.psel[k].add(t.dataset.name) : S.psel[k].delete(t.dataset.name); render(); return; }
     if (t.dataset && t.dataset.act === "ysel") { t.checked ? S.yearSel.add(t.dataset.name) : S.yearSel.delete(t.dataset.name); render(); return; }

@@ -334,8 +334,8 @@ html.pc-only header,html.pc-only #app{display:none!important}
       <button class="btn desk-only" id="bBackup" title="백업"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span class="lbl">백업</span></button>
       <button class="btn w desk-only" id="bImport" title="엑셀 불러오기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 21h16"/></svg><span class="lbl">불러오기</span></button>
       <button class="btn" id="bExcel" title="엑셀"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span class="lbl">엑셀</span></button>
-      <button class="btn w desk-only" id="bMonth" title="월초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M10 14l4 4m0-4-4 4"/></svg><span class="lbl">월초기화</span></button>
-      <button class="btn w desk-only" id="bSales" title="매출초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="lbl">매출초기화</span></button>
+      <button class="btn w desk-only" id="bDay" title="일매출초기화 — 보고 있는 날짜의 주문 정리(매출표·누적은 남음)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="lbl">일매출초기화</span></button>
+      <button class="btn w desk-only" id="bMonth" title="당월초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M10 14l4 4m0-4-4 4"/></svg><span class="lbl">당월초기화</span></button>
       <button class="btn w desk-only" id="bReset" title="초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg><span class="lbl">초기화</span></button>
       <button class="btn mob-only" id="bMore" title="더보기"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
       <button class="btn hide" id="bParcel" title="택배 센터" style="border-color:#0b4ea2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="lbl always" style="display:inline">택배</span></button>
@@ -869,7 +869,7 @@ function renderFormMeta() {
   $("#ring").style.background = `conic-gradient(${pct > 85 ? "var(--danger)" : "var(--primary)"} ${pct * 3.6}deg, var(--card2) 0deg)`;
   $("#ringTxt").textContent = !S.usage ? "–" : pct < 1 ? "<1%" : Math.round(pct) + "%";
   $("#usageTxt").textContent = S.usage ? `저장 공간 ${(used / 1048576).toFixed(1)}MB / ${CFG.dbLimitMB || 500}MB · 주문 ${total.toLocaleString()}건` : `주문 ${total.toLocaleString()}건`;
-  $("#ring").title = S.usage ? `수파베이스 무료 저장 공간 ${CFG.dbLimitMB || 500}MB 중 ${(used / 1048576).toFixed(1)}MB 사용 (${pct.toFixed(1)}%)\n85%가 넘으면 빨간색으로 바뀌어요. 전체 백업 후 월초기화로 정리하세요.` : "";
+  $("#ring").title = S.usage ? `수파베이스 무료 저장 공간 ${CFG.dbLimitMB || 500}MB 중 ${(used / 1048576).toFixed(1)}MB 사용 (${pct.toFixed(1)}%)\n85%가 넘으면 빨간색으로 바뀌어요. 전체 백업 후 당월초기화로 정리하세요.` : "";
   if (!$("#cal").classList.contains("hide")) renderCal();
 }
 let memoShownFor = null;
@@ -1249,13 +1249,13 @@ function openTrash() {
     const fmt = (t) => { const d = new Date(t || 0); return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
     const left = (t) => Math.max(0, TRASH_DAYS - Math.floor((Date.now() - (t || 0)) / 86400000));
     r.querySelector("#trBody").innerHTML = list.length
-      ? `<div class="muted" style="font-size:12px;margin-bottom:8px">지운 주문 ${list.length}건 · 월초기화를 하거나 ${TRASH_DAYS}일이 지나면 완전히 지워져요.</div>
+      ? `<div class="muted" style="font-size:12px;margin-bottom:8px">지운 주문 ${list.length}건 · 당월초기화를 하거나 ${TRASH_DAYS}일이 지나면 완전히 지워져요.</div>
         <div style="display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto">${list.map((t) => `<div class="item" style="flex-wrap:wrap"><div style="min-width:0;flex:1"><div><b>${esc(t.customerName)}</b> <span class="muted" style="font-size:12px">${esc(t.date)}</span></div><div class="muted" style="font-size:12px">${esc(t.productNumber || "")}${t.size ? " · " + esc(t.size) : ""} ×${esc(t.quantity)} = <b class="c-primary">${won(amt(t))}</b> · ${fmt(t.deletedAt)} 삭제 · ${left(t.deletedAt)}일 남음</div></div>
           <div class="row" style="gap:6px;flex-wrap:nowrap"><button type="button" class="btn sm primary" data-tr="restore" data-id="${esc(t.id)}"><span class="always" style="display:inline">↩ 되돌리기</span></button><button type="button" class="ib" data-tr="purge" data-id="${esc(t.id)}" title="완전히 지우기" style="color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>`).join("")}</div>
         <div class="row" style="margin-top:10px;gap:6px"><button type="button" class="btn sm" data-tr="restoreall"><span class="always" style="display:inline">↩ 모두 되돌리기</span></button><button type="button" class="btn sm danger" data-tr="empty"><span class="always" style="display:inline">휴지통 비우기</span></button></div>`
       : `<p class="muted" style="text-align:center;padding:24px 0;margin:0">휴지통이 비어 있어요</p>`;
   };
-  modal({ title: "♻ 휴지통", bodyHTML: `<div id="trBody"></div><div class="muted" style="font-size:11.5px;margin-top:10px;line-height:1.5">※ 「선택 삭제」와 주문 수정 창의 「삭제」로 지운 주문만 들어와요.<br>※ 전체 삭제·초기화·월초기화는 엑셀 백업과 누적 합계 보관으로 대신해요.</div>`, okText: "닫기", cancelText: null,
+  modal({ title: "♻ 휴지통", bodyHTML: `<div id="trBody"></div><div class="muted" style="font-size:11.5px;margin-top:10px;line-height:1.5">※ 「선택 삭제」와 주문 수정 창의 「삭제」로 지운 주문만 들어와요.<br>※ 전체 삭제·초기화·당월초기화는 엑셀 백업과 누적 합계 보관으로 대신해요.</div>`, okText: "닫기", cancelText: null,
     onMount: (r) => {
       r.querySelector(".modal").style.maxWidth = "560px"; draw(r);
       let working = false;
@@ -1568,7 +1568,7 @@ const HELP = [
     ["바로 입금한 고객", "주문할 때 「입금」에 체크하거나, 목록에서 입금 칸을 눌러요. 카드 결제는 「카드」에 체크하면 입금도 자동으로 돼요."],
     ["단골 고객 확인", "고객명을 쓰면 아래에 등급·미입금·메모가 바로 보여요. 이름(밑줄)을 누르면 연락처·주소·메모를 저장할 수 있어요."],
     ["여러 명이 같이 입력", "한 사람은 폰, 한 사람은 컴퓨터로 입력해도 같은 목록에 바로 쌓여요."],
-    ["잘못 넣었을 때", "목록의 ✏ 버튼으로 고치고, 체크해서 「선택 삭제」로 지워요. 지운 주문은 「♻ 휴지통」에 30일 동안(또는 다음 월초기화 전까지) 남아서 되돌릴 수 있어요."],
+    ["잘못 넣었을 때", "목록의 ✏ 버튼으로 고치고, 체크해서 「선택 삭제」로 지워요. 지운 주문은 「♻ 휴지통」에 30일 동안(또는 다음 당월초기화 전까지) 남아서 되돌릴 수 있어요."],
   ] },
   { id: "after", tab: "라방 후", steps: [
     ["미입금 확인", "「⚠ 고객별 미입금」에서 고객 옆 📋를 누르면 주문 내역 + 금액 + 계좌가 담긴 문구가 복사돼요. 카톡에 붙여넣어 보내요."],
@@ -1582,7 +1582,8 @@ const HELP = [
   { id: "month", tab: "월말", steps: [
     ["매출 확인", "「월 판매총액」「월 순매출」「월 순이익(추정)」과 아래 매출 그래프로 한 달을 확인해요. 순이익 카드에 마우스를 올리면 계산 방법이 나와요."],
     ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 고객별 누적 미입금」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·기피 고객", "고객 이름을 누르고 「🔖 킵 고객」「🚫 기피 고객」을 체크하면 아래 「🔖 킵 고객」「🚫 기피 고객」 칸에 따로 모여요. 기피 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요. 옆의 「🔖 킵」「🚫 기피」로 바로 표시할 수 있어요."], ["위탁배송", "업체가 직접 보내는 주문은 주문 리스트 고객별 줄의 「🏭 위탁」을 누르면 📦 출고(위탁배송), 「🚀 바로출고」를 누르면 📦 출고(바로출고)로 표시돼요(송장 없이 직접 전달·즉시 발송할 때). 제목 옆 필터에서 「📦 출고 대기」를 고르면 입금은 됐는데 아직 안 보낸 고객만 보여요."], ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 위 검색칸은 고객 이름과 상품 이름 모두 찾아요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
-    ["월초기화", "새 달이 시작되면 「💾 백업 → 전체 백업」을 받은 뒤 「월초기화」를 눌러요. 지난달 주문은 지워지지만 매출 그래프와 고객 누적 합계는 남아요. 이때 ♻ 휴지통도 함께 비워져요."],
+    ["일매출초기화", "그날 정리가 끝나면 날짜를 고른 뒤 「일매출초기화」를 눌러요. 그날 주문만 지워지고 매출 그래프와 고객 누적 합계에는 남아요. 휴지통은 그대로예요."],
+    ["당월초기화", "새 달이 시작되면 「💾 백업 → 전체 백업」을 받은 뒤 「당월초기화」를 눌러요. 지난달 주문은 지워지지만 매출 그래프와 고객 누적 합계는 남아요. 이때 ♻ 휴지통도 함께 비워져요."],
     ["비용 점검", "⚙ 설정의 순이익 비율, 카드 수수료, 택배비, 포장비가 실제와 맞는지 한 번씩 확인해요."],
   ] },
   { id: "device", tab: "기기별 팁", steps: [
@@ -1611,7 +1612,7 @@ async function importArchive(rows) {
   if (!list.length) { toast("누적 기록을 찾지 못했어요", "err"); return; }
   const sum = list.reduce((s, [, t]) => s + t, 0);
   const ok = await modal({ title: "📥 지난 누적 기록 옮기기", okText: `${list.length}명 저장`,
-    message: `예전 앱의 「지난 누적 기록」 ${list.length}명 (합계 ${won(sum)})을 찾았어요.\n\n이 금액은 이미 지운(월초기화한) 주문들의 합계예요.\n저장하면 「고객별 총 누적 합계」 = 지난 기록 + 지금 주문 으로 예전 앱과 똑같아져요.\n※ 같은 고객의 기존 기록은 이 값으로 바뀌어요 (두 번 해도 두 번 더해지지 않아요).` });
+    message: `예전 앱의 「지난 누적 기록」 ${list.length}명 (합계 ${won(sum)})을 찾았어요.\n\n이 금액은 이미 지운(당월초기화한) 주문들의 합계예요.\n저장하면 「고객별 총 누적 합계」 = 지난 기록 + 지금 주문 으로 예전 앱과 똑같아져요.\n※ 같은 고객의 기존 기록은 이 값으로 바뀌어요 (두 번 해도 두 번 더해지지 않아요).` });
   if (!ok) return;
   try { busy("누적 기록 저장 중"); await api.upsertCust(list.map(([customerName, total]) => ({ customerName, total }))); toast(`고객 ${list.length}명의 지난 누적 기록을 옮겼어요 ✅`, "ok", 3500); }
   catch (e) { console.error(e); toast(errMsg(e), "err"); }
@@ -1744,11 +1745,12 @@ async function archiveCustomerTotals(list) {
   await api.upsertCust(Object.entries(m).map(([name, total]) => ({ customerName: name, total: (byName[name] || 0) + total })));
 }
 async function archiveSales(list) {
-  const mk = curMonthKey(); const m = {};
-  list.forEach((o) => { if (isCurrentMonth(o.date)) { const d = Number(o.date.split("-")[2]); m[d] = (m[d] || 0) + amt(o); } });
-  const ex = Object.fromEntries(S.salesRaw.filter((r) => r.monthKey === mk).map((r) => [Number(r.day), Number(r.total) || 0]));
+  // 날짜(yy-mm-dd)마다 그 달의 매출표에 더해 둬요
+  const m = {};
+  list.forEach((o) => { const p = String(o.date).split("-"); if (p.length !== 3) return; const k = `20${p[0]}-${p[1]}|${Number(p[2])}`; m[k] = (m[k] || 0) + amt(o); });
+  const ex = Object.fromEntries(S.salesRaw.map((r) => [`${r.monthKey}|${Number(r.day)}`, Number(r.total) || 0]));
   busy("매출표 보관 중");
-  await api.upsertSales(Object.entries(m).map(([d, t]) => ({ monthKey: mk, day: Number(d), total: (ex[d] || 0) + t })));
+  await api.upsertSales(Object.entries(m).map(([k, t]) => { const [mk, d] = k.split("|"); return { monthKey: mk, day: Number(d), total: (ex[k] || 0) + t }; }));
 }
 async function deleteOrders(list, label = "삭제 중") { await api.deleteOrders(list.map((o) => o.id), label); }
 async function clearSales() { busy("매출표 정리 중"); await api.clearSales(); }
@@ -1829,7 +1831,7 @@ async function resetAll() {
 async function resetMonth() {
   const list = S.orders.filter((o) => isCurrentMonth(o.date));
   const trash = [...S.trash];
-  if (!(await modal({ title: "이번 달 주문을 초기화할까요?", message: `이번 달 주문 ${list.length}건이 지워져요.\n매출표와 고객별 총 누적 합계에는 그대로 남아요.${trash.length ? `\n\n♻ 휴지통의 주문 ${trash.length}건도 함께 완전히 지워져요.` : ""}`, okText: "월초기화", danger: true }))) return;
+  if (!(await modal({ title: "이번 달 주문을 초기화할까요?", message: `이번 달 주문 ${list.length}건이 지워져요.\n매출표와 고객별 총 누적 합계에는 그대로 남아요.${trash.length ? `\n\n♻ 휴지통의 주문 ${trash.length}건도 함께 완전히 지워져요.` : ""}`, okText: "당월초기화", danger: true }))) return;
   if (!list.length && !trash.length) return;
   if (list.length) {
     try { await archiveSales(list); await archiveCustomerTotals(list); }
@@ -1838,8 +1840,20 @@ async function resetMonth() {
   try {
     if (list.length) await deleteOrders(list, "주문 삭제 중");
     if (trash.length) { busy("휴지통 비우는 중"); await api.purgeTrash(trash.map((t) => t.id)); }
-    toast(`월초기화 완료${trash.length ? " (휴지통도 비웠어요)" : ""}`);
+    toast(`당월초기화 완료${trash.length ? " (휴지통도 비웠어요)" : ""}`);
   }
+  catch (e) { console.error(e); toast(errMsg(e), "err"); }
+  finally { busy(null); api.flush(); }
+}
+// 📅 일매출초기화 — 보고 있는 날짜의 주문만 매출표·고객 누적에 보관하고 지워요 (휴지통은 그대로)
+async function resetDay() {
+  const day = S.dateFilter; const list = S.orders.filter((o) => o.date === day);
+  if (!list.length) { toast(`${day} 주문이 없어요`, "warn"); return; }
+  const sum = list.reduce((s, o) => s + amt(o), 0); const unpaid = list.filter((o) => !o.isPaid && !o.isCard && !isExtra(o)).length;
+  if (!(await modal({ title: `${day} 주문을 초기화할까요?`, message: `${day} 주문 ${list.length}건(합계 ${won(sum)})이 지워져요.\n매출표와 고객별 총 누적 합계에는 그대로 남아요.${unpaid ? `\n\n⚠ 아직 미입금인 주문 ${unpaid}건도 함께 지워져요 (누적 미입금에서도 빠져요).` : ""}\n\n먼저 「💾 백업」으로 엑셀을 받아 두면 안전해요.`, okText: "일매출초기화", danger: true }))) return;
+  try { await archiveSales(list); await archiveCustomerTotals(list); }
+  catch (e) { console.error(e); busy(null); api.flush(); toast(ARCHIVE_FAIL, "err", 4000); return; }
+  try { await deleteOrders(list, "주문 삭제 중"); S.selected.clear(); toast(`${day} 일매출초기화 완료 (매출표·누적에 보관했어요)`); }
   catch (e) { console.error(e); toast(errMsg(e), "err"); }
   finally { busy(null); api.flush(); }
 }
@@ -1983,7 +1997,7 @@ function bind() {
   $("#bDelAll").addEventListener("click", deleteAll);
   $("#bReset").addEventListener("click", resetAll);
   $("#bMonth").addEventListener("click", resetMonth);
-  $("#bSales").addEventListener("click", resetSales);
+  $("#bDay").addEventListener("click", resetDay);
   $("#bSettings").addEventListener("click", openSettings);
   $("#bImport").addEventListener("click", openImport);
   $("#bCostExport").addEventListener("click", exportCosts);
@@ -1996,7 +2010,7 @@ function bind() {
   $("#fName").addEventListener("input", renderCustHint);
   $("#bTrash").addEventListener("click", openTrash);
   $("#bMore").addEventListener("click", () => {
-    const items = [["bBackup", "💾 백업", "오늘 백업 또는 전체 백업을 엑셀로 받기"], ["bImport", "📥 엑셀 불러오기", "예전 주문·누적 합계 옮기기"], ["bMonth", "🗓 월초기화", "이번 달 주문 정리 + 휴지통 비우기 (매출표·누적은 남음)"], ["bSales", "↺ 매출초기화", "매출 그래프 기록 지우기"], ["bReset", "🗑 초기화", "주문·매출표 모두 지우기 (누적 합계는 남음)"], ["bLogout", "🚪 로그아웃", S.loginId ? `${S.loginId} 계정에서 나가기` : "이 기기에서 나가기"]];
+    const items = [["bBackup", "💾 백업", "오늘 백업 또는 전체 백업을 엑셀로 받기"], ["bImport", "📥 엑셀 불러오기", "예전 주문·누적 합계 옮기기"], ["bDay", "↺ 일매출초기화", "보고 있는 날짜의 주문만 정리 (매출표·누적은 남음)"], ["bMonth", "🗓 당월초기화", "이번 달 주문 정리 + 휴지통 비우기 (매출표·누적은 남음)"], ["bReset", "🗑 초기화", "주문·매출표 모두 지우기 (누적 합계는 남음)"], ["bLogout", "🚪 로그아웃", S.loginId ? `${S.loginId} 계정에서 나가기` : "이 기기에서 나가기"]];
     modal({ title: "더보기", okText: "닫기", cancelText: null,
       bodyHTML: `<div style="display:flex;flex-direction:column;gap:8px">${items.map(([id, t, d]) => `<button type="button" class="btn" data-go="${id}" style="height:auto;padding:12px 14px;justify-content:flex-start;text-align:left;flex-direction:column;align-items:flex-start;gap:2px"><b class="always" style="display:block">${t}</b><span class="muted" style="font-size:12px;white-space:normal">${d}</span></button>`).join("")}</div>`,
       onMount: (r) => r.querySelector(".modal").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (!b) return; const id = b.dataset.go; r.querySelector("#mOk").click(); setTimeout(() => $("#" + id).click(), 50); }) });
@@ -2255,7 +2269,7 @@ function live() {
 /* ── 혜마켓오더 주문 → 주문자별 묶음 ── */
 const isPaidO = (o) => o.isPaid || o.isCard;
 function dates() {
-  const m = {}; S.orders.forEach((o) => { if (/^\d{2}-\d{2}-\d{2}$/.test(o.date)) (m[o.date] = m[o.date] || new Set()).add(o.customerName); });
+  const m = {}; S.orders.forEach((o) => { if (/^\d{2}-\d{2}-\d{2}$/.test(o.date) && !isOut(o.date, o.customerName)) (m[o.date] = m[o.date] || new Set()).add(o.customerName); });
   return Object.keys(m).sort().reverse().slice(0, 12).map((d) => ({ date: d, c: m[d].size }));
 }
 function rowsOf(date) {
@@ -2265,8 +2279,10 @@ function rowsOf(date) {
     r.amount += amt(o); r.n++; if (!isPaidO(o) && !isExtra(o)) r.paid = false;
     if (!isExtra(o)) r.items.push(`${o.productNumber || ""}${o.size ? " " + o.size : ""} x${o.quantity}`.trim());
   });
-  return Object.values(g).map((r) => ({ ...r, items: r.items.join(", ") })).sort((a, b) => cmp(a.name, b.name));
+  // 🏭 위탁배송·🚀 바로출고로 표시한 고객은 송장이 필요 없어서 빼요
+  return Object.values(g).filter((r) => !isOut(date, r.name)).map((r) => ({ ...r, items: r.items.join(", ") })).sort((a, b) => cmp(a.name, b.name));
 }
+const outCount = (date) => new Set(S.orders.filter((o) => o.date === date && isOut(date, o.customerName)).map((o) => o.customerName)).size;
 async function applyOrder(r, c) {
   const now = new Date().toISOString(); const n = (c.order_count || 1) + 1;
   await put({ ...c, nick: c.nick || r.name, order_count: n, is_regular: n >= 10 ? true : !!c.is_regular, memo: r.items, tracking: "", shipped_at: null, updated_at: now,
@@ -2363,7 +2379,7 @@ function ordersHTML() {
   if (!P.date) return h;
   const rows = rowsOf(P.date).map((r) => { const c = byNick(r.name); return { r, c, done: !!(c && arr(c.applied).includes(P.date)) }; });
   const ready = rows.filter((x) => x.c && !x.done && x.r.paid), unpaid = rows.filter((x) => x.c && !x.done && !x.r.paid), need = rows.filter((x) => !x.c), done = rows.filter((x) => x.done);
-  h += `<div class="pc-sum">주문자 <b>${rows.length}명</b> · 연결됨 ${ready.length + unpaid.length + done.length} · <b class="pc-acc">주소 필요 ${need.length}</b></div>`;
+  h += `<div class="pc-sum">주문자 <b>${rows.length}명</b> · 연결됨 ${ready.length + unpaid.length + done.length} · <b class="pc-acc">주소 필요 ${need.length}</b>${outCount(P.date) ? ` · <span class="muted">🏭 위탁·🚀 바로출고 ${outCount(P.date)}명 제외</span>` : ""}</div>`;
   if (ready.length) h += `<button class="btn primary pc-wide" data-pact="all">✓ 입금·주소 확인된 ${ready.length}명 한 번에 송장 목록에 추가</button>`;
   if (need.length) h += `<button class="btn pc-wide pc-orange" data-pact="needall">✎ 주소 필요 ${need.length}명 연속 등록 (카톡 붙여넣기 → Ctrl+Enter → 자동 다음)</button>`;
   if (!ready.length && !need.length && done.length) h += `<div class="pc-done">✓ 이 방송 정리 끝! <button class="btn sm primary" data-pact="xls">⬇ LoIS 대량접수 엑셀</button></div>`;

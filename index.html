@@ -102,7 +102,7 @@ main{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 @media(min-width:1024px){.formgrid{grid-template-columns:1fr 280px}}
 .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-items:end}
 @media(min-width:640px){.fields{grid-template-columns:repeat(4,1fr);gap:12px}}
-@media(min-width:900px){.fields{grid-template-columns:.85fr 1.3fr 1.3fr .9fr .7fr 1fr auto auto 1fr}}
+@media(min-width:1280px){.fields{grid-template-columns:.85fr 1.3fr 1.3fr .9fr .7fr 1fr auto auto 1fr}}
 #fSubmit{grid-column:span 2}
 @media(min-width:900px){#fSubmit{grid-column:auto}}
 .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
@@ -149,8 +149,8 @@ td.amt{color:var(--primary);font-weight:600}
 .g3{display:grid;grid-template-columns:1fr;gap:12px}
 .stack{display:flex;flex-direction:column;gap:12px;min-width:0}
 @media(min-width:768px){.stack{gap:18px}}
-.g2{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:768px){.g3{grid-template-columns:repeat(3,1fr);gap:18px}.g2{grid-template-columns:repeat(2,1fr);gap:18px}}
+.g2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.g2>*,.g3>*{min-width:0}
+@media(min-width:768px){.g3{grid-template-columns:repeat(3,1fr);gap:18px}.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 .list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
 .item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:9px;background:color-mix(in srgb,var(--card2) 70%,transparent);border:1px solid transparent}
 .item.checked{background:color-mix(in srgb,var(--primary) 16%,transparent);border-color:color-mix(in srgb,var(--primary) 60%,transparent)}
@@ -211,6 +211,8 @@ td.amt{color:var(--primary);font-weight:600}
   .overlay .modal{max-width:100%!important;border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   #toasts{bottom:calc(14px + env(safe-area-inset-bottom))}
 }
+/* 손가락으로 누르는 기기(폰·태블릿)는 버튼을 조금 크게 */
+@media(pointer:coarse){.pmb{padding:6px 10px;font-size:12.5px}.chsel{padding:4px 9px;font-size:12px}.chmenu button{padding:10px 18px;font-size:14px}}
 /* 휴대폰 주문 카드 */
 .ocards{display:flex;flex-direction:column}
 tr.grp td{padding:4px 10px 8px!important;border-bottom:2px solid color-mix(in srgb,var(--primary) 35%,var(--border))!important;background:color-mix(in srgb,var(--primary) 6%,transparent)}
@@ -432,8 +434,8 @@ html.pc-only header,html.pc-only #app{display:none!important}
 
   <div class="g2" id="panels3"></div>
   <div class="g2" id="panels2"></div>
-  <section class="card pad" id="productPanel"></section>
   <div class="g2" id="topPanels"></div>
+  <section class="card pad" id="productPanel"></section>
   <section class="card pad" id="chPanel"></section>
   <section class="card pad chart" id="chartPanel"></section>
   <section class="card pad" id="costPanel">
@@ -749,13 +751,17 @@ async function saveWorkbook(wb, filename) {
   catch (e) { console.error(e); toast("엑셀 저장에 실패했어요", "err"); return false; }
 }
 function ordersWorkbook(list, sheet = "주문") {
-  const data = list.map((o) => ({ 날짜: o.date, 고객명: o.customerName, "상품/품목": o.productNumber, 사이즈: o.size || "", 수량: o.quantity, 단가: o.unitPrice, 합계: amt(o), 입금여부: o.isPaid ? "✅" : "❌", 카드: o.isCard ? "✅" : "❌" }));
+  const data = list.map((o) => ({ 날짜: o.date, 고객명: o.customerName, "상품/품목": o.productNumber, 사이즈: o.size || "", 수량: o.quantity, 단가: o.unitPrice, 합계: amt(o), 입금여부: o.isPaid ? "✅" : "❌", 카드: o.isCard ? "✅" : "❌", 채널: chOf(o) }));
   const total = list.reduce((s, o) => s + amt(o), 0);
   const paid = list.filter((o) => o.isPaid || o.isCard).reduce((s, o) => s + amt(o), 0);
-  const ws = XLSX.utils.json_to_sheet(data.length ? data : [{ 날짜: "", 고객명: "", "상품/품목": "", 사이즈: "", 수량: "", 단가: "", 합계: "", 입금여부: "", 카드: "" }]);
+  const ws = XLSX.utils.json_to_sheet(data.length ? data : [{ 날짜: "", 고객명: "", "상품/품목": "", 사이즈: "", 수량: "", 단가: "", 합계: "", 입금여부: "", 카드: "", 채널: "" }]);
   XLSX.utils.sheet_add_aoa(ws, [[""], ["정산 요약"], ["총합계", total], ["입금액", paid], ["미입금액", total - paid]], { origin: `A${data.length + 3}` });
-  ws["!cols"] = [{ wch: 10 }, { wch: 12 }, { wch: 18 }, { wch: 8 }, { wch: 6 }, { wch: 10 }, { wch: 12 }, { wch: 8 }, { wch: 6 }];
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, sheet.slice(0, 30) || "주문"); return wb;
+  ws["!cols"] = [{ wch: 10 }, { wch: 12 }, { wch: 18 }, { wch: 8 }, { wch: 6 }, { wch: 10 }, { wch: 12 }, { wch: 8 }, { wch: 6 }, { wch: 8 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, sheet.slice(0, 30) || "주문");
+  // 채널별 합계 시트
+  const cm = new Map(); list.forEach((o) => { const c = chOf(o); const r = cm.get(c) || (cm.set(c, { 채널: c, 주문수: 0, 수량: 0, 매출: 0, 입금: 0 }), cm.get(c)); if (!isExtra(o)) { r.주문수++; r.수량 += Number(o.quantity) || 0; } r.매출 += amt(o); if (o.isPaid || o.isCard) r.입금 += amt(o); });
+  const chRowsX = [...cm.values()].sort((a, b) => b.매출 - a.매출); if (chRowsX.length) XLSX.utils.book_append_sheet(wb, sheetWithTotal(chRowsX, "채널", ["주문수", "수량", "매출", "입금"]), "채널별");
+  return wb;
 }
 
 /* ───────── derived data ───────── */
@@ -881,7 +887,6 @@ function renderNow() {
   $("#roNotice").classList.toggle("hide", S.canWrite);
   document.body.classList.toggle("ro", !S.canWrite);
   renderMetrics(D); renderFormMeta(); renderMemo(); renderFilters(D); renderTable(D);
-  refreshCustList();
   renderStatement(); renderPanels(D); renderProducts(D); renderCosts(D); renderChart(); renderTop(D);
 }
 function renderMetrics(D) {
@@ -948,7 +953,7 @@ function renderTable(D) {
   const del = $("#bDelSel"); del.classList.toggle("hide", !S.selected.size); del.innerHTML = `<span class="always" style="display:inline">🗑 ${S.selected.size}건 삭제</span>`;
   const bb = $("#bulkBar"); bb.classList.toggle("hide", !S.selected.size || !S.canWrite); bb.querySelector('[data-bulk="paid"]').innerHTML = `<span class="always" style="display:inline">✅ ${S.selected.size}건 입금</span>`;
   const allSel = D.sorted.length > 0 && D.sorted.every((o) => S.selected.has(o.id));
-  const mobile = window.matchMedia("(max-width:700px)").matches;
+  const mobile = window.matchMedia("(max-width:860px)").matches; // 폰·세로 태블릿은 카드 모양
   // 한 번에 300건까지만 그려요 (더 보기로 300건씩 추가) — 전체 날짜 보기에서도 버벅이지 않게
   const limit = S.tableLimit || TABLE_PAGE; const list = D.sorted.slice(0, limit); const rest = D.sorted.length - list.length;
   // 고객(날짜) 묶음 합계 — 한 번만 훑어요
@@ -1001,10 +1006,20 @@ function renderTable(D) {
     if (!list.length) rows = [`<tr><td colspan="11" class="empty">주문이 없습니다</td></tr>`]; else rows = withGroups(rows);
   }
   // 틀(제목줄·더보기)이 같고 줄 수가 같으면 바뀐 줄만 바꿔 끼워요
-  const frame = HTML_V + "|" + head + "|" + foot;
+  // 「더 보기」 버튼 글자(남은 건수)는 틀 비교에서 빼요 — 주문 하나 늘 때마다 표 전체를 다시 그리지 않게
+  const frame = HTML_V + "|" + head + "|" + (rest > 0 ? "more" : "") + foot.replace(moreBtn, "");
   const prev = wrap.__rows, box = mobile ? wrap.querySelector(".ocards") : wrap.querySelector("tbody");
-  if (wrap.__frame === frame && prev && prev.length === rows.length && box && box.children.length === rows.length) {
-    for (let i = 0; i < rows.length; i++) if (rows[i] !== prev[i]) box.children[i].outerHTML = rows[i];
+  if (wrap.__frame === frame && prev && box && box.children.length === prev.length && prev.length && rows.length) {
+    if (prev.length === rows.length) { for (let i = 0; i < rows.length; i++) if (rows[i] !== prev[i]) box.children[i].outerHTML = rows[i]; }
+    else {
+      // 주문이 늘거나 줄면: 같은 앞부분·뒷부분은 그대로 두고 바뀐 가운데만 바꿔 끼워요 (전체를 다시 그리지 않음)
+      const n = Math.min(prev.length, rows.length); let a = 0; while (a < n && prev[a] === rows[a]) a++;
+      let b = 0; while (b < n - a && prev[prev.length - 1 - b] === rows[rows.length - 1 - b]) b++;
+      for (let i = prev.length - b - 1; i >= a; i--) box.children[i].remove();
+      const html = rows.slice(a, rows.length - b).join("");
+      if (html) { if (a === 0) box.insertAdjacentHTML("afterbegin", html); else box.children[a - 1].insertAdjacentHTML("afterend", html); }
+    }
+    const mb = wrap.querySelector('[data-act="tmore"]'); if (mb && moreBtn && mb.outerHTML !== moreBtn) mb.outerHTML = moreBtn;
   } else wrap.innerHTML = head + rows.join("") + foot;
   wrap.__frame = frame; wrap.__rows = rows; wrap.__html = null;
 }
@@ -1530,7 +1545,7 @@ async function importOrders(file, preRows) {
     const ca = Date.parse(String(pick(r, "created_at")).replace(" ", "T"));
     parsed.push({ date, customerName: name, productNumber: String(pick(r, "상품/품목", "상품", "품목", "상품번호", "product_number")).trim(), size: String(pick(r, "사이즈", "옵션", "size")).trim(),
       quantity: Math.max(1, Number(pick(r, "수량", "quantity")) || 1), unitPrice: Number(String(pick(r, "단가", "가격", "unit_price")).replace(/[^\d.-]/g, "")) || 0, _ca: isNaN(ca) ? 0 : ca,
-      isPaid: yes(pick(r, "입금여부", "입금", "is_paid")) || yes(pick(r, "카드", "is_card")), isCard: yes(pick(r, "카드", "is_card")) });
+      isPaid: yes(pick(r, "입금여부", "입금", "is_paid")) || yes(pick(r, "카드", "is_card")), isCard: yes(pick(r, "카드", "is_card")), channel: (() => { const c = String(pick(r, "채널", "판매채널", "channel")).trim(); return c && c !== chList()[0] ? c : ""; })() });
   });
   if (!parsed.length) { toast("불러올 주문을 찾지 못했어요. '고객명'과 '날짜' 칸이 있는 엑셀인지 확인해 주세요", "err", 5000); return; }
   const existing = new Map(); S.orders.forEach((o) => { const k = sig(o); existing.set(k, (existing.get(k) || 0) + 1); });
@@ -1762,6 +1777,7 @@ async function syncOne(date, name, skipShip) {
   for (const x of mine().filter(isExtra)) if (!x.isCard && !!x.isPaid !== allPaid) await api.updateOrder(x.id, { isPaid: allPaid });
 }
 async function openDiscount() {
+  refreshCustList.force = true; refreshCustList();
   if (!S.canWrite) return;
   const date = fullToShort(S.formDate);
   const body = `<p class="muted" style="font-size:12px;margin:0 0 10px">${esc(date)} 주문에 빼는 금액을 한 줄로 넣어요. 금액은 그냥 숫자로 쓰면 자동으로 마이너스가 돼요.</p>
@@ -2020,7 +2036,8 @@ async function openSettings() {
 /* ───────── events ───────── */
 function bind() {
   $("#fProd").addEventListener("focus", refreshProdList);
-  $("#fName").addEventListener("focus", () => { refreshCustList.force = true; refreshCustList(); });
+  // 고객 이름 목록은 입력을 방해하지 않게 잠깐 뒤에(쉬는 틈에) 만들어요
+  $("#fName").addEventListener("focus", () => { clearTimeout(refreshCustList.t); refreshCustList.t = setTimeout(() => (window.requestIdleCallback || ((f) => f()))(() => refreshCustList()), 250); });
   $("#fProd").addEventListener("input", (e) => { const v = e.target.value.trim(); if (LASTPRICE.has(v) && $("#fPrice").value === "") { const pr = LASTPRICE.get(v); if (pr) $("#fPrice").value = pr; } });
   const order = ["#fName", "#fProd", "#fSize", "#fQty", "#fPrice"];
   order.forEach((sel, i) => $(sel).addEventListener("keydown", (e) => {
@@ -2044,7 +2061,8 @@ function bind() {
     clearTimeout(memoT); memoT = setTimeout(async () => { try { await api.setMemo(date, text); $("#memoState").textContent = "저장됨 ✓"; } catch (e) { $("#memoState").textContent = "메모 저장 실패"; } }, 700);
   });
   $("#bAllDates").addEventListener("click", () => { S.showAll = !S.showAll; render(); });
-  $("#search").addEventListener("input", (e) => { S.search = e.target.value.trim(); render(); });
+  // 검색은 글자를 멈추고 0.15초 뒤에 한 번만 걸러요 (타자 칠 때 버벅이지 않게)
+  let searchT = 0; $("#search").addEventListener("input", (e) => { clearTimeout(searchT); const v = e.target.value.trim(); searchT = setTimeout(() => { S.search = v; S.tableLimit = 0; render(); }, v ? 150 : 0); });
   $("#bClearSearch").addEventListener("click", () => { S.search = ""; $("#search").value = ""; render(); });
   $("#bDelSel").addEventListener("click", deleteSelected);
   $("#fDisc").addEventListener("click", openDiscount);
@@ -2076,7 +2094,7 @@ function bind() {
       bodyHTML: `<div style="display:flex;flex-direction:column;gap:8px">${items.map(([id, t, d]) => `<button type="button" class="btn" data-go="${id}" style="height:auto;padding:12px 14px;justify-content:flex-start;text-align:left;flex-direction:column;align-items:flex-start;gap:2px"><b class="always" style="display:block">${t}</b><span class="muted" style="font-size:12px;white-space:normal">${d}</span></button>`).join("")}</div>`,
       onMount: (r) => r.querySelector(".modal").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (!b) return; const id = b.dataset.go; r.querySelector("#mOk").click(); setTimeout(() => $("#" + id).click(), 50); }) });
   });
-  const mq = window.matchMedia("(max-width:700px)");
+  const mq = window.matchMedia("(max-width:860px)");
   (mq.addEventListener ? mq.addEventListener("change", () => render()) : mq.addListener(() => render()));
   $("#costForm").addEventListener("submit", async (e) => {
     e.preventDefault();

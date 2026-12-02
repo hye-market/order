@@ -807,10 +807,10 @@ const api = {
   },
   async deleteOrders(ids, label) {
     let done = 0;
-    const set = new Set(ids); const keep = S.orders; S.orders = S.orders.filter((o) => !set.has(o.id)); render();
+    const set = new Set(ids); const keep = S.orders; const names = new Set(keep.filter((o) => set.has(o.id)).map((o) => o.customerName)); S.orders = S.orders.filter((o) => !set.has(o.id)); render();
     try { for (const part of chunk(ids, 200)) { if (label && ids.length > 200) busy(`${label} (${done}/${ids.length})`); await q(sb.from("orders").delete().in("id", part)); done += part.length; } }
     catch (e) { S.orders = keep; invalidateHTML(); render(); throw e; }
-    softSync();
+    softSync(); pruneFlags(names);
   },
   async updateMany(ids, u) {
     const set = new Set(ids); const prev = []; S.orders.forEach((o) => { if (set.has(o.id)) { prev.push([o, Object.fromEntries(Object.keys(u).map((k) => [k, o[k]]))]); Object.assign(o, u); } }); render();
@@ -842,9 +842,10 @@ const api = {
         await q(sb.from("orders").delete().in("id", part.map((o) => o.id)));
       }
     } catch (e) { S.orders = keepOrders; S.trash = keepTrash; invalidateHTML(); render(); throw e; }
-    touch("trash"); softSync();
+    touch("trash"); softSync(); pruneFlags(new Set(list.map((o) => o.customerName)));
   },
   async restoreOrders(list) {
+    restoreFlags(list.map((t) => t.customerName));
     for (const part of chunk(list, 200)) {
       await q(sb.from("orders").upsert(part.map((t) => ({ id: t.id, shop_id: SHOP, ...toOrder(t) })), { onConflict: "id" }));
       await q(sb.from("trash").delete().in("id", part.map((t) => t.id)));
@@ -873,11 +874,31 @@ function toast(msg, kind = "ok", ms = 2800, action = null) {
   if (action) { const b = document.createElement("button"); b.type = "button"; b.className = "tact"; b.textContent = action.label; b.onclick = () => { t.remove(); action.fn(); }; t.appendChild(b); ms = Math.max(ms, 7000); }
   $("#toasts").appendChild(t); setTimeout(() => t.remove(), ms);
 }
+// 🔖킵 · 🤝공구: 주문 리스트에서 그 고객 주문이 모두 지워지면 칸에서도 자동으로 빠져요 (되돌리면 다시 들어와요)
+const FLAG_UNDO = new Map();
+async function pruneFlags(names) {
+  const kn = new Set(S.config.keepNames || []), gn = new Set(S.config.groupNames || []);
+  let cand = [...names].filter((n) => (kn.has(n) || gn.has(n)) && !S.orders.some((o) => o.customerName === n)); if (!cand.length) return;
+  if (S.cutoff && !S.allLoaded) { try { const rows = await q(sb.from("orders").select("customer_name").eq("shop_id", SHOP).in("customer_name", cand)); const still = new Set((rows || []).map((r) => r.customer_name)); cand = cand.filter((n) => !still.has(n)); } catch (e) { console.warn(e); return; } }
+  cand = cand.filter((n) => !S.orders.some((o) => o.customerName === n)); if (!cand.length) return; // 그 사이 되돌렸으면 그대로 둬요
+  const gi = { ...(S.config.groupInfo || {}) };
+  cand.forEach((n) => { FLAG_UNDO.set(n, { keep: kn.has(n), group: gn.has(n), info: gi[n] }); kn.delete(n); gn.delete(n); delete gi[n]; });
+  await patchConfig({ keepNames: [...kn].sort(cmp), groupNames: [...gn].sort(cmp), groupInfo: gi }); invalidateHTML(); render();
+  const lab = cand.map((n) => `${n}님(${[FLAG_UNDO.get(n).keep ? "킵" : "", FLAG_UNDO.get(n).group ? "공구" : ""].filter(Boolean).join("·")})`);
+  setTimeout(() => toast(`주문이 모두 지워져서 ${lab.slice(0, 3).join(", ")}${lab.length > 3 ? ` 외 ${lab.length - 3}명` : ""}을 칸에서 뺐어요`, "ok", 4000), 400);
+}
+async function restoreFlags(names) {
+  const back = [...new Set(names)].filter((n) => FLAG_UNDO.has(n)); if (!back.length) return;
+  const kn = new Set(S.config.keepNames || []), gn = new Set(S.config.groupNames || []), gi = { ...(S.config.groupInfo || {}) };
+  back.forEach((n) => { const f = FLAG_UNDO.get(n); if (f.keep) kn.add(n); if (f.group) { gn.add(n); if (f.info) gi[n] = f.info; } FLAG_UNDO.delete(n); });
+  await patchConfig({ keepNames: [...kn].sort(cmp), groupNames: [...gn].sort(cmp), groupInfo: gi }); invalidateHTML(); render();
+}
 // ↩ 방금 휴지통으로 보낸 주문을 바로 되돌려요 (화면 먼저, 저장은 뒤에서)
 function undoTrash(list) {
   const ids = new Set(list.map((o) => o.id)); const items = S.trash.filter((t) => ids.has(t.id)); if (!items.length) { toast("이미 되돌렸거나 휴지통에 없어요", "warn"); return; }
   const back = items.map(({ deletedAt, ...o }) => o); const have = new Set(S.orders.map((o) => o.id));
   S.orders.push(...back.filter((o) => !have.has(o.id))); S.trash = S.trash.filter((t) => !ids.has(t.id)); render();
+  restoreFlags(back.map((o) => o.customerName));
   api.restoreOrders(items).then(() => { toast(`${items.length}건을 되돌렸어요`); syncExtras([...new Set(back.map((o) => o.date + "\u0001" + o.customerName))].map((k) => k.split("\u0001"))); })
     .catch((e) => { console.error(e); S.orders = S.orders.filter((o) => !ids.has(o.id)); S.trash.push(...items); render(); toast(errMsg(e), "err"); });
 }
@@ -1440,11 +1461,23 @@ async function groupRestore(rec, info) {
   const log = (S.config.groupDone || []).filter((x) => !(x.n === rec.n && x.done === rec.done && x.od === rec.od));
   await patchConfig({ groupNames: [...set].sort(cmp), groupInfo: gi, groupDone: log }); invalidateHTML(); render(); toast(`${rec.n}님을 다시 공구 고객으로 돌렸어요`);
 }
+// 📊 완료 기록 엑셀: 「완료 기록」 시트 + 「월별 합계」 시트(완료한 달 기준)
+function groupDoneExcel(log) {
+  if (!window.XLSX) { toast("엑셀 기능을 불러오지 못했어요", "err"); return; }
+  const rows = [...log].sort((a, b) => cmp(a.done, b.done) || cmp(a.n, b.n));
+  const ws = XLSX.utils.json_to_sheet(rows.map((r) => ({ 완료월: (r.done || "").slice(0, 7), 완료일: ymd2(r.done), 고객: r.n, 주문일: ymd2(r.od), 출고일: ymd2(r.sd), 상품: r.items || "", 금액: r.t || 0 })));
+  ws["!cols"] = [{ wch: 9 }, { wch: 10 }, { wch: 12 }, { wch: 10 }, { wch: 10 }, { wch: 40 }, { wch: 12 }];
+  const mm = new Map(); rows.forEach((r) => { const k = (r.done || "").slice(0, 7) || "-"; const x = mm.get(k) || (mm.set(k, { 월: k, 건수: 0, 고객수: new Set(), 금액: 0 }), mm.get(k)); x.건수++; x.고객수.add(r.n); x.금액 += r.t || 0; });
+  const ms = XLSX.utils.json_to_sheet([...mm.values()].map((x) => ({ 월: x.월, 건수: x.건수, 고객수: x.고객수.size, 금액: x.금액 })).concat([{ 월: "합계", 건수: rows.length, 고객수: new Set(rows.map((r) => r.n)).size, 금액: rows.reduce((a, r) => a + (r.t || 0), 0) }]));
+  ms["!cols"] = [{ wch: 9 }, { wch: 7 }, { wch: 8 }, { wch: 13 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "완료 기록"); XLSX.utils.book_append_sheet(wb, ms, "월별 합계");
+  saveWorkbook(wb, `${fileTag()}_공구_출고완료_${toFull(new Date())}.xlsx`);
+}
 function openGroupDoneLog() {
   const log = S.config.groupDone || []; if (!log.length) { toast("완료 기록이 없어요", "warn"); return; }
   const body = () => `<div class="muted" style="font-size:12px;margin:-2px 0 8px">최근 출고 완료 ${log.length}건 · 최근 300건까지 보관</div><div class="list" style="max-height:56vh;overflow:auto;margin-top:0">${log.map((r, i) => `<div class="item" style="flex-wrap:wrap;row-gap:2px"><div class="l"><span class="n">${i + 1}</span><span class="nm"><b>${esc(r.n)}</b> <small class="muted">완료 ${esc(ymd2(r.done))}</small></span></div><span class="row" style="gap:6px"><span class="v">${won(r.t || 0)}</span>${S.canWrite ? `<button class="btn sm" data-gdr="${i}"><span class="always" style="display:inline"><i class="ic ic-undo"></i>되돌리기</span></button>` : ""}</span><div class="muted" style="flex-basis:100%;font-size:12px;padding-left:28px">주문일 ${esc(ymd2(r.od) || "-")} · 출고일 ${esc(ymd2(r.sd) || "-")}${r.items ? ` · ${esc(r.items)}` : ""}</div></div>`).join("")}</div>`;
-  modal({ title: "공구 출고 완료 기록", okText: "닫기", cancelText: null, bodyHTML: body(),
-    onMount: (root) => { root.querySelector(".modal").style.maxWidth = "520px"; root.querySelector(".modal").addEventListener("click", (e) => { const b = e.target.closest("[data-gdr]"); if (!b) return; const rec = log[+b.dataset.gdr]; root.querySelector("#mOk").click(); groupRestore(rec); }); } });
+  modal({ title: "공구 출고 완료 기록", okText: "닫기", cancelText: null, bodyHTML: body() + `<button type="button" class="btn sm" id="gdXls" style="margin-top:10px"><span class="always" style="display:inline"><i class="ic ic-down"></i>엑셀 (월별 정산)</span></button>`,
+    onMount: (root) => { root.querySelector(".modal").style.maxWidth = "520px"; root.querySelector("#gdXls").addEventListener("click", () => groupDoneExcel(log)); root.querySelector(".modal").addEventListener("click", (e) => { const b = e.target.closest("[data-gdr]"); if (!b) return; const rec = log[+b.dataset.gdr]; root.querySelector("#mOk").click(); groupRestore(rec); }); } });
 }
 // 🤝 공구 상품별 묶어 보기 — 공구 고객의 기준 주문(주문일)을 상품마다 모아요
 function openGroupProducts() {
@@ -2078,8 +2111,8 @@ const HELP = [
     ["가계부·세무", "위쪽 「가계부·세무」를 누르면 「판매허브 가계부」와 「판매허브 세무」가 새 창으로 열려요. 오더 매출(계좌이체·카드·미입금)은 가계부에 30분마다 자동으로 들어가고, 하루 정리·당월·전체 초기화를 하면 그 자리에서 바로 반영돼요. 지운 날도 가계부에는 그대로 남아요(휴지통으로 옮긴 실수 주문은 빠져요). 같은 메뉴의 「가계부에 지금 반영」으로 언제든 바로 맞추고, 「오더 매출 복사」로 보고 있는 날짜 매출을 나눠서 복사해요."],
   ] },
   { id: "cust", tab: "고객 관리", steps: [
-    ["킵 고객", "주문 리스트 묶음 줄 「킵」을 누르거나 고객 창에서 체크해요. 「킵 고객」 칸에 모이고 「킵 주문만 보기」로 보관 주문만 볼 수 있어요."],
-    ["공구 고객", "공동구매 고객은 묶음 줄 「킵」 옆 「공구」를 누르거나 고객 창에서 「공구 고객」을 체크해요. 「킵 고객」 칸 바로 아래 「공구 고객」 칸에 모이고, 고객마다 「주문일 26-12-03 · 출고일 26-12-05」가 한 줄로 보여요. 날짜를 누르면 달력이 열려 바로 고칠 수 있어요(주문일은 처음엔 마지막 주문 날짜). 출고일이 빠른 고객이 위로 오고 D-2·오늘 출고·○일 지남 표시가 붙어요. 복사 버튼으로 고객별 출고일 안내 문구(주문일·출고일·상품·입금 금액)를 카톡용으로 복사하고, 「상품별 보기」로 공구 상품마다 누가 몇 개 주문했는지 봐요. 출고일이 오늘이거나 지난 공구 고객은 위쪽 「출고 요약」에 「공구 출고 ○명」으로 알려 줘요. 「풀기」로 빼고, 「공구 주문만 보기」나 필터 「공구 고객만」으로 그 고객 주문만 봐요. 보낸 고객은 「출고 완료」를 두 번 누르면(실수 방지) 칸에서 빠지고 기록으로 남아요. 칸 위 「완료 기록」에서 주문일·출고일·상품·금액·완료일을 보고, 「되돌리기」로 다시 공구 고객으로 돌릴 수 있어요(완료 직후 알림창 「되돌리기」도 가능)."],
+    ["킵 고객", "주문 리스트 묶음 줄 「킵」을 누르거나 고객 창에서 체크해요. 「킵 고객」 칸에 모이고 「킵 주문만 보기」로 보관 주문만 볼 수 있어요. 주문 리스트에서 그 고객 주문을 모두 지우면(줄 삭제·선택 삭제·일 리스트 삭제·하루 정리·초기화) 킵·공구 칸에서도 자동으로 빠지고, 「되돌리기」나 휴지통에서 되살리면 다시 들어와요."],
+    ["공구 고객", "공동구매 고객은 묶음 줄 「킵」 옆 「공구」를 누르거나 고객 창에서 「공구 고객」을 체크해요. 「킵 고객」 칸 바로 아래 「공구 고객」 칸에 모이고, 고객마다 「주문일 26-12-03 · 출고일 26-12-05」가 한 줄로 보여요. 날짜를 누르면 달력이 열려 바로 고칠 수 있어요(주문일은 처음엔 마지막 주문 날짜). 출고일이 빠른 고객이 위로 오고 D-2·오늘 출고·○일 지남 표시가 붙어요. 복사 버튼으로 고객별 출고일 안내 문구(주문일·출고일·상품·입금 금액)를 카톡용으로 복사하고, 「상품별 보기」로 공구 상품마다 누가 몇 개 주문했는지 봐요. 출고일이 오늘이거나 지난 공구 고객은 위쪽 「출고 요약」에 「공구 출고 ○명」으로 알려 줘요. 「풀기」로 빼고, 「공구 주문만 보기」나 필터 「공구 고객만」으로 그 고객 주문만 봐요. 보낸 고객은 「출고 완료」를 두 번 누르면(실수 방지) 칸에서 빠지고 기록으로 남아요. 칸 위 「완료 기록」에서 주문일·출고일·상품·금액·완료일을 보고, 「되돌리기」로 다시 공구 고객으로 돌릴 수 있어요(완료 직후 알림창 「되돌리기」도 가능). 「완료 기록」의 「엑셀 (월별 정산)」로 완료 기록과 달마다 건수·고객 수·금액 합계를 엑셀로 받아요."],
     ["거파 고객", "묶음 줄 「거파」나 고객 창에서 표시해요. 주문 입력 위 「거파 고객」 칸과 「거파고객별 누적액」 맨 위에 바로 나타나요. 「풀기」나 누적액의 「선택 삭제」를 하면 두 곳에서 모두 자동으로 빠져요."],
     ["주의 고객", "주문 입력 위 「주의 고객」 칸에 이름(쉼표로 여러 명)과 메모(선택, 예: 반품 잦음)를 넣고 「추가」해요. 메모는 이름 옆과 경고 문구에 같이 보이고, 같은 이름에 메모를 다시 쓰면 바뀌어요. 고객 창에서 체크해도 돼요. 목록 필터 「주의 고객만」으로 그 고객 주문만 봐요. 이름 옆 ×로 빼고, 실수로 뺐으면 알림창 「되돌리기」로 다시 넣어요. 주문 리스트 이름 옆에 「주의」 표시가 붙어요."],
     ["거파고객별 누적액", "년도 구분 없이 전체 기간 미입금이 고객별로 모여요. 작업자가 「선택 삭제」하거나 「풀기」할 때까지 계속 보여요. 복사 버튼으로 한 명씩, 「○명 한 번에」로 거파 안내 문구를 보내요. 「삭제한 고객」에서 되돌려요."],

@@ -499,11 +499,11 @@ const INKS = { gold: "#1a1306", pink: "#2a0612", mint: "#03201a", blue: "#ffffff
 const DEFAULT_ORDER_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문 내역이에요.\n\n{내역}\n\n총 주문 {금액}\n{입금상태}";
 const DEFAULT_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문하신 내역이에요.\n{내역}\n\n📦 상품 금액: {상품금액}\n🚚 배송비: {택배비} {무배기준}\n💰 입금액: {금액}\n{계좌}\n{결제링크}\n{카드링크}\n\n입금 부탁드려요 🙏";
 const DEFAULT_YEAR_TEMPLATE = "{고객}님 안녕하세요.\n거파금액이 확인되어 앞으로 거래가 제한됨을 알려드립니다.\n\n{내역}\n\n거파금액 합계: {금액}\n{계좌}";
-const DEFAULT_CONFIG = { storeName: "", color: "gold", profitRate: 20, vipLine: 500000, vipAuto: true, vipNames: [], yearHide: {}, cardFee: 0, payLink: "", cardLink: "", payLinkOn: true, cardLinkOn: true, keepNames: [], avoidNames: [], shipMode: {}, payMethod: {}, consign: {}, channels: ["라방", "밴드", "인스타", "온라인", "오프라인"], jejuCharge: 7000, jejuFreeCharge: 0, shipFee: 0, packFee: 0, shipAuto: false, shipCharge: 4000, shipFreeLine: 100000, bank: "", account: "", holder: "", template: DEFAULT_TEMPLATE, templateYear: DEFAULT_YEAR_TEMPLATE, templateOrder: DEFAULT_ORDER_TEMPLATE };
+const DEFAULT_CONFIG = { storeName: "", color: "gold", profitRate: 20, vipLine: 500000, vipAuto: true, vipNames: [], yearHide: {}, grandHide: {}, cardFee: 0, payLink: "", cardLink: "", payLinkOn: true, cardLinkOn: true, keepNames: [], avoidNames: [], shipMode: {}, payMethod: {}, consign: {}, channels: ["라방", "밴드", "인스타", "온라인", "오프라인"], jejuCharge: 7000, jejuFreeCharge: 0, shipFee: 0, packFee: 0, shipAuto: false, shipCharge: 4000, shipFreeLine: 100000, bank: "", account: "", holder: "", template: DEFAULT_TEMPLATE, templateYear: DEFAULT_YEAR_TEMPLATE, templateOrder: DEFAULT_ORDER_TEMPLATE };
 
 /* ───────── state ───────── */
 const S = {
-  orders: [], custArchive: [], salesRaw: [], memos: {}, costs: {}, trash: [], customers: {}, yearSel: new Set(), isOwner: false, role: "", loginId: "", config: { ...DEFAULT_CONFIG }, configLoaded: false,
+  orders: [], custArchive: [], salesRaw: [], memos: {}, costs: {}, trash: [], customers: {}, yearSel: new Set(), selMode: {}, psel: { daily: new Set(), grand: new Set() }, isOwner: false, role: "", loginId: "", config: { ...DEFAULT_CONFIG }, configLoaded: false,
   dateFilter: toShort(new Date()), formDate: toFull(new Date()), calMonth: null,
   showAll: false, search: "", payFilter: "", chFilter: "", selected: new Set(), editingId: null, editData: {},
   expanded: {}, mode: "loading", firstLoadDone: false, canWrite: true, statementCustomer: "",
@@ -650,7 +650,7 @@ const api = {
     catch (e) { prev.forEach(([o, p]) => Object.assign(o, p)); invalidateHTML(); render(); throw e; }
     softSync();
   },
-  async markAllPaid() { const was = S.orders.filter((o) => !o.isPaid); was.forEach((o) => { o.isPaid = true; }); render(); try { await q(sb.from("orders").update({ is_paid: true }).eq("shop_id", SHOP).eq("is_paid", false)); } catch (e) { was.forEach((o) => { o.isPaid = false; }); invalidateHTML(); render(); throw e; } softSync(); },
+  async markAllPaid() { const was = S.orders.filter((o) => !o.isPaid && !o.isCard); was.forEach((o) => { o.isPaid = true; }); render(); try { await q(sb.from("orders").update({ is_paid: true }).eq("shop_id", SHOP).eq("is_paid", false).eq("is_card", false)); } catch (e) { was.forEach((o) => { o.isPaid = false; }); invalidateHTML(); render(); throw e; } softSync(); },
   async upsertCust(rows) {
     for (const part of chunk(rows, 300)) await q(sb.from("customer_totals").upsert(part.map((r) => ({ shop_id: SHOP, customer_name: r.customerName, total: Math.round(r.total), updated_at: Date.now() })), { onConflict: "shop_id,customer_name" }));
     touch("customer_totals");
@@ -815,7 +815,7 @@ function derive() {
 }
 const isVipPick = (name) => !!name && (S.config.vipNames || []).includes(name);
 const vip = (t, name) => (isVipPick(name) ? "💎 VIP" : (S.config.vipAuto !== false && Number(t) >= Number(S.config.vipLine || 500000)) ? "💎 VIP" : "🟢 일반");
-// 🔖 킵 · 🚫 기피 · 고객별 택배비(자동/제주·산간/무료)
+// 🔖 킵 · 🚫 거파 · 고객별 택배비(자동/제주·산간/무료)
 const isKeep = (name) => !!name && ((S.config.keepNames || []).includes(name) || PCL.keepOf(name));
 const isAvoid = (name) => !!name && (S.config.avoidNames || []).includes(name);
 const custAddr = (name) => ((S.customers[name] && S.customers[name].address) || "") + " " + PCL.addrOf(name);
@@ -850,7 +850,7 @@ const isOut = (date, name) => outOf(date, name) > 0;
 const payMethodOf = (name) => (S.config.payMethod || {})[name] || ""; // "" = 둘 다, "pay" = 계좌이체, "card" = 카드
 const shipModeOf = (name) => (S.config.shipMode || {})[name] || "auto";
 const isJeju = (name) => { const m = shipModeOf(name); return m === "jeju" || (m === "auto" && PCL.isRemote(custAddr(name))); };
-const tagsOf = (name) => `${isAvoid(name) ? ' <span class="ctag avoid" title="기피 고객">🚫기피</span>' : ""}${isKeep(name) ? ' <span class="ctag keep" title="킵 고객">🔖킵</span>' : ""}`;
+const tagsOf = (name) => `${isAvoid(name) ? ' <span class="ctag avoid" title="거파 고객">🚫거파</span>' : ""}${isKeep(name) ? ' <span class="ctag keep" title="킵 고객">🔖킵</span>' : ""}`;
 async function setNameFlag(key, name, on) { const set = new Set(S.config[key] || []); on ? set.add(name) : set.delete(name); await patchConfig({ [key]: [...set].sort(cmp) }); invalidateHTML(); render(); }
 async function patchConfig(p) { const prev = S.config; const c = { ...S.config, ...p }; S.config = { ...DEFAULT_CONFIG, ...c }; render(); try { await api.setConfig(c); } catch (e) { console.error(e); S.config = prev; invalidateHTML(); render(); toast(errMsg(e), "err"); } }
 
@@ -957,15 +957,15 @@ function renderTable(D) {
   // 한 번에 300건까지만 그려요 (더 보기로 300건씩 추가) — 전체 날짜 보기에서도 버벅이지 않게
   const limit = S.tableLimit || TABLE_PAGE; const list = D.sorted.slice(0, limit); const rest = D.sorted.length - list.length;
   // 고객(날짜) 묶음 합계 — 한 번만 훑어요
-  const gsum = new Map(); for (const o of (S.showAll ? S.orders : D.daily)) { const k = o.date + "\u0001" + o.customerName; const g = gsum.get(k) || (gsum.set(k, { t: 0, p: 0, card: false }), gsum.get(k)); const a = amt(o); g.t += a; if (o.isPaid || o.isCard) g.p += a; if (o.isCard) g.card = true; }
+  const gsum = new Map(); for (const o of (S.showAll ? S.orders : D.daily)) { const k = o.date + "\u0001" + o.customerName; const g = gsum.get(k) || (gsum.set(k, { t: 0, p: 0, card: false, n: 0, np: 0, nc: 0 }), gsum.get(k)); const a = amt(o); g.t += a; if (o.isPaid || o.isCard) g.p += a; if (o.isCard) g.card = true; if (!isExtra(o)) { g.n++; if (o.isCard) g.nc++; else if (o.isPaid) g.np++; } }
   const gc = wrap.__gc || (wrap.__gc = new Map()); if (gc.size > 3000) gc.clear();
   const grpRow = (o) => {
-    const g = gsum.get(o.date + "\u0001" + o.customerName) || { t: 0, p: 0 }; const m = payMethodOf(o.customerName);
+    const g = gsum.get(o.date + "\u0001" + o.customerName) || { t: 0, p: 0, n: 0, np: 0, nc: 0 }; const onPay = g.n > 0 && g.np === g.n, onCard = g.n > 0 && g.nc === g.n;
     const kp = isKeep(o.customerName), av = isAvoid(o.customerName), ot = outOf(o.date, o.customerName), cs = ot === 1, dr = ot === 2, sh = !ot && o.date === toShort(new Date()) && PCL.shipped(o.customerName);
-    const gk = [HTML_V, mobile ? 1 : 0, o.date, o.customerName, g.t, g.p, g.card ? 1 : 0, m, kp ? 1 : 0, av ? 1 : 0, sh ? 1 : 0, ot].join("\u0001"); const hit = gc.get(gk); if (hit) return hit;
+    const gk = [HTML_V, mobile ? 1 : 0, o.date, o.customerName, g.t, g.p, g.card ? 1 : 0, onPay ? 1 : 0, onCard ? 1 : 0, kp ? 1 : 0, av ? 1 : 0, sh ? 1 : 0, ot].join("\u0001"); const hit = gc.get(gk); if (hit) return hit;
     const left = g.t - g.p; const nm = esc(o.customerName), dt = esc(o.date);
     const st = (left <= 0 ? `<span class="c-success">✔ ${g.card ? "카드결제" : "입금"} 완료</span>` : g.p > 0 ? `남음 <b class="c-danger">${won(left)}</b>` : `<span class="c-danger">미입금</span>`) + (cs ? ` · <span class="c-success">📦 출고(위탁배송)</span>` : dr ? ` · <span class="c-success">📦 출고(바로출고)</span>` : sh ? ` · <span class="c-success">📦 출고(송장✓)</span>` : "");
-    const inner = `<span class="gname">${nm}</span><span class="gsum">합계 <b>${won(g.t)}</b> · ${st}</span><span class="gpm"><button type="button" class="pmb${m === "pay" ? " on" : ""}" data-act="pm" data-m="pay" data-name="${nm}" title="계좌이체 손님 — 송금 링크와 계좌로 안내">💸 계좌</button><button type="button" class="pmb${m === "card" ? " on" : ""}" data-act="pm" data-m="card" data-name="${nm}" title="카드 손님 — 카드결제 링크로 안내">💳 카드</button><button type="button" class="pmb cp" data-act="grpcopy" data-name="${nm}" data-date="${dt}" title="이 고객 주문내역 안내 복사">💬 안내</button><span class="gsep"></span><button type="button" class="pmb cs${cs ? " on" : ""}" data-act="gconsign" data-name="${nm}" data-date="${dt}" title="위탁배송(업체 직접 발송) — 체크하면 출고 완료">🏭 위탁</button><button type="button" class="pmb dr${dr ? " on" : ""}" data-act="gdirect" data-name="${nm}" data-date="${dt}" title="바로출고(직접 전달·즉시 발송 등 송장 없이) — 체크하면 출고 완료">🚀 바로출고</button><button type="button" class="pmb kp${kp ? " on" : ""}" data-act="gkeep" data-name="${nm}" title="킵 고객으로 표시/해제">🔖 킵</button><button type="button" class="pmb av${av ? " on" : ""}" data-act="gavoid" data-name="${nm}" title="기피 고객으로 표시/해제">🚫 기피</button></span>`;
+    const inner = `<span class="gname">${nm}</span><span class="gsum">합계 <b>${won(g.t)}</b> · ${st}</span><span class="gpm"><button type="button" class="pmb${onPay ? " on" : ""}" data-act="pm" data-m="pay" data-name="${nm}" data-date="${dt}" title="계좌이체 — 누르면 이 고객 주문이 모두 「입금」 체크돼요">💸 계좌</button><button type="button" class="pmb${onCard ? " on" : ""}" data-act="pm" data-m="card" data-name="${nm}" data-date="${dt}" title="카드 — 누르면 이 고객 주문이 모두 「카드」 체크돼요">💳 카드</button><button type="button" class="pmb cp" data-act="grpcopy" data-name="${nm}" data-date="${dt}" title="이 고객 주문내역 안내 복사">💬 안내</button><span class="gsep"></span><button type="button" class="pmb cs${cs ? " on" : ""}" data-act="gconsign" data-name="${nm}" data-date="${dt}" title="위탁배송(업체 직접 발송) — 체크하면 출고 완료">🏭 위탁</button><button type="button" class="pmb dr${dr ? " on" : ""}" data-act="gdirect" data-name="${nm}" data-date="${dt}" title="바로출고(직접 전달·즉시 발송 등 송장 없이) — 체크하면 출고 완료">🚀 바로출고</button><button type="button" class="pmb kp${kp ? " on" : ""}" data-act="gkeep" data-name="${nm}" title="킵 고객으로 표시/해제">🔖 킵</button><button type="button" class="pmb av${av ? " on" : ""}" data-act="gavoid" data-name="${nm}" title="거파 고객으로 표시/해제">🚫 거파</button></span>`;
     const html = mobile ? `<div class="ogrp">${inner}</div>` : `<tr class="grp"><td colspan="11"><div class="grpin">${inner}</div></td></tr>`; gc.set(gk, html); return html;
   };
   const withGroups = (rows) => { if (S.editingId) return rows; const out = []; for (let i = 0; i < list.length; i++) { out.push(rows[i]); const o = list[i], n = list[i + 1]; if (!n || n.customerName !== o.customerName || n.date !== o.date) out.push(grpRow(o)); } return out; };
@@ -982,7 +982,7 @@ function renderTable(D) {
         <div class="money" ${a < 0 ? 'style="color:var(--danger)"' : ""}>${won(a)}<small>${o.unitPrice ? won(o.unitPrice) : "0원"} × ${esc(o.quantity)}</small></div>
         <div class="what">${esc(o.productNumber || "상품 없음")}${o.size ? ` · ${esc(o.size)}` : ""}${chTag(o)}</div>
         <div class="acts">
-          <label class="pill ${o.isPaid ? "on" : ""}"><input type="checkbox" data-act="paid" data-id="${id}" ${o.isPaid ? "checked" : ""}>${o.isPaid ? "✔ 입금" : "입금 전"}</label>
+          <label class="pill ${o.isPaid && !o.isCard ? "on" : ""}"><input type="checkbox" data-act="paid" data-id="${id}" ${o.isPaid && !o.isCard ? "checked" : ""}>${o.isPaid && !o.isCard ? "✔ 입금" : "입금 전"}</label>
           <label class="pill card ${o.isCard ? "on" : ""}"><input type="checkbox" data-act="card" data-id="${id}" ${o.isCard ? "checked" : ""}>💳 카드</label>
           ${isAutoShip(o) ? `<button class="ib w" data-act="shipdel" data-id="${id}" title="이 고객 택배비 빼기" style="margin-left:auto;color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>` : ""}<button class="ib w" data-act="medit" data-id="${id}" title="수정" ${isAutoShip(o) ? "" : 'style="margin-left:auto"'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
         </div></div>`;
@@ -994,7 +994,7 @@ function renderTable(D) {
     rows = list.map((o) => cachedRow(wrap, o, mobile, () => {
       const id = esc(o.id);
     const chk = `<td class="c"><input type="checkbox" data-act="sel" data-id="${id}" ${S.selected.has(o.id) ? "checked" : ""}></td>`;
-    const pay = `<td class="c"><input type="checkbox" data-act="paid" data-id="${id}" ${o.isPaid ? "checked" : ""}></td><td class="c"><input type="checkbox" data-act="card" data-id="${id}" ${o.isCard ? "checked" : ""}></td>`;
+    const pay = `<td class="c"><input type="checkbox" data-act="paid" data-id="${id}" ${o.isPaid && !o.isCard ? "checked" : ""}></td><td class="c"><input type="checkbox" data-act="card" data-id="${id}" ${o.isCard ? "checked" : ""}></td>`;
     if (S.editingId === o.id) {
       const e = S.editData; const f = (k, t = "text", w = "") => `<td style="padding:5px 6px"><input class="inp sm" data-edit="${k}" type="${t}" value="${esc(e[k])}" style="${w}"></td>`;
       return `<tr>${chk}${f("date", "text", "width:84px")}${f("customerName")}${f("productNumber")}${f("size", "text", "width:70px")}${f("quantity", "number", "width:64px;text-align:right")}${f("unitPrice", "number", "width:90px;text-align:right")}<td class="r amt">${won((Number(e.quantity) || 0) * (Number(e.unitPrice) || 0))}</td>${pay}<td class="c"><button class="ib" data-act="save" data-id="${id}" title="저장" style="color:var(--success)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg></button><button class="ib" data-act="cancel" title="취소" style="color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6 6 18"/></svg></button></td></tr>`;
@@ -1023,18 +1023,20 @@ function renderTable(D) {
   } else wrap.innerHTML = head + rows.join("") + foot;
   wrap.__frame = frame; wrap.__rows = rows; wrap.__html = null;
 }
-function panel(key, title, data, { grade = false, check = false, excel = null, copy = false, copyYear = false } = {}) {
-  const sorted = [...data].sort((a, b) => (b.total || 0) - (a.total || 0));
+function panel(key, title, data, { grade = false, check = false, excel = null, copy = false, copyYear = false, sel = false } = {}) {
+  const sorted = [...data].sort((a, b) => (b.gp ? 1 : 0) - (a.gp ? 1 : 0) || (b.total || 0) - (a.total || 0));
+  const sm = sel && S.selMode[key]; const ps = S.psel[key];
   const exp = !!S.expanded[key]; const vis = exp ? sorted : sorted.slice(0, 10);
   const checked = check ? new Set(lsGet("lo-check-" + key + "-" + S.dateFilter, [])) : null;
-  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">${title}</h2>${excel && sorted.length ? `<button class="btn sm" data-act="pexcel" data-key="${key}"><span class="always" style="display:inline">⬇ 엑셀</span></button>` : ""}${copy && sorted.length ? `<button class="btn sm primary" data-act="unpaidall"><span class="always" style="display:inline">📋 ${sorted.length}명 한 번에</span></button>` : ""}${copyYear && sorted.length ? `<button class="btn sm primary" data-act="yearunpaidall"><span class="always" style="display:inline">📋 ${sorted.length}명 한 번에</span></button>` : ""}</div>`;
+  const selBtns = sel ? selButtons(key, sorted.length) : "";
+  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">${title}</h2>${selBtns}${excel && sorted.length ? `<button class="btn sm" data-act="pexcel" data-key="${key}"><span class="always" style="display:inline">⬇ 엑셀</span></button>` : ""}${copy && sorted.length ? `<button class="btn sm primary" data-act="unpaidall"><span class="always" style="display:inline">📋 ${sorted.length}명 한 번에</span></button>` : ""}${copyYear && sorted.length ? `<button class="btn sm primary" data-act="yearunpaidall"><span class="always" style="display:inline">📋 ${sorted.filter((r) => r.total > 0).length}명 한 번에</span></button>` : ""}</div>`;
   if (!sorted.length) h += `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`;
   else {
     h += `<div class="list">`;
     vis.forEach((d, i) => {
       const on = checked && checked.has(d.customerName);
       const ysel = copyYear && S.yearSel.has(d.customerName);
-      h += `<div class="item ${on || ysel ? "checked" : ""}"><div class="l">${check ? `<input type="checkbox" data-act="pcheck" data-key="${key}" data-name="${esc(d.customerName)}" ${on ? "checked" : ""}>` : ""}${copyYear ? `<input type="checkbox" data-act="ysel" data-name="${esc(d.customerName)}" ${ysel ? "checked" : ""} title="선택 (목록에서 삭제할 고객)">` : ""}<span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(d.customerName)}">${esc(d.customerName)}</button></span>${grade ? `<label class="grade vipck" title="체크하면 금액과 상관없이 VIP"><input type="checkbox" data-act="vipck" data-name="${esc(d.customerName)}" ${isVipPick(d.customerName) ? "checked" : ""}>${vip(d.total, d.customerName)}</label>` : ""}</div><span class="row" style="gap:4px;flex-wrap:nowrap"><span class="v">${won(d.total)}</span>${copyYear ? `<button class="ib" data-act="yearcopy" data-name="${esc(d.customerName)}" title="누적 미입금 안내 문구 복사" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>` : ""}${copy ? `<button class="ib" data-act="unpaidcopy" data-name="${esc(d.customerName)}" title="입금 안내 문구 복사" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>` : ""}</span></div>`;
+      h += `<div class="item ${on || ysel ? "checked" : ""}"><div class="l">${check ? `<input type="checkbox" data-act="pcheck" data-key="${key}" data-name="${esc(d.customerName)}" ${on ? "checked" : ""}>` : ""}${copyYear ? `<input type="checkbox" data-act="ysel" data-name="${esc(d.customerName)}" ${ysel ? "checked" : ""} title="선택 (목록에서 삭제할 고객)">` : ""}${sm ? `<input type="checkbox" class="selck" data-act="psel" data-key="${key}" data-name="${esc(d.customerName)}" ${ps.has(d.customerName) ? "checked" : ""}>` : ""}<span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(d.customerName)}">${esc(d.customerName)}</button>${d.gp ? ' <span class="ctag avoid">🚫거파</span>' : ""}</span>${grade ? `<label class="grade vipck" title="체크하면 금액과 상관없이 VIP"><input type="checkbox" data-act="vipck" data-name="${esc(d.customerName)}" ${isVipPick(d.customerName) ? "checked" : ""}>${vip(d.total, d.customerName)}</label>` : ""}</div><span class="row" style="gap:4px;flex-wrap:nowrap">${d.gp ? `<button class="btn sm" data-act="avoidoff" data-name="${esc(d.customerName)}" title="거파 풀기"><span class="always" style="display:inline">풀기</span></button>` : ""}<span class="v">${won(d.total)}</span>${copyYear ? `<button class="ib" data-act="yearcopy" data-name="${esc(d.customerName)}" title="누적 미입금 안내 문구 복사" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>` : ""}${copy ? `<button class="ib" data-act="unpaidcopy" data-name="${esc(d.customerName)}" title="입금 안내 문구 복사" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>` : ""}</span></div>`;
     });
     h += `</div>`;
     if (sorted.length > 10) h += `<button class="more" data-act="more" data-key="${key}">${exp ? "▲ 접기" : `▼ 더보기 (${sorted.length - 10}명)`}</button>`;
@@ -1047,19 +1049,50 @@ function panel(key, title, data, { grade = false, check = false, excel = null, c
   return h + `</section>`;
 }
 const PANEL_DATA = {};
+// ☑ 선택 → 🗑 삭제 (당일 구매·입금 / 총 누적 합계)
+function selButtons(key, n) {
+  if (!n && !(key === "grand" && Object.keys(S.config.grandHide || {}).length)) return "";
+  const hid = key === "grand" && Object.keys(S.config.grandHide || {}).length ? `<button class="btn sm" data-act="grandhidden" title="목록에서 뺀 고객 되돌리기"><span class="always" style="display:inline">↩ 뺀 고객</span></button>` : "";
+  if (!S.selMode[key]) return `<span class="row" style="gap:6px">${hid}${n ? `<button class="btn sm" data-act="selmode" data-key="${key}"><span class="always" style="display:inline">☑ 선택</span></button>` : ""}</span>`;
+  const k = S.psel[key].size;
+  return `<span class="row" style="gap:6px"><button class="btn sm" data-act="pselall" data-key="${key}"><span class="always" style="display:inline">전체</span></button><button class="btn sm danger" data-act="seldo" data-key="${key}" ${k ? "" : "disabled"}><span class="always" style="display:inline">🗑 ${k}명 ${key === "daily" ? "주문 삭제" : "목록에서 빼기"}</span></button><button class="btn sm" data-act="selmode" data-key="${key}"><span class="always" style="display:inline">취소</span></button></span>`;
+}
+async function selDo(key) {
+  const names = [...S.psel[key]]; if (!names.length) return;
+  if (key === "daily") {
+    const set = new Set(names); const list = S.orders.filter((o) => set.has(o.customerName) && (S.showAll || o.date === S.dateFilter));
+    const sum = list.reduce((s, o) => s + amt(o), 0);
+    if (!(await modal({ title: `🗑 ${names.length}명 주문 ${list.length}건 삭제`, message: `${S.showAll ? "전체 날짜" : S.dateFilter} ${names.slice(0, 5).join(", ")}${names.length > 5 ? ` 외 ${names.length - 5}명` : ""}의 주문 ${list.length}건(합계 ${won(sum)})을 주문 리스트에서 지워요.\n♻ 휴지통으로 옮겨져서 되돌릴 수 있어요.`, okText: "삭제", danger: true }))) return;
+    S.psel.daily = new Set(); S.selMode.daily = false;
+    try { await api.trashOrders(list, list.length > 200 ? "휴지통으로 옮기는 중" : null); toast(`${list.length}건을 휴지통으로 옮겼어요`); } catch (e) { console.error(e); toast(errMsg(e), "err"); } finally { busy(null); }
+    return;
+  }
+  const rows = (PANEL_DATA.grand && PANEL_DATA.grand.sorted) || [];
+  if (!(await modal({ title: `👥 ${names.length}명 목록에서 빼기`, message: `「고객별 총 누적 합계」 목록에서만 빼요. 주문·매출 기록은 그대로예요.\n「↩ 뺀 고객」에서 되돌릴 수 있고, 새 주문으로 금액이 늘면 다시 보여요.`, okText: "빼기" }))) return;
+  const m = { ...(S.config.grandHide || {}) }; names.forEach((n) => { const r = rows.find((x) => x.customerName === n); m[n] = r ? r.total : 0; });
+  S.psel.grand = new Set(); S.selMode.grand = false; await patchConfig({ grandHide: m }); toast(`${names.length}명을 목록에서 뺐어요`);
+}
+async function openGrandHidden() {
+  const hid = S.config.grandHide || {}; const names = Object.keys(hid).sort(cmp); if (!names.length) return;
+  const res = await modal({ title: "↩ 총 누적 합계에서 뺀 고객", okText: "되돌리기",
+    bodyHTML: `<div class="list" style="max-height:50vh;overflow:auto">${names.map((n) => `<label class="item" style="cursor:pointer"><div class="l"><input type="checkbox" class="ghck" value="${esc(n)}"><span class="nm">${esc(n)}</span></div><span class="v">${won(hid[n])}</span></label>`).join("")}</div>`,
+    validate: () => { const v = [...document.querySelectorAll(".ghck:checked")].map((x) => x.value); if (!v.length) { toast("되돌릴 고객을 체크해 주세요", "warn"); return false; } return v; } });
+  if (!res) return; const m = { ...hid }; res.forEach((n) => delete m[n]); await patchConfig({ grandHide: m }); toast(`${res.length}명을 되돌렸어요`);
+}
 function panelBuyPaid(D) {
   const key = "daily";
   const sorted = [...D.buyPaid].sort((a, b) => b.total - a.total || cmp(a.customerName, b.customerName));
   const exp = !!S.expanded[key]; const vis = exp ? sorted : sorted.slice(0, 10);
   const checked = new Set(lsGet("lo-check-" + key + "-" + S.dateFilter, []));
   const tot = sorted.reduce((s, r) => s + r.total, 0), paid = sorted.reduce((s, r) => s + r.paid, 0);
-  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">📅 ${S.showAll ? "전체" : "당일"} 고객별 구매·입금</h2>${sorted.length ? `<span class="row" style="gap:6px"><span class="muted" style="font-size:12px">구매 <b class="c-primary">${won(tot)}</b> · 입금 <b class="c-success">${won(paid)}</b></span>${S.config.cardLink ? `<button class="btn sm${S.config.cardLinkOn !== false ? " primary" : ""}" data-act="cardlinktg" title="안내 문구에 카드결제 링크 넣기/빼기"><span class="always" style="display:inline">💳 카드링크 ${S.config.cardLinkOn !== false ? "넣음 ✓" : "안 넣음"}</span></button>` : ""}<button class="btn sm" data-act="orderall" title="고객별 주문내역을 차례로 복사"><span class="always" style="display:inline">🧾 ${sorted.length}명 한 번에</span></button></span>` : ""}</div>`;
+  const sm = !!S.selMode[key];
+  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">📅 ${S.showAll ? "전체" : "당일"} 고객별 구매·입금</h2>${selButtons(key, sorted.length)}${sorted.length && !sm ? `<span class="row" style="gap:6px"><span class="muted" style="font-size:12px">구매 <b class="c-primary">${won(tot)}</b> · 입금 <b class="c-success">${won(paid)}</b></span>${S.config.cardLink ? `<button class="btn sm${S.config.cardLinkOn !== false ? " primary" : ""}" data-act="cardlinktg" title="안내 문구에 카드결제 링크 넣기/빼기"><span class="always" style="display:inline">💳 카드링크 ${S.config.cardLinkOn !== false ? "넣음 ✓" : "안 넣음"}</span></button>` : ""}<button class="btn sm" data-act="orderall" title="고객별 주문내역을 차례로 복사"><span class="always" style="display:inline">🧾 ${sorted.length}명 한 번에</span></button></span>` : ""}</div>`;
   if (!sorted.length) return h + `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p></section>`;
   h += `<div class="list">`;
   vis.forEach((d, i) => {
     const on = checked.has(d.customerName); const left = d.total - d.paid;
     const st = left <= 0 ? `<span class="c-success" style="font-size:11.5px">✔ 입금완료</span>` : d.paid > 0 ? `<span style="font-size:11.5px">입금 <b class="c-success">${won(d.paid)}</b> · 남음 <b class="c-danger">${won(left)}</b></span>` : `<span class="c-danger" style="font-size:11.5px">미입금</span>`;
-    h += `<div class="item ${on ? "checked" : ""}"><div class="l"><input type="checkbox" data-act="pcheck" data-key="${key}" data-name="${esc(d.customerName)}" ${on ? "checked" : ""} title="포장 완료 표시"><span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(d.customerName)}">${esc(d.customerName)}</button>${tagsOf(d.customerName)}${left <= 0 && PCL.ready() && !custAddr(d.customerName).trim() ? ` <button type="button" class="ctag addr" data-act="cust" data-name="${esc(d.customerName)}" title="입금 완료 — 배송 주소가 없어요">📮주소 필요</button>` : ""}</span></div>
+    h += `<div class="item ${on ? "checked" : ""}"><div class="l">${sm ? `<input type="checkbox" class="selck" data-act="psel" data-key="${key}" data-name="${esc(d.customerName)}" ${S.psel.daily.has(d.customerName) ? "checked" : ""} title="선택 (주문 삭제)">` : `<input type="checkbox" data-act="pcheck" data-key="${key}" data-name="${esc(d.customerName)}" ${on ? "checked" : ""} title="포장 완료 표시">`}<span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(d.customerName)}">${esc(d.customerName)}</button>${tagsOf(d.customerName)}${left <= 0 && PCL.ready() && !custAddr(d.customerName).trim() ? ` <button type="button" class="ctag addr" data-act="cust" data-name="${esc(d.customerName)}" title="입금 완료 — 배송 주소가 없어요">📮주소 필요</button>` : ""}</span></div>
       <span class="row" style="gap:4px;flex-wrap:nowrap"><span style="text-align:right;line-height:1.3"><span class="v">${won(d.total)}</span><br>${st}</span><button class="ib" data-act="ordercopy" data-name="${esc(d.customerName)}" title="주문내역 카톡 보내기 (복사)" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7L5.6 21l4-2.4c.8.1 1.6.2 2.4.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></button></span></div>`;
   });
   h += `</div>`;
@@ -1069,6 +1102,14 @@ function panelBuyPaid(D) {
 function yearHideMap() { const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2); return ((S.config.yearHide || {})[yy]) || {}; }
 // 목록에서 삭제한 고객은 숨겨요. 삭제한 뒤 미입금이 더 늘면(새 주문) 다시 보여요.
 function yearUnpaidRows() { const hid = yearHideMap(); return yearUnpaidRowsAll().filter((r) => r.total > 0).filter((r) => !(r.customerName in hid) || r.total > Number(hid[r.customerName])); }
+// 📌 거파고객별 누적액 = 올해 누적 미입금 고객 + 🚫거파 고객(풀기·삭제 전까지 해·금액 상관없이 계속)
+function gpaRows() {
+  const base = yearUnpaidRows(); const flagged = S.config.avoidNames || []; if (!flagged.length) return base;
+  const fs = new Set(flagged), all = {};
+  for (const o of S.orders) if (fs.has(o.customerName) && !o.isPaid && !o.isCard) all[o.customerName] = (all[o.customerName] || 0) + amt(o);
+  const have = new Set(base.map((r) => r.customerName));
+  return [...base.map((r) => (fs.has(r.customerName) ? { ...r, gp: true, total: Math.max(r.total, all[r.customerName] || 0) } : r)), ...flagged.filter((n) => !have.has(n)).map((n) => ({ customerName: n, total: all[n] || 0, gp: true }))];
+}
 function yearUnpaidRowsAll() {
   const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
   if (S.yearUnpaid && S.yearUnpaid.yy === yy) return S.yearUnpaid.rows;
@@ -1085,16 +1126,18 @@ async function loadYearUnpaid() {
     render();
   } catch (e) { console.warn("unpaid_totals_year 없음", e); }
 }
+function grandRows(D) { const h = S.config.grandHide || {}; return D.grandCust.filter((r) => !(r.customerName in h) || r.total > Number(h[r.customerName])); }
 function renderPanels(D) {
   const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
   if (S.yearUnpaid && S.yearUnpaid.yy !== yy && !S.yearUnpaidLoading) { S.yearUnpaidLoading = true; loadYearUnpaid().finally(() => { S.yearUnpaidLoading = false; }); }
-  setHTML($("#panels3"), panelBuyPaid(D) + `<div class="stack">` + flagPanelsHTML()
+  setHTML($("#panels3"), panelBuyPaid(D) + `<div class="stack">`
     + panel("unpaid", `⚠ ${S.showAll ? "전체" : "당일"} 고객별 미입금 <span class='muted' style='font-size:11px;font-weight:400'>📋 = 입금 안내 복사</span>`, D.unpaidCust, { copy: true })
-    + panel("yearunpaid", `📌 고객별 누적 미입금 <span class='muted' style='font-size:11px;font-weight:400'>20${yy}년 전체</span>`, yearUnpaidRows(), { excel: `누적_미입금_20${yy}년`, copyYear: true })
+    + flagPanelsHTML()
+    + panel("yearunpaid", `📌 거파고객별 누적액 <span class='muted' style='font-size:11px;font-weight:400'>20${yy}년 미입금 + 🚫거파 고객</span>`, gpaRows(), { excel: `거파고객별_누적액_20${yy}년`, copyYear: true })
     + `</div>`);
-  setHTML($("#panels2"), panel("monthly", "📆 월 누적 합계", D.monthlyCust, { grade: true, excel: "월_누적_합계" }) + panel("grand", "👥 고객별 총 누적 합계", D.grandCust, { grade: true, excel: "고객별_총_누적_합계" }));
+  setHTML($("#panels2"), panel("monthly", "📆 월 누적 합계", D.monthlyCust, { grade: true, excel: "월_누적_합계" }) + panel("grand", "👥 고객별 총 누적 합계", grandRows(D), { grade: true, excel: "고객별_총_누적_합계", sel: true }));
 }
-// 🔖 킵 고객 · 🚫 기피 고객 따로 보기
+// 🔖 킵 고객 · 🚫 거파 고객 따로 보기
 function flagPanelsHTML() {
   // 주문을 한 번만 훑어서 킵 고객별 보관 건수·금액을 모아요
   const by = new Map(); const keepCfg = new Set(S.config.keepNames || []);
@@ -1105,11 +1148,7 @@ function flagPanelsHTML() {
   h += names.length ? `<div class="list">${rowsK.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.n)}">${esc(r.n)}</button>${r.last ? ` <small class="muted">마지막 ${esc(r.last)}</small>` : ""}</span></div><span class="row" style="gap:6px;flex-wrap:nowrap"><span style="text-align:right;line-height:1.3;font-size:12px">${r.cnt ? `보관 <b>${r.cnt}건</b><br><b class="c-danger">${won(r.sum)}</b>` : `<span class="muted">보관 주문 없음</span>`}</span>${(S.config.keepNames || []).includes(r.n) ? `<button class="btn sm" data-act="keepoff" data-name="${esc(r.n)}" title="킵 풀기"><span class="always" style="display:inline">풀기</span></button>` : ""}</span></div>`).join("")}</div>`
     : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">고객 이름을 눌러 「🔖 킵 고객」을 체크하면 여기에 모여요. 택배 주소록에서 킵으로 한 고객도 함께 보여요.</p>`;
   h += `</section>`;
-  const av = (S.config.avoidNames || []).slice().sort(cmp);
-  h += `<section class="card pad"><h2 class="ttl">🚫 기피 고객 <span class="muted" style="font-size:12px;font-weight:400">${av.length}명</span></h2>`;
-  h += av.length ? `<div class="list">${av.map((n, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(n)}">${esc(n)}</button></span></div><button class="btn sm" data-act="avoidoff" data-name="${esc(n)}"><span class="always" style="display:inline">풀기</span></button></div>`).join("")}</div>`
-    : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">고객 이름을 눌러 「🚫 기피 고객」을 체크하면 여기에 모이고, 그 이름으로 주문을 넣을 때 경고가 떠요.</p>`;
-  return h + `</section>`;
+  return h;
 }
 // 📈 이번 달 단골 TOP 5 · 많이 팔린 상품 TOP 10
 function renderTop(D) {
@@ -1275,7 +1314,7 @@ function openUnpaidAll(mode = "day") {
   const D = derive();
   const year = mode === "year", ord = mode === "order";
   const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
-  const list = [...(year ? yearUnpaidRows() : ord ? D.buyPaid : D.unpaidCust)].sort((a, b) => cmp(a.customerName, b.customerName));
+  const list = [...(year ? gpaRows().filter((r) => r.total > 0) : ord ? D.buyPaid : D.unpaidCust)].sort((a, b) => cmp(a.customerName, b.customerName));
   if (!list.length) { toast(ord ? "주문이 없어요" : "미입금 고객이 없어요 🎉"); return; }
   const key = year ? "lo-yearunpaid-sent-20" + yy : (ord ? "lo-order-sent-" : "lo-unpaid-sent-") + (S.showAll ? "all" : S.dateFilter);
   const done = new Set(lsGet(key, []));
@@ -1411,7 +1450,7 @@ function renderCustHint() {
   const info = S.customers[name]; const known = info || S.orders.some((o) => o.customerName === name) || S.custArchive.some((c) => c.customerName === name);
   if (!known) { el.innerHTML = `<span class="muted">🆕 새 고객</span>` + PCL.hint(name); return; }
   const st = custStats(name);
-  const bits = [`${isAvoid(name) ? '<b class="c-danger">🚫 기피 고객이에요!</b> ' : ""}<b>${esc(name)}</b> ${vip(st.grand, name)}${isKeep(name) ? ' <span class="ctag keep">🔖킵</span>' : ""}`];
+  const bits = [`${isAvoid(name) ? '<b class="c-danger">🚫 거파 고객이에요!</b> ' : ""}<b>${esc(name)}</b> ${vip(st.grand, name)}${isKeep(name) ? ' <span class="ctag keep">🔖킵</span>' : ""}`];
   if (st.unpaid) bits.push(`<span class="c-danger">미입금 ${won(st.unpaid)}</span>`);
   if (info && info.memo) bits.push(`📝 ${esc(info.memo)}`);
   if (info && info.phone) bits.push(`📞 ${esc(info.phone)}`);
@@ -1444,7 +1483,7 @@ async function openCustomer(name) {
       <div class="metric"><div class="lab">이번 달</div><div class="val c-success" style="font-size:15px">${won(st.monthTotal)}</div></div>
       <div class="metric"><div class="lab">미입금</div><div class="val c-danger" style="font-size:15px">${won(st.unpaid)}</div></div></div>
     <label class="row" style="gap:6px;font-size:13px;margin-bottom:8px"><input type="checkbox" id="cuVip" ${isVipPick(name) ? "checked" : ""}> 💎 VIP로 지정 <span class="muted" style="font-size:11px">(금액과 상관없이)</span></label>
-    <div class="row" style="gap:14px;margin-bottom:8px;font-size:13px"><label class="row" style="gap:6px"><input type="checkbox" id="cuKeep" ${(S.config.keepNames || []).includes(name) ? "checked" : ""}> 🔖 킵 고객</label><label class="row" style="gap:6px"><input type="checkbox" id="cuAvoid" ${isAvoid(name) ? "checked" : ""}> 🚫 기피 고객</label></div>
+    <div class="row" style="gap:14px;margin-bottom:8px;font-size:13px"><label class="row" style="gap:6px"><input type="checkbox" id="cuKeep" ${(S.config.keepNames || []).includes(name) ? "checked" : ""}> 🔖 킵 고객</label><label class="row" style="gap:6px"><input type="checkbox" id="cuAvoid" ${isAvoid(name) ? "checked" : ""}> 🚫 거파 고객</label></div>
     ${PCL.keepOf(name) ? `<div class="muted" style="font-size:11px;margin:-4px 0 8px">택배 주소록에도 킵으로 되어 있어요 (택배 화면에서 풀 수 있어요)</div>` : ""}
     <div class="row" style="gap:6px;margin-bottom:10px;font-size:13px"><span>🚚 택배비</span>${[["auto", "자동"], ["jeju", "🏝 제주·산간"], ["free", "무료"]].map(([v, l]) => `<label class="row" style="gap:4px"><input type="radio" name="cuShip" value="${v}" ${shipModeOf(name) === v ? "checked" : ""}>${l}</label>`).join("")}<span class="muted" style="font-size:11px">${shipModeOf(name) === "auto" ? (isJeju(name) ? "(주소로 제주·산간 확인됨)" : "(주소 기준)") : ""}</span></div>
     <div class="row" style="gap:10px"><div class="field" style="flex:1;min-width:140px"><label>연락처</label><input class="inp" id="cuPhone" value="${esc(info.phone)}" inputmode="tel" placeholder="010-0000-0000"></div></div>
@@ -1497,14 +1536,14 @@ async function openYearHidden() {
 }
 function yearUnpaidText(name) {
   const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
-  const row = yearUnpaidRows().find((r) => r.customerName === name);
-  const list = S.orders.filter((o) => o.customerName === name && String(o.date).startsWith(yy + "-") && !o.isPaid && !o.isCard).sort((a, b) => cmp(a.date, b.date));
+  const gp = isAvoid(name); const row = gpaRows().find((r) => r.customerName === name);
+  const list = S.orders.filter((o) => o.customerName === name && (gp || String(o.date).startsWith(yy + "-")) && !o.isPaid && !o.isCard).sort((a, b) => cmp(a.date, b.date) || xr(a) - xr(b));
   const loadedSum = list.reduce((s, o) => s + amt(o), 0);
-  const total = row ? row.total : loadedSum;
+  const total = row ? Math.max(row.total, loadedSum) : loadedSum;
   let items = list.map((o) => `· ${o.date} ${o.productNumber || "상품"}${o.size ? " / " + o.size : ""} ×${o.quantity} = ${won(amt(o))}`).join("\n");
   if (total > loadedSum) items += (items ? "\n" : "") + `· 그 이전 주문 ${won(total - loadedSum)}`;
   const tpl = S.config.templateYear || DEFAULT_YEAR_TEMPLATE;
-  return fillTpl(tpl, { name, date: `20${yy}년`, items, total, acc: payMethodOf(name) === "card" ? "" : accountLine() || "(계좌는 설정에서 입력해 주세요)", list, method: payMethodOf(name) });
+  return fillTpl(tpl, { name, date: gp ? "그동안" : `20${yy}년`, items, total, acc: payMethodOf(name) === "card" ? "" : accountLine() || "(계좌는 설정에서 입력해 주세요)", list, method: payMethodOf(name) });
 }
 
 /* ───────── excel import ───────── */
@@ -1617,6 +1656,23 @@ function pickFile(accept, cb) {
   inp.addEventListener("change", () => { const f = inp.files[0]; inp.remove(); if (f) cb(f); });
   document.body.appendChild(inp); inp.click();
 }
+const PARCEL_HELP = [
+  ["택배센터 열기", "위쪽 「📦 택배」를 누르면 열려요. 주소 끝에 #택배 를 붙여 열면 택배센터만 바로 떠요(포장 담당 기기용)."],
+  ["🧾 방송 주문", "날짜를 고르면 그날 주문한 고객이 모여요. 입금·주소가 확인된 고객은 「✓ ○명 한 번에 송장 목록에 추가」로 한 번에 넣어요. 🏭 위탁·🚀 바로출고로 표시한 고객은 자동으로 빠져요."],
+  ["주소 없는 고객", "「⚠ 택배 주소 없음」 고객은 「✎ 주소 필요 ○명 연속 등록」을 눌러 카톡으로 받은 주소를 붙여넣고 Ctrl+Enter → 다음 고객으로 자동으로 넘어가요."],
+  ["💬 카톡 입력", "고객이 카톡으로 보낸 이름·연락처·주소를 통째로 붙여넣으면 자동으로 나눠서 주소록에 저장돼요. 처음 온 고객은 「카톡 주소로 새 등록」을 눌러요."],
+  ["📋 송장 목록", "오늘 보낼 고객 목록이에요. 「⬇ LoIS 대량접수 엑셀」로 CJ대한통운 LoIS에 한 번에 올릴 파일을 받아요."],
+  ["📦 송장 카드", "고객 한 명씩 「① 받는분 복사」「② 주소 복사」로 LoIS에 직접 넣을 때 써요. 송장번호를 넣고 「송장 저장」을 누르면 📦 송장✓ 표시가 붙어요."],
+  ["🧾 송장 일괄입력", "LoIS에서 받은 송장번호 목록을 붙여넣으면 고객과 맞춰서 한 번에 저장돼요. 저장된 고객은 주문 리스트에 「📦 출고(송장✓)」로 보여요."],
+  ["발송 안내", "「💬 오늘 발송 안내 전체 복사」로 송장번호가 담긴 발송 안내 문구를 복사해 카톡으로 보내요. 한 명만 보낼 때는 「발송 안내 복사」."],
+  ["킵 · 단골", "고객 카드의 「킵」을 누르면 킵 고객이 되고 주문 화면의 「🔖 킵 고객」에도 같이 보여요."],
+  ["주소록 백업", "「⬇ 주소록」(컴퓨터)으로 고객 주소록 전체를 엑셀로 받아 둘 수 있어요."],
+];
+function openParcelHelp() {
+  modal({ title: "❓ 택배센터 사용법", okText: "닫기", cancelText: null,
+    bodyHTML: `<div style="max-height:62vh;overflow:auto">${PARCEL_HELP.map(([t, d], i) => `<div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)"><div style="flex:none;width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--primary-ink);font-weight:800;font-size:12px;display:grid;place-items:center">${i + 1}</div><div><b style="font-size:13.5px">${esc(t)}</b><div class="muted" style="font-size:12.5px;line-height:1.6;margin-top:2px">${esc(d)}</div></div></div>`).join("")}</div>`,
+    onMount: (r) => { r.querySelector(".modal").style.maxWidth = "560px"; } });
+}
 const HELP = [
   { id: "before", tab: "라방 전", steps: [
     ["앱 열기", "컴퓨터·태블릿·폰 중 쓸 기기에서 이 앱을 열고 아이디·비밀번호로 로그인해요. 위쪽에 「● 실시간 동기화」가 보이면 모든 기기가 같은 주문을 봐요."],
@@ -1627,23 +1683,24 @@ const HELP = [
   { id: "during", tab: "라방 중", steps: [
     ["주문 받기", "고객명 → 상품 → 사이즈 → 수량 → 단가 순서로 쓰고 엔터를 누르면 다음 칸으로, 마지막 칸에서 엔터를 누르면 주문이 들어가요. 폰에서는 「추가」 버튼을 눌러요."],
     ["상품 이름은 똑같이", "같은 상품은 늘 같은 이름으로 써 주세요. 그래야 상품별 수량과 원가 계산이 맞아요."],
-    ["바로 입금한 고객", "주문할 때 「입금」에 체크하거나, 목록에서 입금 칸을 눌러요. 카드 결제는 「카드」에 체크하면 입금도 자동으로 돼요."],
+    ["입금·카드 체크", "주문마다 「입금」 또는 「카드」 중 하나만 체크돼요(하나를 체크하면 다른 칸은 자동으로 풀려요). 고객 주문 아래 줄의 「💸 계좌」를 누르면 그 고객 주문이 모두 입금으로, 「💳 카드」를 누르면 모두 카드로 한꺼번에 체크돼요. 다시 누르면 풀려요."],
     ["단골 고객 확인", "고객명을 쓰면 아래에 등급·미입금·메모가 바로 보여요. 이름(밑줄)을 누르면 연락처·주소·메모를 저장할 수 있어요."],
     ["여러 명이 같이 입력", "한 사람은 폰, 한 사람은 컴퓨터로 입력해도 같은 목록에 바로 쌓여요."],
     ["잘못 넣었을 때", "목록의 ✏ 버튼으로 고치고, 체크해서 「선택 삭제」로 지워요. 지운 주문은 「♻ 휴지통」에 30일 동안(또는 다음 당월초기화 전까지) 남아서 되돌릴 수 있어요."],
   ] },
   { id: "after", tab: "라방 후", steps: [
     ["미입금 확인", "「⚠ 고객별 미입금」에서 고객 옆 📋를 누르면 주문 내역 + 금액 + 계좌가 담긴 문구가 복사돼요. 카톡에 붙여넣어 보내요."],
-    ["올해 누적 미입금", "「📌 고객별 누적 미입금」에는 올해 전체 기간의 미입금이 고객별로 모여 있어요. 📋로 한 명씩, 「○명 한 번에」로 모두에게 거파 안내 문구(앞으로 거래 제한 안내)를 복사할 수 있어요."],
+    ["거파고객별 누적액", "「📌 거파고객별 누적액」에는 올해 미입금이 고객별로 모이고, 🚫거파로 표시한 고객은 해가 바뀌어도 「풀기」나 「선택 삭제」를 할 때까지 맨 위에 계속 보여요. 📋로 한 명씩, 「○명 한 번에」로 거파 안내 문구를 보내요."],
     ["미입금 한 번에", "「📋 ○명 한 번에」를 누르면 미입금 고객 문구가 모두 나와요. 차례로 「복사」 → 카톡 붙여넣기 하면 보낸 고객에 ✓ 표시가 남아요."],
     ["입금 들어오면", "주문 목록에서 그 고객 「입금」 칸을 체크해요. 「고객 검색」에 이름을 쓰면 빨리 찾아요."],
-    ["포장 준비", "「📦 상품/품목별 수량」에서 오늘 나간 상품 개수를 보고, 「📅 당일 고객별 구매·입금」에서 포장 끝난 고객을 체크해요. 고객마다 입금완료/남은 금액이 함께 보여요."],
+    ["포장 준비", "「📦 상품/품목별 수량」에서 오늘 나간 상품 개수를 보고, 「📅 당일 고객별 구매·입금」에서 포장 끝난 고객을 체크해요. 「☑ 선택」을 누르면 고객을 골라 그날 주문을 한꺼번에 지울 수 있어요(휴지통으로 가서 되돌릴 수 있어요)."],
     ["정산서 보내기", "「📄 고객 정산서」에서 고객을 골라 「카톡용 복사」나 「엑셀」로 보내요."],
     ["백업", "위쪽 「💾 백업 → 오늘 백업」으로 하루 한 번 받아 두면 안심이에요. 주문·고객별·상품별이 한 파일에 들어가요. (폰은 ⋯ 더보기 안에 있어요)"],
   ] },
   { id: "month", tab: "월말", steps: [
     ["매출 확인", "「월 판매총액」「월 순매출」「월 순이익(추정)」과 아래 매출 그래프로 한 달을 확인해요. 순이익 카드에 마우스를 올리면 계산 방법이 나와요."],
-    ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 고객별 누적 미입금」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·기피 고객", "고객 이름을 누르고 「🔖 킵 고객」「🚫 기피 고객」을 체크하면 아래 「🔖 킵 고객」「🚫 기피 고객」 칸에 따로 모여요. 기피 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요. 옆의 「🔖 킵」「🚫 기피」로 바로 표시할 수 있어요."], ["판매채널", "주문은 기본 「라방」으로 들어가요. 주문 입력칸 맨 앞 「채널」에서 미리 고르거나, 주문 리스트 상품 옆 채널칸에서 언제든 바꿔요. 목록에서 「📡 전체 채널」을 바꾸면 그 채널 주문만 보이고, 「📡 채널별 매출」에서 채널마다 매출을 봐요. 채널 이름은 ⚙ 설정에서 바꿔요."], ["위탁배송", "업체가 직접 보내는 주문은 주문 리스트 고객별 줄의 「🏭 위탁」을 누르면 📦 출고(위탁배송), 「🚀 바로출고」를 누르면 📦 출고(바로출고)로 표시돼요(송장 없이 직접 전달·즉시 발송할 때). 제목 옆 필터에서 「📦 출고 대기」를 고르면 입금은 됐는데 아직 안 보낸 고객만 보여요."], ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 위 검색칸은 고객 이름과 상품 이름 모두 찾아요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
+    ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 거파고객별 누적액」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·거파 고객", "주문 리스트 고객 줄의 「🔖 킵」「🚫 거파」를 누르거나 고객 이름을 눌러 체크해요. 킵 고객은 「🔖 킵 고객」 칸에, 거파 고객은 「📌 거파고객별 누적액」 맨 위에 모여요. 거파 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요. 옆의 「🔖 킵」「🚫 거파」로 바로 표시할 수 있어요."], ["판매채널", "주문은 기본 「라방」으로 들어가요. 주문 입력칸 맨 앞 「채널」에서 미리 고르거나, 주문 리스트 상품 옆 채널칸에서 언제든 바꿔요. 목록에서 「📡 전체 채널」을 바꾸면 그 채널 주문만 보이고, 「📡 채널별 매출」에서 채널마다 매출을 봐요. 채널 이름은 ⚙ 설정에서 바꿔요."], ["위탁배송", "업체가 직접 보내는 주문은 주문 리스트 고객별 줄의 「🏭 위탁」을 누르면 📦 출고(위탁배송), 「🚀 바로출고」를 누르면 📦 출고(바로출고)로 표시돼요(송장 없이 직접 전달·즉시 발송할 때). 제목 옆 필터에서 「📦 출고 대기」를 고르면 입금은 됐는데 아직 안 보낸 고객만 보여요."], ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 위 검색칸은 고객 이름과 상품 이름 모두 찾아요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
+    ["총 누적 합계 정리", "「👥 고객별 총 누적 합계」에서 「☑ 선택」 → 고객 체크 → 「목록에서 빼기」를 누르면 목록에서만 빠져요(매출 기록은 그대로). 「↩ 뺀 고객」에서 되돌려요."],
     ["일매출초기화", "그날 정리가 끝나면 날짜를 고른 뒤 「일매출초기화」를 눌러요. 그날 주문만 지워지고 매출 그래프와 고객 누적 합계에는 남아요. 휴지통은 그대로예요."],
     ["당월초기화", "새 달이 시작되면 「💾 백업 → 전체 백업」을 받은 뒤 「당월초기화」를 눌러요. 지난달 주문은 지워지지만 매출 그래프와 고객 누적 합계는 남아요. 이때 ♻ 휴지통도 함께 비워져요."],
     ["비용 점검", "⚙ 설정의 순이익 비율, 카드 수수료, 택배비, 포장비가 실제와 맞는지 한 번씩 확인해요."],
@@ -1725,8 +1782,8 @@ async function addOrder() {
   const price = $("#fPrice").value === "" ? 0 : Number($("#fPrice").value) || 0;
   const isCard = $("#fCard").checked;
   const nm0 = $("#fName").value.trim();
-  if (isAvoid(nm0) && !(await modal({ title: `🚫 ${nm0}님은 기피 고객이에요`, message: "그래도 주문을 추가할까요?", okText: "추가", danger: true }))) { $("#fName").focus(); return; }
-  const o = { date: fullToShort(S.formDate), customerName: $("#fName").value.trim() || "(미입력)", productNumber: $("#fProd").value.trim(), size: $("#fSize").value.trim(), quantity: qty, unitPrice: price, isPaid: $("#fPaid").checked || isCard, isCard, createdAt: Date.now(), channel: $("#fCh").value === chList()[0] ? "" : $("#fCh").value };
+  if (isAvoid(nm0) && !(await modal({ title: `🚫 ${nm0}님은 거파 고객이에요`, message: "그래도 주문을 추가할까요?", okText: "추가", danger: true }))) { $("#fName").focus(); return; }
+  const o = { date: fullToShort(S.formDate), customerName: $("#fName").value.trim() || "(미입력)", productNumber: $("#fProd").value.trim(), size: $("#fSize").value.trim(), quantity: qty, unitPrice: price, isPaid: $("#fPaid").checked && !isCard, isCard, createdAt: Date.now(), channel: $("#fCh").value === chList()[0] ? "" : $("#fCh").value };
   // 입력칸은 바로 비우고 다음 주문을 받을 수 있게 해요 (저장은 뒤에서)
   const form = { n: $("#fName").value, p: $("#fProd").value, s: $("#fSize").value, q: $("#fQty").value, pr: $("#fPrice").value, paid: $("#fPaid").checked, card: $("#fCard").checked };
   $("#fName").value = ""; $("#fProd").value = ""; $("#fSize").value = ""; $("#fQty").value = 1; $("#fPrice").value = ""; $("#fPaid").checked = false; $("#fCard").checked = false; renderCustHint();
@@ -1760,6 +1817,7 @@ async function syncOne(date, name, skipShip) {
   const items = mine().filter((o) => !isExtra(o));
   const goods = items.reduce((s, o) => s + amt(o), 0);
   const allPaid = items.length > 0 && items.every((o) => o.isPaid || o.isCard);
+  const allCard = allPaid && items.every((o) => o.isCard); // 상품이 모두 카드면 택배비·할인 줄도 카드로
   const c = S.config, mode = shipModeOf(name), jeju = isJeju(name);
   const under = goods <= (Number(c.shipFreeLine) || 0);
   const fee = under ? Number(jeju ? c.jejuCharge : c.shipCharge) || 0 : (jeju ? Number(c.jejuFreeCharge) || 0 : 0);
@@ -1768,13 +1826,13 @@ async function syncOne(date, name, skipShip) {
     const need = !!c.shipAuto && mode !== "free" && fee > 0 && items.length > 0 && goods > 0;
     // 작업자가 이 날 이 고객의 택배비 줄을 지웠으면(휴지통에 있으면) 다시 붙이지 않아요.
     const waived = S.trash.some((t) => isAutoShip(t) && t.date === date && t.customerName === name);
-    if (need && !ships.length && !waived) await api.addOrder({ date, customerName: name, productNumber: SHIP_NAME, size: "", quantity: 1, unitPrice: fee, isPaid: allPaid, isCard: false, createdAt: Date.now(), channel: items[0].channel || "" });
+    if (need && !ships.length && !waived) await api.addOrder({ date, customerName: name, productNumber: SHIP_NAME, size: "", quantity: 1, unitPrice: fee, isPaid: allPaid && !allCard, isCard: allCard, createdAt: Date.now(), channel: items[0].channel || "" });
     else if (need && ships.length > 1) await api.deleteOrders(ships.slice(1).map((o) => o.id));
     else if (!need && ships.length && c.shipAuto) await api.deleteOrders(ships.map((o) => o.id));
     if (need && ships.length && Number(ships[0].unitPrice) !== fee) await api.updateOrder(ships[0].id, { unitPrice: fee });
   }
   if (!items.length) return;
-  for (const x of mine().filter(isExtra)) if (!x.isCard && !!x.isPaid !== allPaid) await api.updateOrder(x.id, { isPaid: allPaid });
+  for (const x of mine().filter(isExtra)) { const wantP = allPaid && !allCard; if (!!x.isPaid !== wantP || !!x.isCard !== allCard) await api.updateOrder(x.id, { isPaid: wantP, isCard: allCard }); }
 }
 async function openDiscount() {
   refreshCustList.force = true; refreshCustList();
@@ -1855,7 +1913,7 @@ async function bulkAction(kind) {
   }
   const items = list.filter((o) => !isAutoShip(o));
   const target = items.length ? items : list;
-  const u = kind === "card" ? { isPaid: true, isCard: true } : kind === "paid" ? { isPaid: true, isCard: false } : { isPaid: false, isCard: false };
+  const u = kind === "card" ? { isPaid: false, isCard: true } : kind === "paid" ? { isPaid: true, isCard: false } : { isPaid: false, isCard: false };
   const label = kind === "card" ? "카드" : kind === "paid" ? "입금" : "미입금";
   if (kind === "unpaid" && !(await modal({ title: `${target.length}건을 미입금으로 되돌릴까요?`, message: "입금·카드 체크가 모두 풀려요.", okText: "되돌리기" }))) return;
   S.selected.clear();
@@ -1864,7 +1922,7 @@ async function bulkAction(kind) {
   await syncExtras(pairsOf(target));
 }
 async function markAllPaid() {
-  const list = S.orders.filter((o) => !o.isPaid);
+  const list = S.orders.filter((o) => !o.isPaid && !o.isCard);
   if (!list.length) { toast("이미 모두 입금 처리되어 있어요", "warn"); return; }
   if (!(await modal({ title: "모든 주문을 입금 처리할까요?", message: `미입금 ${list.length}건이 입금으로 바뀌어요.`, okText: "입금 처리" }))) return;
   try { await api.markAllPaid(); toast("전체 입금 처리했어요"); }
@@ -2001,7 +2059,7 @@ async function openSettings() {
     <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">「📅 당일 고객별 구매·입금」의 💬·「○명 한 번에」에 쓰여요. 바뀌는 칸: {고객} {날짜} {내역} {금액} {입금상태} {계좌} {상품금액} {택배비} {무배기준} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplOrderReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
     ${sec("📌 누적 미입금(거파) 안내 문구")}
     <textarea class="inp" id="sTplYear" rows="7" style="width:100%">${esc(c.templateYear || DEFAULT_YEAR_TEMPLATE)}</textarea>
-    <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">「📌 고객별 누적 미입금」의 📋·「○명 한 번에」에 쓰여요. 바뀌는 칸: {고객} {날짜} {내역} {금액} {계좌} {상품금액} {택배비} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplYearReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
+    <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">「📌 거파고객별 누적액」의 📋·「○명 한 번에」에 쓰여요. 바뀌는 칸: {고객} {날짜} {내역} {금액} {계좌} {상품금액} {택배비} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplYearReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
     </div>`;
   const ok = await modal({
     title: "⚙ 업체 설정", bodyHTML: body, okText: "저장",
@@ -2036,6 +2094,8 @@ async function openSettings() {
 /* ───────── events ───────── */
 function bind() {
   $("#fProd").addEventListener("focus", refreshProdList);
+  $("#fPaid").addEventListener("change", (e) => { if (e.target.checked) $("#fCard").checked = false; });
+  $("#fCard").addEventListener("change", (e) => { if (e.target.checked) $("#fPaid").checked = false; });
   // 고객 이름 목록은 입력을 방해하지 않게 잠깐 뒤에(쉬는 틈에) 만들어요
   $("#fName").addEventListener("focus", () => { clearTimeout(refreshCustList.t); refreshCustList.t = setTimeout(() => (window.requestIdleCallback || ((f) => f()))(() => refreshCustList()), 250); });
   $("#fProd").addEventListener("input", (e) => { const v = e.target.value.trim(); if (LASTPRICE.has(v) && $("#fPrice").value === "") { const pr = LASTPRICE.get(v); if (pr) $("#fPrice").value = pr; } });
@@ -2115,8 +2175,9 @@ function bind() {
     const t = e.target; const act = t.dataset.act; const id = t.dataset.id;
     if (act === "sel") { t.checked ? S.selected.add(id) : S.selected.delete(id); render(); }
     else if (act === "selall") { const D = derive(); D.sorted.forEach((o) => t.checked ? S.selected.add(o.id) : S.selected.delete(o.id)); render(); }
-    else if (act === "paid") updateOrder(id, { isPaid: t.checked });
-    else if (act === "card") updateOrder(id, t.checked ? { isCard: true } : { isCard: false });
+    // 입금·카드는 둘 중 하나만: 하나를 체크하면 다른 칸은 자동으로 풀려요
+    else if (act === "paid") updateOrder(id, t.checked ? { isPaid: true, isCard: false } : { isPaid: false, isCard: false });
+    else if (act === "card") updateOrder(id, t.checked ? { isCard: true, isPaid: false } : { isCard: false, isPaid: false });
   });
   tw.addEventListener("input", (e) => { const k = e.target.dataset.edit; if (!k) return; S.editData[k] = e.target.value; const tr = e.target.closest("tr"); const a = tr && tr.querySelector(".amt"); if (a) a.textContent = won((Number(S.editData.quantity) || 0) * (Number(S.editData.unitPrice) || 0)); });
   const saveEdit = async () => {
@@ -2132,7 +2193,14 @@ function bind() {
     if (b.dataset.act === "edit") { const o = S.orders.find((x) => x.id === b.dataset.id); if (!o) return; S.editingId = o.id; S.editData = { date: o.date, customerName: o.customerName, productNumber: o.productNumber, size: o.size || "", quantity: o.quantity, unitPrice: o.unitPrice }; renderNow(); const f = tw.querySelector("[data-edit=customerName]"); f && f.focus(); }
     else if (b.dataset.act === "medit") openEditModal(b.dataset.id);
     else if (b.dataset.act === "cust") openCustomer(b.dataset.name);
-    else if (b.dataset.act === "pm") { const n = b.dataset.name, v = b.dataset.m; const m = { ...(S.config.payMethod || {}) }; if (m[n] === v) delete m[n]; else m[n] = v; patchConfig({ payMethod: m }).then(() => toast(m[n] ? `${n}님은 ${v === "card" ? "💳 카드결제" : "💸 계좌이체"} 문구로 안내돼요` : `${n}님은 계좌·카드 모두 안내돼요`)); }
+    else if (b.dataset.act === "pm") {
+      // 💸 계좌 / 💳 카드 → 위 주문들의 입금/카드 칸이 한꺼번에 체크돼요 (다시 누르면 풀려요)
+      const n = b.dataset.name, v = b.dataset.m, d = b.dataset.date; const items = S.orders.filter((o) => o.date === d && o.customerName === n && !isAutoShip(o));
+      const on = b.classList.contains("on"); const u = on ? { isPaid: false, isCard: false } : v === "card" ? { isPaid: false, isCard: true } : { isPaid: true, isCard: false };
+      const m = { ...(S.config.payMethod || {}) }; if (on) delete m[n]; else m[n] = v; if (JSON.stringify(m) !== JSON.stringify(S.config.payMethod || {})) patchConfig({ payMethod: m });
+      api.updateMany(items.map((o) => o.id), u).then(() => syncExtras([[d, n]])).catch((err) => { console.error(err); toast(errMsg(err), "err"); });
+      toast(on ? `${n}님 ${v === "card" ? "카드" : "입금"} 체크를 풀었어요` : `${n}님 주문 ${items.length}건 ${v === "card" ? "💳 카드" : "💸 입금"} 체크했어요`);
+    }
     else if (b.dataset.act === "chpick") { e.stopPropagation(); openChMenu(b); }
     else if (b.dataset.act === "gconsign" || b.dataset.act === "gdirect") {
       const n = b.dataset.name, d = b.dataset.date, k = d + "|" + n, v = b.dataset.act === "gconsign" ? 1 : 2, label = v === 1 ? "🏭 위탁배송" : "🚀 바로출고"; const c = { ...(S.config.consign || {}) };
@@ -2143,7 +2211,7 @@ function bind() {
     else if (b.dataset.act === "gkeep" || b.dataset.act === "gavoid") {
       const n = b.dataset.name, keep = b.dataset.act === "gkeep", key = keep ? "keepNames" : "avoidNames"; const on = !(S.config[key] || []).includes(n);
       if (keep && !on && PCL.keepOf(n)) toast("택배 주소록에서도 킵으로 되어 있어요 — 택배 화면에서 풀어 주세요", "warn", 3500);
-      setNameFlag(key, n, on).then(() => toast(`${n}님 ${keep ? "🔖 킵" : "🚫 기피"} ${on ? "표시했어요" : "풀었어요"}`));
+      setNameFlag(key, n, on).then(() => toast(`${n}님 ${keep ? "🔖 킵" : "🚫 거파"} ${on ? "표시했어요" : "풀었어요"}`));
     }
     else if (b.dataset.act === "grpcopy") { shareText(orderText(b.dataset.name, b.dataset.date), `${b.dataset.name}님 주문내역을 복사했어요 — 카톡에 붙여넣으세요`); }
     else if (b.dataset.act === "tmore") { S.tableLimit = (S.tableLimit || TABLE_PAGE) + TABLE_PAGE; renderNow(); }
@@ -2188,7 +2256,7 @@ function bind() {
     } else if (act === "keepoff") {
       setNameFlag("keepNames", b.dataset.name, false).then(() => toast(`${b.dataset.name}님 킵을 풀었어요`));
     } else if (act === "avoidoff") {
-      setNameFlag("avoidNames", b.dataset.name, false).then(() => toast(`${b.dataset.name}님 기피를 풀었어요`));
+      setNameFlag("avoidNames", b.dataset.name, false).then(() => toast(`${b.dataset.name}님 거파를 풀었어요`));
     } else if (act === "keepview") {
       S.payFilter = "keep"; $("#payFilter").value = "keep"; S.showAll = true; S.tableLimit = 0; render(); setTimeout(() => $("#tableCard").scrollIntoView({ behavior: "smooth" }), 60);
     } else if (act === "ordercopy") {
@@ -2196,17 +2264,27 @@ function bind() {
     } else if (act === "orderall") {
       openUnpaidAll("order");
     } else if (act === "yselall") {
-      const names = yearUnpaidRows().map((r) => r.customerName); const all = names.length && names.every((n) => S.yearSel.has(n));
+      const names = gpaRows().map((r) => r.customerName); const all = names.length && names.every((n) => S.yearSel.has(n));
       S.yearSel = all ? new Set() : new Set(names); render();
     } else if (act === "ydel") {
-      const names = yearUnpaidRows().filter((r) => S.yearSel.has(r.customerName));
+      const names = gpaRows().filter((r) => S.yearSel.has(r.customerName));
       if (!names.length) return;
       if (!confirmInline(b, `한 번 더 누르면 ${names.length}명 삭제`)) return;
       const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
       const hide = { ...(S.config.yearHide || {}) }; const m = { ...(hide[yy] || {}) };
-      names.forEach((r) => { m[r.customerName] = r.total; }); hide[yy] = m;
-      S.yearSel = new Set(); patchConfig({ yearHide: hide });
-      toast(`${names.length}명을 누적 미입금 목록에서 삭제했어요 (주문은 그대로예요)`);
+      const av = new Set(S.config.avoidNames || []);
+      names.forEach((r) => { m[r.customerName] = r.total; av.delete(r.customerName); }); hide[yy] = m;
+      S.yearSel = new Set(); patchConfig({ yearHide: hide, avoidNames: [...av].sort(cmp) });
+      toast(`${names.length}명을 거파고객별 누적액에서 삭제했어요 (거파 표시도 풀었어요 · 주문은 그대로예요)`);
+    } else if (act === "selmode") {
+      const k = b.dataset.key; S.selMode[k] = !S.selMode[k]; S.psel[k] = new Set(); invalidateHTML(); render();
+    } else if (act === "pselall") {
+      const k = b.dataset.key; const names = k === "daily" ? derive().buyPaid.map((r) => r.customerName) : ((PANEL_DATA.grand && PANEL_DATA.grand.sorted) || []).map((r) => r.customerName);
+      const all = names.length && names.every((n) => S.psel[k].has(n)); S.psel[k] = all ? new Set() : new Set(names); render();
+    } else if (act === "seldo") {
+      selDo(b.dataset.key);
+    } else if (act === "grandhidden") {
+      openGrandHidden();
     } else if (act === "yhidden") {
       openYearHidden();
     } else if (act === "yearunpaidall") {
@@ -2229,6 +2307,7 @@ function bind() {
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (t.id === "stSel") { S.statementCustomer = t.value; t.blur(); render(); }
+    if (t.dataset && t.dataset.act === "psel") { const k = t.dataset.key; t.checked ? S.psel[k].add(t.dataset.name) : S.psel[k].delete(t.dataset.name); render(); return; }
     if (t.dataset && t.dataset.act === "ysel") { t.checked ? S.yearSel.add(t.dataset.name) : S.yearSel.delete(t.dataset.name); render(); return; }
     if (t.dataset && t.dataset.act === "vipck") { setVipPick(t.dataset.name, t.checked).then(() => toast(t.checked ? `${t.dataset.name}님을 VIP로 지정했어요` : `${t.dataset.name}님 VIP 지정을 풀었어요`)); return; }
     if (t.dataset && t.dataset.act === "pcheck") { const k = "lo-check-" + t.dataset.key + "-" + S.dateFilter; const set = new Set(lsGet(k, [])); t.checked ? set.add(t.dataset.name) : set.delete(t.dataset.name); lsSet(k, [...set]); render(); }
@@ -2531,7 +2610,7 @@ function openCenter(view) {
   if (!root) {
     root = document.createElement("div"); root.id = "pcRoot";
     root.innerHTML = `<div class="pc-bar"><b>📦 택배 센터</b><span class="pc-sync muted">주소록 ${P.list.length}명</span><span style="flex:1"></span>
-      <button class="btn sm" data-pact="bulk">🧾 송장 일괄입력</button><button class="btn sm" data-pact="xls">⬇ LoIS 대량접수 엑셀</button><button class="btn sm desk-only" data-pact="book">⬇ 주소록</button><button class="btn sm" data-pact="close">${document.documentElement.classList.contains("pc-only") ? "📋 주문 화면" : "✕ 닫기"}</button></div>
+      <button class="btn sm" data-pact="help" title="택배센터 사용법">❓ 사용법</button><button class="btn sm" data-pact="bulk">🧾 송장 일괄입력</button><button class="btn sm" data-pact="xls">⬇ LoIS 대량접수 엑셀</button><button class="btn sm desk-only" data-pact="book">⬇ 주소록</button><button class="btn sm" data-pact="close">${document.documentElement.classList.contains("pc-only") ? "📋 주문 화면" : "✕ 닫기"}</button></div>
       <div class="pc-tabs"><button data-pview="orders">🧾 방송 주문</button><button data-pview="list">📋 송장 목록</button><button data-pview="input">💬 카톡 입력</button><button data-pview="card">📦 송장 카드</button></div>
       <div class="pc-grid"><section class="pc-col" id="pcOrders"></section><section class="pc-col" id="pcList"></section><section class="pc-col pc-side"><div class="pc-side-tabs"><button data-pview="card">📦 송장 카드</button><button data-pview="input">💬 카톡·새 고객</button></div><div id="pcCard"></div><div id="pcInput"></div></section></div><datalist id="pcBook"></datalist>`;
     document.body.appendChild(root); bindCenter(root);
@@ -2562,6 +2641,7 @@ function bindCenter(root) {
   root.addEventListener("click", async (e) => {
     const b = e.target.closest("button"); if (!b) return;
     const d = b.dataset; const c = byId(P.selId);
+    if (d.pact === "help") { openParcelHelp(); return; }
     if (d.pview) { P.view = d.pview; paint(); return; }
     if (d.pday) { P.date = d.pday; paint(); return; }
     if (d.pid) { P.selId = d.pid; P.editing = false; P.copied = ""; P.view = "card"; paint(); return; }

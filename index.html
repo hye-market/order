@@ -218,7 +218,7 @@ tr.grp td{padding:4px 10px 8px!important;border-bottom:2px solid color-mix(in sr
 .ogrp{padding:6px 12px 10px;border-bottom:2px solid color-mix(in srgb,var(--primary) 35%,var(--border));background:color-mix(in srgb,var(--primary) 6%,transparent)}
 .gname{font-weight:700}.gsum{color:var(--muted)}.gsum b{color:var(--text)}.gpm{display:flex;gap:4px;margin-left:auto}
 .pmb{font:inherit;font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;white-space:nowrap}
-.pmb.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}.pmb.kp.on{background:#127a66;border-color:#127a66}.pmb.av.on{background:#c0362c;border-color:#c0362c}.gsep{width:1px;align-self:stretch;background:var(--border);margin:0 2px}.pmb.cp{border-color:var(--primary);color:var(--primary)}
+.pmb.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}.pmb.kp.on{background:#127a66;border-color:#127a66}.pmb.cs.on{background:#5b4bc4;border-color:#5b4bc4}.pmb.av.on{background:#c0362c;border-color:#c0362c}.gsep{width:1px;align-self:stretch;background:var(--border);margin:0 2px}.pmb.cp{border-color:var(--primary);color:var(--primary)}
 /* 화면 밖 칸은 그리지 않아 스크롤·클릭이 가벼워요 */
 #tableWrap tbody tr{content-visibility:auto;contain-intrinsic-size:auto 44px}
 .ocard{content-visibility:auto;contain-intrinsic-size:auto 96px}
@@ -408,7 +408,7 @@ html.pc-only header,html.pc-only #app{display:none!important}
   <section class="card" id="tableCard">
     <div class="row between pad" style="border-bottom:1px solid var(--border)">
       <h2 class="ttl">📋 주문 리스트 <span class="muted" id="listCount" style="font-size:12px;font-weight:400"></span>
-        <select class="inp" id="payFilter" title="입금 상태로 걸러 보기" style="width:auto;height:30px;padding:0 6px;font-size:12px;margin-left:6px;vertical-align:middle"><option value="">전체</option><option value="unpaid">미입금만</option><option value="paid">입금(계좌)만</option><option value="card">카드만</option><option value="keep">🔖 킵 고객만</option></select></h2>
+        <select class="inp" id="payFilter" title="입금 상태로 걸러 보기" style="width:auto;height:30px;padding:0 6px;font-size:12px;margin-left:6px;vertical-align:middle"><option value="">전체</option><option value="unpaid">미입금만</option><option value="paid">입금(계좌)만</option><option value="card">카드만</option><option value="keep">🔖 킵 고객만</option><option value="ready">📦 출고 대기 (입금 완료)</option><option value="consign">🏭 위탁배송</option></select></h2>
       <div class="row">
         <span class="row hide" id="bulkBar" style="gap:6px"><button class="btn sm w" data-bulk="paid"></button><button class="btn sm w" data-bulk="card"><span class="always" style="display:inline">💳 카드</span></button><button class="btn sm w" data-bulk="unpaid"><span class="always" style="display:inline">↩ 미입금</span></button><button class="btn sm w" data-bulk="date"><span class="always" style="display:inline">📅 날짜 변경</span></button></span>
         <button class="btn danger sm hide w" id="bDelSel"></button>
@@ -461,6 +461,7 @@ const shortToFull = (s) => { const p = String(s).split("-"); return p.length ===
 const fullToShort = (s) => s ? s.slice(2) : "";
 let collator; try { collator = new Intl.Collator("ko"); } catch { collator = null; }
 const cmp = (a, b) => a === b ? 0 : collator ? collator.compare(a || "", b || "") : String(a || "").localeCompare(String(b || ""));
+const newId = () => { try { if (crypto.randomUUID) return crypto.randomUUID(); } catch {} const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128; const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join(""); return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; };
 const amt = (o) => (Number(o.quantity) || 0) * (Number(o.unitPrice) || 0);
 // 자동 택배비 줄 / 할인·쿠폰 줄 (마이너스 금액) = "부속 줄"
 const SHIP_NAME = "🚚 택배비";
@@ -487,7 +488,7 @@ const INKS = { gold: "#1a1306", pink: "#2a0612", mint: "#03201a", blue: "#ffffff
 const DEFAULT_ORDER_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문 내역이에요.\n\n{내역}\n\n총 주문 {금액}\n{입금상태}";
 const DEFAULT_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문하신 내역이에요.\n{내역}\n\n📦 상품 금액: {상품금액}\n🚚 배송비: {택배비} {무배기준}\n💰 입금액: {금액}\n{계좌}\n{결제링크}\n{카드링크}\n\n입금 부탁드려요 🙏";
 const DEFAULT_YEAR_TEMPLATE = "{고객}님 안녕하세요.\n거파금액이 확인되어 앞으로 거래가 제한됨을 알려드립니다.\n\n{내역}\n\n거파금액 합계: {금액}\n{계좌}";
-const DEFAULT_CONFIG = { storeName: "", color: "gold", profitRate: 20, vipLine: 500000, vipAuto: true, vipNames: [], yearHide: {}, cardFee: 0, payLink: "", cardLink: "", payLinkOn: true, cardLinkOn: true, keepNames: [], avoidNames: [], shipMode: {}, payMethod: {}, jejuCharge: 7000, jejuFreeCharge: 0, shipFee: 0, packFee: 0, shipAuto: false, shipCharge: 4000, shipFreeLine: 100000, bank: "", account: "", holder: "", template: DEFAULT_TEMPLATE, templateYear: DEFAULT_YEAR_TEMPLATE, templateOrder: DEFAULT_ORDER_TEMPLATE };
+const DEFAULT_CONFIG = { storeName: "", color: "gold", profitRate: 20, vipLine: 500000, vipAuto: true, vipNames: [], yearHide: {}, cardFee: 0, payLink: "", cardLink: "", payLinkOn: true, cardLinkOn: true, keepNames: [], avoidNames: [], shipMode: {}, payMethod: {}, consign: {}, jejuCharge: 7000, jejuFreeCharge: 0, shipFee: 0, packFee: 0, shipAuto: false, shipCharge: 4000, shipFreeLine: 100000, bank: "", account: "", holder: "", template: DEFAULT_TEMPLATE, templateYear: DEFAULT_YEAR_TEMPLATE, templateOrder: DEFAULT_ORDER_TEMPLATE };
 
 /* ───────── state ───────── */
 const S = {
@@ -604,9 +605,13 @@ function applyOrderEvent(p) {
   softSync();
 }
 const api = {
+  // 화면에 먼저 넣고(기다림 없음) 서버에는 뒤에서 저장해요. 실패하면 화면에서 다시 빼요.
   async addOrder(o) {
-    const d = await q(sb.from("orders").insert({ shop_id: SHOP, ...toOrder(o) }).select().single());
-    const n = fromOrder(d); if (!S.orders.some((x) => x.id === n.id)) S.orders.push(n); render(); softSync(); return n;
+    const id = o.id || newId(); const n = { ...o, id };
+    if (!S.orders.some((x) => x.id === id)) S.orders.push(n); render();
+    try { await q(sb.from("orders").insert({ id, shop_id: SHOP, ...toOrder(n) })); }
+    catch (e) { S.orders = S.orders.filter((x) => x.id !== id); render(); throw e; }
+    softSync(); return n;
   },
   async addOrders(list, label) {
     const parts = chunk(list, 300); let done = 0;
@@ -614,20 +619,26 @@ const api = {
     touch("orders");
   },
   async updateOrder(id, u) {
-    await q(sb.from("orders").update(toOrder(u)).eq("id", id));
-    const o = S.orders.find((x) => x.id === id); if (o) Object.assign(o, u); render(); softSync();
+    const o = S.orders.find((x) => x.id === id); const prev = o ? Object.fromEntries(Object.keys(u).map((k) => [k, o[k]])) : null;
+    if (o) Object.assign(o, u); render();
+    try { await q(sb.from("orders").update(toOrder(u)).eq("id", id)); }
+    catch (e) { if (o && prev) Object.assign(o, prev); invalidateHTML(); render(); throw e; }
+    softSync();
   },
   async deleteOrders(ids, label) {
     let done = 0;
-    for (const part of chunk(ids, 200)) { if (label) busy(`${label} (${done}/${ids.length})`); await q(sb.from("orders").delete().in("id", part)); done += part.length; }
-    const set = new Set(ids); S.orders = S.orders.filter((o) => !set.has(o.id)); render(); softSync();
+    const set = new Set(ids); const keep = S.orders; S.orders = S.orders.filter((o) => !set.has(o.id)); render();
+    try { for (const part of chunk(ids, 200)) { if (label && ids.length > 200) busy(`${label} (${done}/${ids.length})`); await q(sb.from("orders").delete().in("id", part)); done += part.length; } }
+    catch (e) { S.orders = keep; invalidateHTML(); render(); throw e; }
+    softSync();
   },
   async updateMany(ids, u) {
-    let done = 0;
-    for (const part of chunk(ids, 200)) { if (ids.length > 200) busy(`바꾸는 중 (${done}/${ids.length})`); await q(sb.from("orders").update(toOrder(u)).in("id", part)); done += part.length; }
-    const set = new Set(ids); S.orders.forEach((o) => { if (set.has(o.id)) Object.assign(o, u); }); render(); softSync();
+    const set = new Set(ids); const prev = []; S.orders.forEach((o) => { if (set.has(o.id)) { prev.push([o, Object.fromEntries(Object.keys(u).map((k) => [k, o[k]]))]); Object.assign(o, u); } }); render();
+    try { let done = 0; for (const part of chunk(ids, 200)) { if (ids.length > 200) busy(`저장 중 (${done}/${ids.length})`); await q(sb.from("orders").update(toOrder(u)).in("id", part)); done += part.length; } }
+    catch (e) { prev.forEach(([o, p]) => Object.assign(o, p)); invalidateHTML(); render(); throw e; }
+    softSync();
   },
-  async markAllPaid() { await q(sb.from("orders").update({ is_paid: true }).eq("shop_id", SHOP).eq("is_paid", false)); S.orders.forEach((o) => { o.isPaid = true; }); render(); softSync(); },
+  async markAllPaid() { const was = S.orders.filter((o) => !o.isPaid); was.forEach((o) => { o.isPaid = true; }); render(); try { await q(sb.from("orders").update({ is_paid: true }).eq("shop_id", SHOP).eq("is_paid", false)); } catch (e) { was.forEach((o) => { o.isPaid = false; }); invalidateHTML(); render(); throw e; } softSync(); },
   async upsertCust(rows) {
     for (const part of chunk(rows, 300)) await q(sb.from("customer_totals").upsert(part.map((r) => ({ shop_id: SHOP, customer_name: r.customerName, total: Math.round(r.total), updated_at: Date.now() })), { onConflict: "shop_id,customer_name" }));
     touch("customer_totals");
@@ -642,14 +653,16 @@ const api = {
     else await q(sb.from("memos").delete().eq("shop_id", SHOP).eq("date", date));
   },
   async trashOrders(list, label) {
-    const now = Date.now();
-    for (const part of chunk(list, 200)) {
-      if (label) busy(label);
-      await q(sb.from("trash").upsert(part.map((o) => ({ id: o.id, shop_id: SHOP, ...toOrder(o), deleted_at: now })), { onConflict: "id" }));
-      await q(sb.from("orders").delete().in("id", part.map((o) => o.id)));
-    }
-    const set = new Set(list.map((o) => o.id)); S.orders = S.orders.filter((o) => !set.has(o.id));
-    S.trash = [...list.map((o) => ({ ...o, deletedAt: now })), ...S.trash.filter((t) => !set.has(t.id))]; render(); touch("trash"); softSync();
+    const now = Date.now(); const set = new Set(list.map((o) => o.id)); const keepOrders = S.orders, keepTrash = S.trash;
+    S.orders = S.orders.filter((o) => !set.has(o.id)); S.trash = [...list.map((o) => ({ ...o, deletedAt: now })), ...S.trash.filter((t) => !set.has(t.id))]; render();
+    try {
+      for (const part of chunk(list, 200)) {
+        if (label) busy(label);
+        await q(sb.from("trash").upsert(part.map((o) => ({ id: o.id, shop_id: SHOP, ...toOrder(o), deleted_at: now })), { onConflict: "id" }));
+        await q(sb.from("orders").delete().in("id", part.map((o) => o.id)));
+      }
+    } catch (e) { S.orders = keepOrders; S.trash = keepTrash; invalidateHTML(); render(); throw e; }
+    touch("trash"); softSync();
   },
   async restoreOrders(list) {
     for (const part of chunk(list, 200)) {
@@ -767,6 +780,8 @@ function derive() {
   else if (S.payFilter === "paid") filtered = filtered.filter((x) => x.isPaid && !x.isCard);
   else if (S.payFilter === "card") filtered = filtered.filter((x) => x.isCard);
   else if (S.payFilter === "keep") filtered = filtered.filter((x) => isKeep(x.customerName));
+  else if (S.payFilter === "consign") filtered = filtered.filter((x) => isConsign(x.date, x.customerName));
+  else if (S.payFilter === "ready") { const g = new Map(); filtered.forEach((x) => { const k = x.date + "|" + x.customerName; const r = g.get(k) || (g.set(k, { all: true }), g.get(k)); if (!x.isPaid && !x.isCard) r.all = false; }); const td = toShort(new Date()); filtered = filtered.filter((x) => g.get(x.date + "|" + x.customerName).all && !isConsign(x.date, x.customerName) && !(x.date === td && PCL.shipped(x.customerName))); }
   const sorted = [...filtered].sort((a, b) => cmp(a.customerName, b.customerName) || cmp(a.date, b.date) || xr(a) - xr(b) || (a.createdAt || 0) - (b.createdAt || 0));
   return {
     daily, monthly, sorted, rate, profitInfo,
@@ -786,6 +801,7 @@ const vip = (t, name) => (isVipPick(name) ? "💎 VIP" : (S.config.vipAuto !== f
 const isKeep = (name) => !!name && ((S.config.keepNames || []).includes(name) || PCL.keepOf(name));
 const isAvoid = (name) => !!name && (S.config.avoidNames || []).includes(name);
 const custAddr = (name) => ((S.customers[name] && S.customers[name].address) || "") + " " + PCL.addrOf(name);
+const isConsign = (date, name) => !!(S.config.consign || {})[date + "|" + name]; // 🏭 위탁배송 = 출고 완료
 const payMethodOf = (name) => (S.config.payMethod || {})[name] || ""; // "" = 둘 다, "pay" = 계좌이체, "card" = 카드
 const shipModeOf = (name) => (S.config.shipMode || {})[name] || "auto";
 const isJeju = (name) => { const m = shipModeOf(name); return m === "jeju" || (m === "auto" && PCL.isRemote(custAddr(name))); };
@@ -895,11 +911,11 @@ function renderTable(D) {
   const gc = wrap.__gc || (wrap.__gc = new Map()); if (gc.size > 3000) gc.clear();
   const grpRow = (o) => {
     const g = gsum.get(o.date + "\u0001" + o.customerName) || { t: 0, p: 0 }; const m = payMethodOf(o.customerName);
-    const kp = isKeep(o.customerName), av = isAvoid(o.customerName), sh = o.date === toShort(new Date()) && PCL.shipped(o.customerName);
-    const gk = [HTML_V, mobile ? 1 : 0, o.date, o.customerName, g.t, g.p, g.card ? 1 : 0, m, kp ? 1 : 0, av ? 1 : 0, sh ? 1 : 0].join("\u0001"); const hit = gc.get(gk); if (hit) return hit;
+    const kp = isKeep(o.customerName), av = isAvoid(o.customerName), cs = isConsign(o.date, o.customerName), sh = !cs && o.date === toShort(new Date()) && PCL.shipped(o.customerName);
+    const gk = [HTML_V, mobile ? 1 : 0, o.date, o.customerName, g.t, g.p, g.card ? 1 : 0, m, kp ? 1 : 0, av ? 1 : 0, sh ? 1 : 0, cs ? 1 : 0].join("\u0001"); const hit = gc.get(gk); if (hit) return hit;
     const left = g.t - g.p; const nm = esc(o.customerName), dt = esc(o.date);
-    const st = (left <= 0 ? `<span class="c-success">✔ ${g.card ? "카드결제" : "입금"} 완료</span>` : g.p > 0 ? `남음 <b class="c-danger">${won(left)}</b>` : `<span class="c-danger">미입금</span>`) + (sh ? ` · <span class="c-success">📦 출고(송장✓)</span>` : "");
-    const inner = `<span class="gname">${nm}</span><span class="gsum">합계 <b>${won(g.t)}</b> · ${st}</span><span class="gpm"><button type="button" class="pmb${m === "pay" ? " on" : ""}" data-act="pm" data-m="pay" data-name="${nm}" title="계좌이체 손님 — 송금 링크와 계좌로 안내">💸 계좌</button><button type="button" class="pmb${m === "card" ? " on" : ""}" data-act="pm" data-m="card" data-name="${nm}" title="카드 손님 — 카드결제 링크로 안내">💳 카드</button><button type="button" class="pmb cp" data-act="grpcopy" data-name="${nm}" data-date="${dt}" title="이 고객 주문내역 안내 복사">💬 안내</button><span class="gsep"></span><button type="button" class="pmb kp${kp ? " on" : ""}" data-act="gkeep" data-name="${nm}" title="킵 고객으로 표시/해제">🔖 킵</button><button type="button" class="pmb av${av ? " on" : ""}" data-act="gavoid" data-name="${nm}" title="기피 고객으로 표시/해제">🚫 기피</button></span>`;
+    const st = (left <= 0 ? `<span class="c-success">✔ ${g.card ? "카드결제" : "입금"} 완료</span>` : g.p > 0 ? `남음 <b class="c-danger">${won(left)}</b>` : `<span class="c-danger">미입금</span>`) + (cs ? ` · <span class="c-success">📦 출고(위탁배송)</span>` : sh ? ` · <span class="c-success">📦 출고(송장✓)</span>` : "");
+    const inner = `<span class="gname">${nm}</span><span class="gsum">합계 <b>${won(g.t)}</b> · ${st}</span><span class="gpm"><button type="button" class="pmb${m === "pay" ? " on" : ""}" data-act="pm" data-m="pay" data-name="${nm}" title="계좌이체 손님 — 송금 링크와 계좌로 안내">💸 계좌</button><button type="button" class="pmb${m === "card" ? " on" : ""}" data-act="pm" data-m="card" data-name="${nm}" title="카드 손님 — 카드결제 링크로 안내">💳 카드</button><button type="button" class="pmb cp" data-act="grpcopy" data-name="${nm}" data-date="${dt}" title="이 고객 주문내역 안내 복사">💬 안내</button><span class="gsep"></span><button type="button" class="pmb cs${cs ? " on" : ""}" data-act="gconsign" data-name="${nm}" data-date="${dt}" title="위탁배송(업체 직접 발송) — 체크하면 출고 완료">🏭 위탁</button><button type="button" class="pmb kp${kp ? " on" : ""}" data-act="gkeep" data-name="${nm}" title="킵 고객으로 표시/해제">🔖 킵</button><button type="button" class="pmb av${av ? " on" : ""}" data-act="gavoid" data-name="${nm}" title="기피 고객으로 표시/해제">🚫 기피</button></span>`;
     const html = mobile ? `<div class="ogrp">${inner}</div>` : `<tr class="grp"><td colspan="11"><div class="grpin">${inner}</div></td></tr>`; gc.set(gk, html); return html;
   };
   const withGroups = (rows) => { if (S.editingId) return rows; const out = []; for (let i = 0; i < list.length; i++) { out.push(rows[i]); const o = list[i], n = list[i + 1]; if (!n || n.customerName !== o.customerName || n.date !== o.date) out.push(grpRow(o)); } return out; };
@@ -1560,7 +1576,7 @@ const HELP = [
   ] },
   { id: "month", tab: "월말", steps: [
     ["매출 확인", "「월 판매총액」「월 순매출」「월 순이익(추정)」과 아래 매출 그래프로 한 달을 확인해요. 순이익 카드에 마우스를 올리면 계산 방법이 나와요."],
-    ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 고객별 누적 미입금」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·기피 고객", "고객 이름을 누르고 「🔖 킵 고객」「🚫 기피 고객」을 체크하면 아래 「🔖 킵 고객」「🚫 기피 고객」 칸에 따로 모여요. 기피 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요. 옆의 「🔖 킵」「🚫 기피」로 바로 표시할 수 있어요."], ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 위 검색칸은 고객 이름과 상품 이름 모두 찾아요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
+    ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 고객별 누적 미입금」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·기피 고객", "고객 이름을 누르고 「🔖 킵 고객」「🚫 기피 고객」을 체크하면 아래 「🔖 킵 고객」「🚫 기피 고객」 칸에 따로 모여요. 기피 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요. 옆의 「🔖 킵」「🚫 기피」로 바로 표시할 수 있어요."], ["위탁배송", "업체가 직접 보내는 주문은 주문 리스트 고객별 줄의 「🏭 위탁」을 누르면 📦 출고(위탁배송)로 표시돼요. 제목 옆 필터에서 「📦 출고 대기」를 고르면 입금은 됐는데 아직 안 보낸 고객만 보여요."], ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 위 검색칸은 고객 이름과 상품 이름 모두 찾아요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
     ["월초기화", "새 달이 시작되면 「💾 백업 → 전체 백업」을 받은 뒤 「월초기화」를 눌러요. 지난달 주문은 지워지지만 매출 그래프와 고객 누적 합계는 남아요. 이때 ♻ 휴지통도 함께 비워져요."],
     ["비용 점검", "⚙ 설정의 순이익 비율, 카드 수수료, 택배비, 포장비가 실제와 맞는지 한 번씩 확인해요."],
   ] },
@@ -1643,15 +1659,15 @@ async function addOrder() {
   const nm0 = $("#fName").value.trim();
   if (isAvoid(nm0) && !(await modal({ title: `🚫 ${nm0}님은 기피 고객이에요`, message: "그래도 주문을 추가할까요?", okText: "추가", danger: true }))) { $("#fName").focus(); return; }
   const o = { date: fullToShort(S.formDate), customerName: $("#fName").value.trim() || "(미입력)", productNumber: $("#fProd").value.trim(), size: $("#fSize").value.trim(), quantity: qty, unitPrice: price, isPaid: $("#fPaid").checked || isCard, isCard, createdAt: Date.now() };
-  $("#fSubmit").disabled = true;
-  try {
-    await api.addOrder(o);
-    syncExtras([[o.date, o.customerName]]);
-    $("#fName").value = ""; $("#fProd").value = ""; $("#fSize").value = ""; $("#fQty").value = 1; $("#fPrice").value = ""; $("#fPaid").checked = false; $("#fCard").checked = false; renderCustHint();
-    S.dateFilter = o.date; S.showAll = false; S.search = ""; $("#search").value = "";
-    render();
-  } catch (e) { console.error(e); toast(errMsg(e), "err"); }
-  finally { $("#fSubmit").disabled = false; $("#fName").focus(); }
+  // 입력칸은 바로 비우고 다음 주문을 받을 수 있게 해요 (저장은 뒤에서)
+  const form = { n: $("#fName").value, p: $("#fProd").value, s: $("#fSize").value, q: $("#fQty").value, pr: $("#fPrice").value, paid: $("#fPaid").checked, card: $("#fCard").checked };
+  $("#fName").value = ""; $("#fProd").value = ""; $("#fSize").value = ""; $("#fQty").value = 1; $("#fPrice").value = ""; $("#fPaid").checked = false; $("#fCard").checked = false; renderCustHint();
+  S.dateFilter = o.date; S.showAll = false; S.search = ""; $("#search").value = ""; $("#fName").focus();
+  try { await api.addOrder(o); syncExtras([[o.date, o.customerName]]); }
+  catch (e) {
+    console.error(e); toast(`저장 못 했어요: ${errMsg(e)} — 입력칸에 되돌려 놨어요`, "err", 5000);
+    if (!$("#fName").value && !$("#fProd").value) { $("#fName").value = form.n; $("#fProd").value = form.p; $("#fSize").value = form.s; $("#fQty").value = form.q; $("#fPrice").value = form.pr; $("#fPaid").checked = form.paid; $("#fCard").checked = form.card; renderCustHint(); }
+  }
 }
 async function updateOrder(id, u) {
   if (u.isCard === true) u.isPaid = true;
@@ -1737,7 +1753,7 @@ async function deleteSelected() {
   const list = S.orders.filter((o) => S.selected.has(o.id));
   if (!list.length) return;
   if (!(await modal({ title: `${list.length}건을 삭제할까요?`, message: `삭제한 주문은 휴지통에 ${TRASH_DAYS}일 동안 보관돼요.\n휴지통에서 언제든 되돌릴 수 있어요.`, okText: "휴지통으로", danger: true }))) return;
-  try { await api.trashOrders(list, list.length > 8 ? "휴지통으로 옮기는 중" : null); S.selected.clear(); toast(`${list.length}건을 휴지통으로 옮겼어요 (되돌리기 가능)`); syncExtras(list.map((o) => [o.date, o.customerName]), { skipShip: list.some(isAutoShip) }); }
+  try { await api.trashOrders(list, list.length > 200 ? "휴지통으로 옮기는 중" : null); S.selected.clear(); toast(`${list.length}건을 휴지통으로 옮겼어요 (되돌리기 가능)`); syncExtras(list.map((o) => [o.date, o.customerName]), { skipShip: list.some(isAutoShip) }); }
   catch (e) { console.error(e); toast(errMsg(e), "err"); }
   finally { busy(null); api.flush(); }
 }
@@ -1755,8 +1771,9 @@ async function bulkAction(kind) {
     const move = list.filter((o) => !isAutoShip(o) && o.date !== res);
     if (!move.length) { toast("옮길 주문이 없어요 (같은 날짜이거나 택배비 줄만 골랐어요)", "warn"); return; }
     const before = pairsOf(move);
-    try { busy("날짜 옮기는 중"); await api.updateMany(move.map((o) => o.id), { date: res }); } catch (e) { console.error(e); toast(errMsg(e), "err"); return; } finally { busy(null); }
-    S.selected.clear(); toast(`${move.length}건을 ${res}(으)로 옮겼어요`);
+    S.selected.clear();
+    try { await api.updateMany(move.map((o) => o.id), { date: res }); } catch (e) { console.error(e); toast(errMsg(e), "err"); return; }
+    toast(`${move.length}건을 ${res}(으)로 옮겼어요`);
     await syncExtras([...before, ...move.map((o) => [res, o.customerName])]);
     return;
   }
@@ -1765,15 +1782,16 @@ async function bulkAction(kind) {
   const u = kind === "card" ? { isPaid: true, isCard: true } : kind === "paid" ? { isPaid: true, isCard: false } : { isPaid: false, isCard: false };
   const label = kind === "card" ? "카드" : kind === "paid" ? "입금" : "미입금";
   if (kind === "unpaid" && !(await modal({ title: `${target.length}건을 미입금으로 되돌릴까요?`, message: "입금·카드 체크가 모두 풀려요.", okText: "되돌리기" }))) return;
-  try { busy(`${label} 처리 중`); await api.updateMany(target.map((o) => o.id), u); } catch (e) { console.error(e); toast(errMsg(e), "err"); return; } finally { busy(null); }
-  S.selected.clear(); toast(`${target.length}건을 ${label} 처리했어요`);
+  S.selected.clear();
+  try { await api.updateMany(target.map((o) => o.id), u); } catch (e) { console.error(e); toast(errMsg(e), "err"); return; }
+  toast(`${target.length}건을 ${label} 처리했어요`);
   await syncExtras(pairsOf(target));
 }
 async function markAllPaid() {
   const list = S.orders.filter((o) => !o.isPaid);
   if (!list.length) { toast("이미 모두 입금 처리되어 있어요", "warn"); return; }
   if (!(await modal({ title: "모든 주문을 입금 처리할까요?", message: `미입금 ${list.length}건이 입금으로 바뀌어요.`, okText: "입금 처리" }))) return;
-  try { busy("입금 처리 중"); await api.markAllPaid(); toast("전체 입금 처리했어요"); }
+  try { await api.markAllPaid(); toast("전체 입금 처리했어요"); }
   catch (e) { console.error(e); toast(errMsg(e), "err"); }
   finally { busy(null); api.flush(); }
 }
@@ -2017,6 +2035,12 @@ function bind() {
     else if (b.dataset.act === "medit") openEditModal(b.dataset.id);
     else if (b.dataset.act === "cust") openCustomer(b.dataset.name);
     else if (b.dataset.act === "pm") { const n = b.dataset.name, v = b.dataset.m; const m = { ...(S.config.payMethod || {}) }; if (m[n] === v) delete m[n]; else m[n] = v; patchConfig({ payMethod: m }).then(() => toast(m[n] ? `${n}님은 ${v === "card" ? "💳 카드결제" : "💸 계좌이체"} 문구로 안내돼요` : `${n}님은 계좌·카드 모두 안내돼요`)); }
+    else if (b.dataset.act === "gconsign") {
+      const n = b.dataset.name, d = b.dataset.date, k = d + "|" + n; const c = { ...(S.config.consign || {}) };
+      const cut = toShort(new Date(Date.now() - 120 * 864e5)); Object.keys(c).forEach((x) => { if (x.slice(0, 8) < cut) delete c[x]; }); // 120일 지난 표시는 정리
+      const on = !c[k]; if (on) c[k] = 1; else delete c[k];
+      patchConfig({ consign: c }).then(() => toast(on ? `${n}님 🏭 위탁배송 — 출고 완료로 표시했어요` : `${n}님 위탁배송 표시를 풀었어요`));
+    }
     else if (b.dataset.act === "gkeep" || b.dataset.act === "gavoid") {
       const n = b.dataset.name, keep = b.dataset.act === "gkeep", key = keep ? "keepNames" : "avoidNames"; const on = !(S.config[key] || []).includes(n);
       if (keep && !on && PCL.keepOf(n)) toast("택배 주소록에서도 킵으로 되어 있어요 — 택배 화면에서 풀어 주세요", "warn", 3500);

@@ -216,13 +216,13 @@ td.amt{color:var(--primary);font-weight:600}
 tr.grp td{padding:4px 10px 8px!important;border-bottom:2px solid color-mix(in srgb,var(--primary) 35%,var(--border))!important;background:color-mix(in srgb,var(--primary) 6%,transparent)}
 .grpin,.ogrp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
 .ogrp{padding:6px 12px 10px;border-bottom:2px solid color-mix(in srgb,var(--primary) 35%,var(--border));background:color-mix(in srgb,var(--primary) 6%,transparent)}
-.gname{font-weight:700}.gsum{color:var(--muted)}.gsum b{color:var(--text)}.gpm{display:flex;gap:4px;margin-left:auto}
+.gname{font-weight:700}.gsum{color:var(--muted)}.gsum b{color:var(--text)}.gpm{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end;row-gap:5px}
 .pmb{font:inherit;font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;white-space:nowrap}
 .pmb.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}.pmb.kp.on{background:#127a66;border-color:#127a66}.pmb.cs.on{background:#5b4bc4;border-color:#5b4bc4}.pmb.dr.on{background:#1f6fd1;border-color:#1f6fd1}.pmb.av.on{background:#c0362c;border-color:#c0362c}.gsep{width:1px;align-self:stretch;background:var(--border);margin:0 2px}.pmb.cp{border-color:var(--primary);color:var(--primary)}
 /* 화면 밖 칸은 그리지 않아 스크롤·클릭이 가벼워요 */
 #tableWrap tbody tr{content-visibility:auto;contain-intrinsic-size:auto 44px}
 .ocard{content-visibility:auto;contain-intrinsic-size:auto 96px}
-#panels3>section,#panels3 .stack>section,#panels2>section,#productPanel,#topPanels>section,#chartPanel,#costPanel,#statement{content-visibility:auto;contain-intrinsic-size:auto 420px}
+#panels3>section,#panels3 .stack>section,#panels2>section,#productPanel,#topPanels>section,#chPanel,#chartPanel,#costPanel,#statement{content-visibility:auto;contain-intrinsic-size:auto 420px}
 .ocard{padding:12px;border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent);display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center}
 .ocard.sel{background:color-mix(in srgb,var(--primary) 10%,transparent)}
 .ocard .who{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:baseline;min-width:0}
@@ -271,6 +271,11 @@ html.pc-only header,html.pc-only #app{display:none!important}
 .pc-done{border:1px solid var(--success);border-radius:12px;padding:10px;margin-bottom:8px;color:var(--success);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pc-tag{font-size:10.5px;padding:1px 6px;border-radius:6px;font-weight:700;background:var(--card2);white-space:nowrap}
 .chtag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:5px;vertical-align:middle;background:#e8eefc;color:#2d55b8;white-space:nowrap}
+.chsel{font:inherit;font-size:11px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;vertical-align:middle;white-space:nowrap}
+.chmenu{position:absolute;z-index:60;display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:10px;border:1px solid var(--border);background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.chmenu button{font:inherit;font-size:13px;text-align:left;padding:7px 14px;border:0;border-radius:7px;background:transparent;color:var(--text);cursor:pointer}
+.chmenu button:hover,.chmenu button.on{background:color-mix(in srgb,var(--primary) 18%,transparent);font-weight:700}
+.chsel.on{background:#e8eefc;border-color:#b9c8f0;color:#2d55b8}
 .chbar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--primary) 70%,transparent);margin-top:3px}
 .ctag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:6px;margin-left:3px;vertical-align:middle;white-space:nowrap}.ctag.keep{background:#dcf6f0;color:#127a66}.ctag.avoid{background:#fdeaea;color:#c0362c}.ctag.addr{background:#fff3d6;color:#8a5a00;border:0;cursor:pointer}
 .pc-tag.reg{background:#ffe9a8;color:#8a5a00}.pc-tag.keep{background:#dcf6f0;color:#127a66}.pc-tag.ok{background:#e3f5e8;color:#1d7a3a}.pc-tag.warn{background:#fdeaea;color:#c0362c}
@@ -429,6 +434,7 @@ html.pc-only header,html.pc-only #app{display:none!important}
   <div class="g2" id="panels2"></div>
   <section class="card pad" id="productPanel"></section>
   <div class="g2" id="topPanels"></div>
+  <section class="card pad" id="chPanel"></section>
   <section class="card pad chart" id="chartPanel"></section>
   <section class="card pad" id="costPanel">
     <div class="row between"><h2 class="ttl">🏷 상품 원가표 <span class="muted" style="font-size:11.5px;font-weight:400">등록하면 순이익이 더 정확해져요</span></h2>
@@ -810,7 +816,26 @@ const custAddr = (name) => ((S.customers[name] && S.customers[name].address) || 
 // 📡 판매채널 — 비어 있으면 첫 번째 채널(라방)
 const chList = () => { const c = (S.config.channels || []).map((x) => String(x).trim()).filter(Boolean); return c.length ? c : ["라방"]; };
 const chOf = (o) => o.channel || chList()[0];
-const chTag = (o) => (o.channel && o.channel !== chList()[0] ? `<span class="chtag">${esc(o.channel)}</span>` : "");
+const chTag = (o) => {
+  if (isAutoShip(o)) return o.channel && o.channel !== chList()[0] ? `<span class="chtag">${esc(o.channel)}</span>` : "";
+  const cur = chOf(o);
+  return `<button type="button" class="chsel${cur !== chList()[0] ? " on" : ""}" data-act="chpick" data-id="${esc(o.id)}" title="판매채널 바꾸기">${esc(cur)} ▾</button>`;
+};
+// 채널 고르기 작은 메뉴 (줄마다 선택칸을 두지 않아 화면이 가벼워요)
+function openChMenu(btn) {
+  closeChMenu(); const o = S.orders.find((x) => x.id === btn.dataset.id); if (!o) return;
+  const m = document.createElement("div"); m.className = "chmenu"; m.dataset.id = o.id;
+  m.innerHTML = chList().map((c) => `<button type="button" data-chv="${esc(c)}" class="${c === chOf(o) ? "on" : ""}">${esc(c)}</button>`).join("");
+  document.body.appendChild(m); openChMenu.y = window.scrollY; const r = btn.getBoundingClientRect();
+  const below = r.bottom + 4 + m.offsetHeight < window.innerHeight; m.style.top = (window.scrollY + (below ? r.bottom + 4 : r.top - m.offsetHeight - 4)) + "px"; m.style.left = (window.scrollX + Math.max(8, Math.min(document.documentElement.clientWidth - m.offsetWidth - 8, r.left))) + "px";
+}
+function closeChMenu() { document.querySelectorAll(".chmenu").forEach((x) => x.remove()); }
+function setChannel(id, val) {
+  const v = val === chList()[0] ? "" : val; const o = S.orders.find((x) => x.id === id); if (!o) return;
+  updateOrder(id, { channel: v });
+  S.orders.filter((x) => isAutoShip(x) && x.date === o.date && x.customerName === o.customerName && (x.channel || "") !== v).forEach((x) => api.updateOrder(x.id, { channel: v }).catch(() => {}));
+  toast(`${o.customerName}님 ${o.productNumber || "주문"} → ${val}`);
+}
 // 출고 표시: 1 = 🏭 위탁배송, 2 = 🚀 바로출고 (둘 다 출고 완료)
 const outOf = (date, name) => Number((S.config.consign || {})[date + "|" + name]) || 0;
 const isConsign = (date, name) => outOf(date, name) === 1;
@@ -908,7 +933,7 @@ function cachedRow(wrap, o, mobile, build) {
 }
 function renderChannelSelects() {
   const list = chList(); const k = list.join("\u0001"); if (renderChannelSelects.k === k) return; renderChannelSelects.k = k;
-  const f = $("#fCh"); const saved = lsGet("lo-ch", list[0]); f.innerHTML = list.map((c) => `<option>${esc(c)}</option>`).join(""); f.value = list.includes(saved) ? saved : list[0];
+  const f = $("#fCh"); const saved = f.value || list[0]; f.innerHTML = list.map((c) => `<option>${esc(c)}</option>`).join(""); f.value = list.includes(saved) ? saved : list[0];
   const cf = $("#chFilter"); cf.innerHTML = `<option value="">📡 전체 채널</option>` + list.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join(""); if (!list.includes(S.chFilter)) S.chFilter = ""; cf.value = S.chFilter;
 }
 function renderTable(D) {
@@ -1084,8 +1109,9 @@ function renderTop(D) {
   for (const o of D.monthly) { const c = chOf(o); const r = cm[c] || (cm[c] = { d: 0, m: 0, n: 0 }); const a = amt(o); r.m += a; if (o.date === S.dateFilter) r.d += a; if (!isExtra(o)) r.n += Number(o.quantity) || 0; }
   const mSum = Object.values(cm).reduce((s, r) => s + r.m, 0) || 1;
   const chRows = Object.entries(cm).filter(([c, r]) => r.m || chs.includes(c));
-  const chHTML = `<section class="card pad" style="grid-column:1/-1"><h2 class="ttl">📡 채널별 매출 <span class="muted" style="font-size:12px;font-weight:400">${esc(mk)} · 당일 ${esc(S.dateFilter)}</span></h2><div class="list">${chRows.map(([c, r]) => `<div class="item" style="display:block"><div class="row between" style="flex-wrap:nowrap"><span class="nm"><b>${esc(c)}</b> <small class="muted">${r.n}개</small></span><span class="v">${won(r.m)} <small class="muted" style="font-weight:400">당일 ${won(r.d)} · ${Math.round((r.m / mSum) * 100)}%</small></span></div><div class="chbar" style="width:${Math.max(2, Math.round((r.m / mSum) * 100))}%"></div></div>`).join("")}</div></section>`;
-  setHTML($("#topPanels"), chHTML + sec("🏆 이번 달 단골 TOP 5", cust.length ? `<div class="list">${cust.map((r, i) => `<div class="item"><div class="l">${medal(i)}<span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.customerName)}">${esc(r.customerName)}</button>${tagsOf(r.customerName)}</span></div><span class="v">${won(r.total)}</span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`)
+  const chHTML = `<h2 class="ttl">📡 채널별 매출 <span class="muted" style="font-size:12px;font-weight:400">${esc(mk)} · 당일 ${esc(S.dateFilter)}</span></h2><div class="list">${chRows.map(([c, r]) => `<div class="item" style="display:block"><div class="row between" style="flex-wrap:nowrap"><span class="nm"><b>${esc(c)}</b> <small class="muted">${r.n}개</small></span><span class="v">${won(r.m)} <small class="muted" style="font-weight:400">당일 ${won(r.d)} · ${Math.round((r.m / mSum) * 100)}%</small></span></div><div class="chbar" style="width:${Math.max(2, Math.round((r.m / mSum) * 100))}%"></div></div>`).join("")}</div>`;
+  setHTML($("#chPanel"), chHTML);
+  setHTML($("#topPanels"), sec("🏆 이번 달 단골 TOP 5", cust.length ? `<div class="list">${cust.map((r, i) => `<div class="item"><div class="l">${medal(i)}<span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.customerName)}">${esc(r.customerName)}</button>${tagsOf(r.customerName)}</span></div><span class="v">${won(r.total)}</span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`)
     + sec("🔥 많이 팔린 상품 TOP 10", prods.length ? `<div class="list">${prods.map((r, i) => `<div class="item"><div class="l">${medal(i)}<span class="nm">${esc(r.k)}</span></div><span class="v">${r.q}개 <small class="muted" style="font-weight:400">${won(r.t)}</small></span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`));
 }
 function renderProducts(D) {
@@ -1602,7 +1628,7 @@ const HELP = [
   ] },
   { id: "month", tab: "월말", steps: [
     ["매출 확인", "「월 판매총액」「월 순매출」「월 순이익(추정)」과 아래 매출 그래프로 한 달을 확인해요. 순이익 카드에 마우스를 올리면 계산 방법이 나와요."],
-    ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 고객별 누적 미입금」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·기피 고객", "고객 이름을 누르고 「🔖 킵 고객」「🚫 기피 고객」을 체크하면 아래 「🔖 킵 고객」「🚫 기피 고객」 칸에 따로 모여요. 기피 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요. 옆의 「🔖 킵」「🚫 기피」로 바로 표시할 수 있어요."], ["판매채널", "주문 입력칸 맨 앞 「채널」에서 라방·밴드·인스타·온라인·오프라인을 골라요(고른 채널이 계속 유지돼요). 목록에서 「📡 전체 채널」을 바꾸면 그 채널 주문만 보이고, 「📡 채널별 매출」에서 채널마다 매출을 봐요. 채널 이름은 ⚙ 설정에서 바꿔요."], ["위탁배송", "업체가 직접 보내는 주문은 주문 리스트 고객별 줄의 「🏭 위탁」을 누르면 📦 출고(위탁배송), 「🚀 바로출고」를 누르면 📦 출고(바로출고)로 표시돼요(송장 없이 직접 전달·즉시 발송할 때). 제목 옆 필터에서 「📦 출고 대기」를 고르면 입금은 됐는데 아직 안 보낸 고객만 보여요."], ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 위 검색칸은 고객 이름과 상품 이름 모두 찾아요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
+    ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 고객별 누적 미입금」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·기피 고객", "고객 이름을 누르고 「🔖 킵 고객」「🚫 기피 고객」을 체크하면 아래 「🔖 킵 고객」「🚫 기피 고객」 칸에 따로 모여요. 기피 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요. 옆의 「🔖 킵」「🚫 기피」로 바로 표시할 수 있어요."], ["판매채널", "주문은 기본 「라방」으로 들어가요. 주문 입력칸 맨 앞 「채널」에서 미리 고르거나, 주문 리스트 상품 옆 채널칸에서 언제든 바꿔요. 목록에서 「📡 전체 채널」을 바꾸면 그 채널 주문만 보이고, 「📡 채널별 매출」에서 채널마다 매출을 봐요. 채널 이름은 ⚙ 설정에서 바꿔요."], ["위탁배송", "업체가 직접 보내는 주문은 주문 리스트 고객별 줄의 「🏭 위탁」을 누르면 📦 출고(위탁배송), 「🚀 바로출고」를 누르면 📦 출고(바로출고)로 표시돼요(송장 없이 직접 전달·즉시 발송할 때). 제목 옆 필터에서 「📦 출고 대기」를 고르면 입금은 됐는데 아직 안 보낸 고객만 보여요."], ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 위 검색칸은 고객 이름과 상품 이름 모두 찾아요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
     ["일매출초기화", "그날 정리가 끝나면 날짜를 고른 뒤 「일매출초기화」를 눌러요. 그날 주문만 지워지고 매출 그래프와 고객 누적 합계에는 남아요. 휴지통은 그대로예요."],
     ["당월초기화", "새 달이 시작되면 「💾 백업 → 전체 백업」을 받은 뒤 「당월초기화」를 눌러요. 지난달 주문은 지워지지만 매출 그래프와 고객 누적 합계는 남아요. 이때 ♻ 휴지통도 함께 비워져요."],
     ["비용 점검", "⚙ 설정의 순이익 비율, 카드 수수료, 택배비, 포장비가 실제와 맞는지 한 번씩 확인해요."],
@@ -2025,8 +2051,10 @@ function bind() {
   $("#bAllPaid").addEventListener("click", markAllPaid);
   $("#bulkBar").addEventListener("click", (e) => { const b = e.target.closest("[data-bulk]"); if (b) bulkAction(b.dataset.bulk); });
   $("#payFilter").addEventListener("change", (e) => { S.payFilter = e.target.value; S.tableLimit = 0; render(); });
+  document.addEventListener("click", (e) => { const m = e.target.closest && e.target.closest(".chmenu"); if (m) { const b = e.target.closest("[data-chv]"); if (b) { setChannel(m.dataset.id, b.dataset.chv); closeChMenu(); } return; } if (!(e.target.closest && e.target.closest('[data-act="chpick"]'))) closeChMenu(); }, true);
+  window.addEventListener("scroll", () => { if (document.querySelector(".chmenu") && Math.abs(window.scrollY - (openChMenu.y || 0)) > 40) closeChMenu(); }, { passive: true });
   $("#chFilter").addEventListener("change", (e) => { S.chFilter = e.target.value; S.tableLimit = 0; render(); });
-  $("#fCh").addEventListener("change", (e) => { lsSet("lo-ch", e.target.value); $("#fName").focus(); });
+  $("#fCh").addEventListener("change", () => { $("#fName").focus(); });
   $("#bDelAll").addEventListener("click", deleteAll);
   $("#bReset").addEventListener("click", resetAll);
   $("#bMonth").addEventListener("click", resetMonth);
@@ -2087,6 +2115,7 @@ function bind() {
     else if (b.dataset.act === "medit") openEditModal(b.dataset.id);
     else if (b.dataset.act === "cust") openCustomer(b.dataset.name);
     else if (b.dataset.act === "pm") { const n = b.dataset.name, v = b.dataset.m; const m = { ...(S.config.payMethod || {}) }; if (m[n] === v) delete m[n]; else m[n] = v; patchConfig({ payMethod: m }).then(() => toast(m[n] ? `${n}님은 ${v === "card" ? "💳 카드결제" : "💸 계좌이체"} 문구로 안내돼요` : `${n}님은 계좌·카드 모두 안내돼요`)); }
+    else if (b.dataset.act === "chpick") { e.stopPropagation(); openChMenu(b); }
     else if (b.dataset.act === "gconsign" || b.dataset.act === "gdirect") {
       const n = b.dataset.name, d = b.dataset.date, k = d + "|" + n, v = b.dataset.act === "gconsign" ? 1 : 2, label = v === 1 ? "🏭 위탁배송" : "🚀 바로출고"; const c = { ...(S.config.consign || {}) };
       const cut = toShort(new Date(Date.now() - 120 * 864e5)); Object.keys(c).forEach((x) => { if (x.slice(0, 8) < cut) delete c[x]; }); // 120일 지난 표시는 정리

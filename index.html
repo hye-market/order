@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
-<title>혜마켓 오더</title>
+<title>혜마켓 오더 PRO</title>
 <script>try{if(/^#(parcel|택배)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("pc-only");document.title="혜마켓 택배센터";}}catch(e){}</script>
-<meta name="theme-color" content="#0e1320">
+<meta name="theme-color" content="#11151b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="라이브오더">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-title" content="오더 PRO">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -30,39 +30,44 @@ window.LIVE_ORDER_CONFIG = {
 </script>
 <style>
 :root{
-  --bg:#0e1320;--card:#151c2b;--card2:#1c2537;--border:#283247;--text:#ece6d8;--muted:#8a93a8;
-  --primary:#d9a92e;--primary-ink:#1a1306;--success:#3cbf7c;--danger:#e5534b;--warn:#e7a33a;
-  --shadow:0 6px 24px rgba(0,0,0,.25);
+  /* ── 오더프로그램 PRO 디자인 토큰 ── 그래파이트 바탕 + 포인트색 1개, 숫자는 같은 폭 */
+  --bg:#11151b;--card:#171c23;--card2:#1e242d;--border:#2b323d;--line:#232a33;--text:#e8ebef;--muted:#8d96a3;
+  --primary:#2b8a57;--primary-ink:#ffffff;--success:#34a56f;--danger:#e0574c;--warn:#d9982f;
+  --shadow:none;--r-lg:10px;--r-md:7px;--r-sm:5px;
+  --f:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 body.light{
-  --bg:#f6f4ef;--card:#ffffff;--card2:#f2efe7;--border:#e2dccd;--text:#1d2230;--muted:#6b7280;
-  --shadow:0 4px 18px rgba(30,30,40,.07);
+  --bg:#eef0f3;--card:#ffffff;--card2:#f5f6f8;--border:#dde1e7;--line:#e9ecf0;--text:#161d27;--muted:#5d6774;
+  --success:#1f8a55;--danger:#cf3d33;--warn:#b7791f;
+  --shadow:0 1px 2px rgba(22,29,39,.05);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;padding-bottom:calc(48px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--f);font-size:14px;line-height:1.45;letter-spacing:-.005em;font-feature-settings:"tnum" 1;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding-bottom:calc(48px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 .container{max-width:1280px;margin:0 auto;padding:0 12px}
 @media(min-width:640px){.container{padding:0 18px}}
 
 /* header */
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--border)}
 .hbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px 0}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
 .brand svg{width:22px;height:22px;flex:none;color:var(--primary)}
-.brand h1{margin:0;font-family:Montserrat,"Noto Sans KR",sans-serif;font-weight:800;font-size:16px;letter-spacing:.02em;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
-@media(min-width:640px){.brand h1{font-size:20px}.brand svg{width:28px;height:28px}}
-.badge{font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.brand h1{margin:0;font-weight:750;font-size:16px;letter-spacing:-.02em;color:var(--text);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+@media(min-width:640px){.brand h1{font-size:18px}.brand svg{width:24px;height:24px}}
+.pro{font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 6px 1px;border-radius:4px;background:var(--primary);color:var(--primary-ink);line-height:1.3}
+.badge{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:var(--r-sm);border:1px solid var(--border);color:var(--muted);white-space:nowrap}
 .badge.live{color:var(--success);border-color:color-mix(in srgb,var(--success) 45%,transparent)}
 .badge.local{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
 .hbtns{display:flex;flex-wrap:wrap;gap:4px}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:12.5px;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 11px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:12.5px;font-weight:550;white-space:nowrap;transition:background .12s,border-color .12s}
+.btn:focus-visible,.pmb:focus-visible,.ib:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
 .btn:hover{background:var(--card2)}
 .btn svg{width:15px;height:15px}
 .btn.sm{height:28px;padding:0 8px;font-size:12px}
-.btn.primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:700}
+.btn.primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:650}
 .btn.primary:hover{filter:brightness(1.07);background:var(--primary)}
 .btn.danger{background:var(--danger);border-color:var(--danger);color:#fff;font-weight:600}
 .btn.danger:hover{filter:brightness(1.07);background:var(--danger)}
@@ -74,28 +79,30 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 
 main{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 @media(min-width:640px){main{gap:20px;margin-top:20px}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow)}
 .pad{padding:12px}
 @media(min-width:640px){.pad{padding:18px}}
-.ttl{margin:0;font-size:15px;font-weight:700;color:var(--primary)}
-@media(min-width:640px){.ttl{font-size:17px}}
+.ttl{margin:0;font-size:15px;font-weight:700;letter-spacing:-.015em;color:var(--text);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.ttl::before{content:"";align-self:center;width:3px;height:14px;border-radius:2px;background:var(--primary);flex:none}
+@media(min-width:640px){.ttl{font-size:16px}}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .between{justify-content:space-between}
 .muted{color:var(--muted)}
-.notice{border:1px dashed color-mix(in srgb,var(--primary) 50%,transparent);background:color-mix(in srgb,var(--primary) 8%,transparent);border-radius:12px;padding:10px 14px;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.notice{border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border));background:color-mix(in srgb,var(--primary) 7%,var(--card));border-radius:var(--r-md);padding:10px 14px;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 
 /* metrics */
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(min-width:640px){.metrics{gap:14px}}
-.metric{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:14px;padding:10px 12px}
+.metric{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 12px;box-shadow:var(--shadow)}
 @media(min-width:640px){.metric{padding:16px 18px}}
-.metric .lab{font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:4px}
-@media(min-width:640px){.metric .lab{font-size:13px}}
-.metric .val{font-weight:800;font-size:14px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(min-width:640px){.metric .val{font-size:24px}}
+.metric .lab{font-size:11px;font-weight:550;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:4px}
+@media(min-width:640px){.metric .lab{font-size:12.5px}}
+.metric .val{font-weight:700;font-size:15px;letter-spacing:-.02em;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:640px){.metric .val{font-size:26px}}
 .metric .sub{font-size:9.5px;color:var(--muted);margin-top:3px;line-height:1.35}
 @media(min-width:640px){.metric .sub{font-size:11px}}
 .c-primary{color:var(--primary)}.c-success{color:var(--success)}.c-danger{color:var(--danger)}
+.metric .val.c-primary{color:var(--text)}.metric .lab>span:last-child{display:none}
 
 /* form */
 .formgrid{display:grid;grid-template-columns:1fr;gap:12px}
@@ -105,8 +112,9 @@ main{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 @media(min-width:1280px){.fields{grid-template-columns:.85fr 1.3fr 1.3fr .9fr .7fr 1fr auto auto 1fr}}
 #fSubmit{grid-column:span 2}
 @media(min-width:900px){#fSubmit{grid-column:auto}}
-.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
-.inp{width:100%;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--card2);padding:0 10px;outline:none}
+.field label{display:block;font-size:11.5px;font-weight:550;color:var(--muted);margin-bottom:4px}
+.inp{width:100%;height:36px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--card2);padding:0 10px;outline:none;transition:border-color .12s}
+.inp:hover{border-color:color-mix(in srgb,var(--muted) 45%,var(--border))}
 .inp:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%,transparent)}
 .inp.sm{height:30px;font-size:12px;padding:0 6px}
 textarea.inp{height:auto;padding:8px 10px;resize:none}
@@ -135,11 +143,11 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary);cursor:p
 .tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:740px;font-size:12.5px}
 @media(min-width:640px){table{font-size:13.5px}}
-th{background:color-mix(in srgb,var(--card2) 70%,transparent);color:var(--muted);font-weight:500;padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
-td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent);white-space:nowrap}
+th{background:var(--card2);color:var(--muted);font-size:12px;font-weight:600;padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 tr:hover td{background:color-mix(in srgb,var(--card2) 50%,transparent)}
 .r{text-align:right}.c{text-align:center}
-td.amt{color:var(--primary);font-weight:600}
+td.amt{color:var(--text);font-weight:650}
 .ib{width:28px;height:28px;border:none;background:transparent;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
 .ib:hover{background:var(--card2)}
 .ib svg{width:15px;height:15px}
@@ -151,14 +159,15 @@ td.amt{color:var(--primary);font-weight:600}
 @media(min-width:768px){.stack{gap:18px}}
 .g2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.g2>*,.g3>*{min-width:0}
 @media(min-width:768px){.g3{grid-template-columns:repeat(3,1fr);gap:18px}.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
-.list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:9px;background:color-mix(in srgb,var(--card2) 70%,transparent);border:1px solid transparent}
-.item.checked{background:color-mix(in srgb,var(--primary) 16%,transparent);border-color:color-mix(in srgb,var(--primary) 60%,transparent)}
+.list{display:flex;flex-direction:column;gap:0;margin-top:10px;border-top:1px solid var(--line)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 6px;border-bottom:1px solid var(--line);background:transparent}
+.item:hover{background:color-mix(in srgb,var(--card2) 70%,transparent)}
+.item.checked{background:color-mix(in srgb,var(--primary) 10%,transparent);box-shadow:inset 3px 0 var(--primary)}
 .item .l{display:flex;align-items:center;gap:8px;min-width:0}
-.item .n{font-size:11px;color:var(--muted);width:20px;flex:none}
+.item .n{font-size:11.5px;color:var(--muted);width:20px;flex:none;text-align:right}
 .item .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item .v{font-weight:700;color:var(--primary);white-space:nowrap}
-.more{width:100%;margin-top:6px;height:30px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;border-radius:8px}
+.item .v{font-weight:650;color:var(--text);white-space:nowrap}
+.more{width:100%;margin-top:6px;height:30px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;font-weight:550;border-radius:var(--r-md)}
 .more:hover{background:var(--card2)}
 .grade{font-size:11.5px}
 .vipck{display:inline-flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap}.vipck input{width:13px;height:13px;margin:0}
@@ -169,13 +178,13 @@ td.amt{color:var(--primary);font-weight:600}
 
 /* toast / modal / busy */
 #toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:92%;max-width:420px}
-.toast{pointer-events:auto;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--success);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:10px 14px;border-radius:10px;font-size:13px;width:100%;animation:tin .2s ease-out}
+.toast{pointer-events:auto;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--success);box-shadow:0 8px 24px rgba(0,0,0,.22);padding:10px 14px;border-radius:var(--r-md);font-size:13px;width:100%;animation:tin .2s ease-out}
 .toast.err{border-left-color:var(--danger);color:color-mix(in srgb,var(--danger) 70%,var(--text))}
 .toast.warn{border-left-color:var(--warn)}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .overlay{position:fixed;inset:0;background:rgba(5,8,15,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);width:100%;max-width:420px;padding:20px}
-.modal h3{margin:0 0 8px;font-size:17px}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.35);width:100%;max-width:420px;padding:20px}
+.modal h3{margin:0 0 8px;font-size:17px;font-weight:700;letter-spacing:-.015em}
 .modal p{margin:0 0 14px;color:var(--muted);white-space:pre-line;line-height:1.55;font-size:13.5px}
 .modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
@@ -186,7 +195,7 @@ td.amt{color:var(--primary);font-weight:600}
 .loading{min-height:70vh;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--muted)}
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .lgcard{width:100%;max-width:360px;padding:30px 24px;text-align:center;display:flex;flex-direction:column;gap:10px}
-.lgcard h1{margin:6px 0 0;font-family:Montserrat,"Noto Sans KR",sans-serif;font-weight:800;font-size:26px;color:var(--primary);letter-spacing:.02em}
+.lgcard h1{margin:6px 0 0;font-weight:750;font-size:24px;color:var(--text);letter-spacing:-.025em;display:flex;align-items:center;justify-content:center;gap:8px}
 .lglogo{width:44px;height:44px;color:var(--primary);margin:0 auto}
 .lgcard .inp{height:46px;font-size:16px}
 .lgerr{color:var(--danger);font-size:13px;min-height:18px;line-height:1.5}
@@ -215,11 +224,11 @@ td.amt{color:var(--primary);font-weight:600}
 @media(pointer:coarse){.pmb{padding:6px 10px;font-size:12.5px}.chsel{padding:4px 9px;font-size:12px}.chmenu button{padding:10px 18px;font-size:14px}}
 /* 휴대폰 주문 카드 */
 .ocards{display:flex;flex-direction:column}
-tr.grp td{padding:4px 10px 8px!important;border-bottom:2px solid color-mix(in srgb,var(--primary) 35%,var(--border))!important;background:color-mix(in srgb,var(--primary) 6%,transparent)}
+tr.grp td{padding:5px 10px 7px!important;border-bottom:1px solid color-mix(in srgb,var(--primary) 30%,var(--border))!important;background:color-mix(in srgb,var(--primary) 5%,var(--card2))}
 .grpin,.ogrp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
-.ogrp{padding:6px 12px 10px;border-bottom:2px solid color-mix(in srgb,var(--primary) 35%,var(--border));background:color-mix(in srgb,var(--primary) 6%,transparent)}
+.ogrp{padding:6px 12px 10px;border-bottom:1px solid color-mix(in srgb,var(--primary) 30%,var(--border));background:color-mix(in srgb,var(--primary) 5%,var(--card2))}
 .gname{font-weight:700}.gsum{color:var(--muted)}.gsum b{color:var(--text)}.gpm{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end;row-gap:5px}
-.pmb{font:inherit;font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;white-space:nowrap}
+.pmb{font:inherit;font-size:11.5px;font-weight:550;padding:3px 8px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;white-space:nowrap}
 .pmb.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}.pmb.kp.on{background:#127a66;border-color:#127a66}.pmb.cs.on{background:#5b4bc4;border-color:#5b4bc4}.pmb.dr.on{background:#1f6fd1;border-color:#1f6fd1}.pmb.av.on{background:#c0362c;border-color:#c0362c}.gsep{width:1px;align-self:stretch;background:var(--border);margin:0 2px}.pmb.cp{border-color:var(--primary);color:var(--primary)}
 /* 화면 밖 칸은 그리지 않아 스크롤·클릭이 가벼워요 */
 #tableWrap tbody tr{content-visibility:auto;contain-intrinsic-size:auto 44px}
@@ -230,7 +239,7 @@ tr.grp td{padding:4px 10px 8px!important;border-bottom:2px solid color-mix(in sr
 .ocard .who{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:baseline;min-width:0}
 .ocard .who small{font-weight:400;color:var(--muted);font-size:12px}
 .ocard .what{grid-column:2/3;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ocard .money{grid-column:3/4;grid-row:1/3;text-align:right;font-weight:800;color:var(--primary);font-size:15px}
+.ocard .money{grid-column:3/4;grid-row:1/3;text-align:right;font-weight:700;color:var(--text);font-size:15px}
 .ocard .money small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
 .ocard .acts{grid-column:2/4;display:flex;gap:8px;align-items:center;margin-top:4px}
 .pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--border);font-size:13px;cursor:pointer;user-select:none}
@@ -310,6 +319,13 @@ html.pc-only header,html.pc-only #app{display:none!important}
   #pcRoot[data-view=orders] #pcOrders,#pcRoot[data-view=list] #pcList,#pcRoot[data-view=card] .pc-side,#pcRoot[data-view=input] .pc-side{display:block}
   .pc-bar .btn{height:30px;font-size:12px;padding:0 8px}
 }
+/* 어두운 화면에서는 꼬리표를 은은한 색으로 */
+body:not(.light) .ctag.keep,body:not(.light) .pc-tag.keep{background:rgba(31,148,131,.18);color:#62cdb9}
+body:not(.light) .ctag.avoid,body:not(.light) .pc-tag.warn,body:not(.light) .pc-w{background:rgba(224,87,76,.16);color:#f08a80}
+body:not(.light) .ctag.addr,body:not(.light) .pc-tag.reg{background:rgba(217,152,47,.16);color:#e9b45c}
+body:not(.light) .chtag,body:not(.light) .chsel.on{background:rgba(70,110,220,.18);border-color:rgba(70,110,220,.35);color:#8fb0ff}
+body:not(.light) .pc-tag.ok{background:rgba(52,165,111,.16);color:#6fd19f}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pvfoot{text-align:center;padding:14px 0 20px;font-size:12px}
 .pvfoot a,.lgpv{color:var(--muted);text-decoration:underline}
 .lgpv{display:block;text-align:center;font-size:11.5px;margin-top:10px}
@@ -320,7 +336,7 @@ html.pc-only header,html.pc-only #app{display:none!important}
 <section id="login" class="hide">
   <form id="lgForm" class="card lgcard" autocomplete="on">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" class="lglogo"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>
-    <h1 id="lgTitle">LIVE ORDER</h1>
+    <h1 id="lgTitle">오더<span class="pro">PRO</span></h1>
     <div class="muted" style="margin:-4px 0 18px">관리자 로그인</div>
     <input class="inp" id="lgId" name="username" placeholder="아이디" autocomplete="username" autocapitalize="none" spellcheck="false">
     <input class="inp" id="lgPw" name="password" type="password" placeholder="비밀번호" autocomplete="current-password">
@@ -334,7 +350,7 @@ html.pc-only header,html.pc-only #app{display:none!important}
   <div class="container hbar">
     <div class="brand">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>
-      <h1 id="brandName">LIVE ORDER</h1>
+      <h1 id="brandName">오더<span class="pro">PRO</span></h1>
       <span id="syncBadge" class="badge">연결 중…</span>
       <span id="who" class="badge desk-only" style="border-style:dashed"></span>
     </div>
@@ -371,7 +387,7 @@ html.pc-only header,html.pc-only #app{display:none!important}
     <section class="card pad" id="formCard">
       <div class="row between" style="margin-bottom:12px">
         <div class="row">
-          <h2 class="ttl">📝 주문 입력</h2>
+          <h2 class="ttl">주문 입력</h2>
           <div class="calwrap">
             <button class="btn sm" id="bCal" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="calLabel" class="always" style="display:inline"></span></button>
             <div class="cal hide" id="cal"></div>
@@ -397,7 +413,7 @@ html.pc-only header,html.pc-only #app{display:none!important}
       <div id="custHint" style="font-size:12.5px;margin-top:8px;min-height:18px;line-height:1.5"></div>
     </section>
     <section class="card pad memo">
-      <h2 class="ttl" id="memoTitle">🗒 메모</h2>
+      <h2 class="ttl" id="memoTitle">메모</h2>
       <textarea class="inp" id="memo" placeholder="오늘의 메모를 입력하세요..."></textarea>
       <div class="muted" id="memoState" style="font-size:11px;margin-top:6px;height:14px"></div>
     </section>
@@ -417,7 +433,7 @@ html.pc-only header,html.pc-only #app{display:none!important}
 
   <section class="card" id="tableCard">
     <div class="row between pad" style="border-bottom:1px solid var(--border)">
-      <h2 class="ttl">📋 주문 리스트 <span class="muted" id="listCount" style="font-size:12px;font-weight:400"></span>
+      <h2 class="ttl">주문 리스트 <span class="muted" id="listCount" style="font-size:12px;font-weight:400"></span>
         <select class="inp" id="payFilter" title="입금 상태로 걸러 보기" style="width:auto;height:30px;padding:0 6px;font-size:12px;margin-left:6px;vertical-align:middle"><option value="">전체</option><option value="unpaid">미입금만</option><option value="paid">입금(계좌)만</option><option value="card">카드만</option><option value="keep">🔖 킵 고객만</option><option value="ready">📦 출고 대기 (입금 완료)</option><option value="consign">🏭 위탁배송</option><option value="direct">🚀 바로출고</option></select><select class="inp" id="chFilter" title="판매채널로 걸러 보기" style="width:auto;height:30px;padding:0 6px;font-size:12px;margin-left:4px;vertical-align:middle"></select></h2>
       <div class="row">
         <span class="row hide" id="bulkBar" style="gap:6px"><button class="btn sm w" data-bulk="paid"></button><button class="btn sm w" data-bulk="card"><span class="always" style="display:inline">💳 카드</span></button><button class="btn sm w" data-bulk="unpaid"><span class="always" style="display:inline">↩ 미입금</span></button><button class="btn sm w" data-bulk="date"><span class="always" style="display:inline">📅 날짜 변경</span></button><button class="btn sm w" data-bulk="channel"><span class="always" style="display:inline">📡 채널 변경</span></button></span>
@@ -439,7 +455,7 @@ html.pc-only header,html.pc-only #app{display:none!important}
   <section class="card pad" id="chPanel"></section>
   <section class="card pad chart" id="chartPanel"></section>
   <section class="card pad" id="costPanel">
-    <div class="row between"><h2 class="ttl">🏷 상품 원가표 <span class="muted" style="font-size:11.5px;font-weight:400">등록하면 순이익이 더 정확해져요</span></h2>
+    <div class="row between"><h2 class="ttl">상품 원가표 <span class="muted" style="font-size:11.5px;font-weight:400">등록하면 순이익이 더 정확해져요</span></h2>
       <div class="row" style="gap:6px"><button class="btn sm w" id="bCostImport" type="button"><span class="always" style="display:inline">📥 엑셀로 올리기</span></button><button class="btn sm" id="bCostExport" type="button"><span class="always" style="display:inline">⬇ 엑셀 양식·받기</span></button></div></div>
     <form id="costForm" class="row" style="margin-top:12px" autocomplete="off">
       <input class="inp" id="cProd" placeholder="상품/품목 (주문에 쓰는 이름 그대로)" style="flex:2;min-width:160px">
@@ -494,8 +510,8 @@ function nameKey(name) {
   return h;
 }
 const TRASH_DAYS = 30;
-const COLORS = { gold: "#d9a92e", pink: "#e8709a", mint: "#2fb59a", blue: "#3b82f6", green: "#2e9e4f", purple: "#8b5cf6", coral: "#f0705a" };
-const INKS = { gold: "#1a1306", pink: "#2a0612", mint: "#03201a", blue: "#ffffff", green: "#ffffff", purple: "#ffffff", coral: "#2a0a04" };
+const COLORS = { gold: "#b88a2a", pink: "#c9547e", mint: "#1f9483", blue: "#3563d6", green: "#2b8a57", purple: "#6d4fd1", coral: "#d4613f" };
+const INKS = { gold: "#ffffff", pink: "#ffffff", mint: "#ffffff", blue: "#ffffff", green: "#ffffff", purple: "#ffffff", coral: "#ffffff" };
 const DEFAULT_ORDER_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문 내역이에요.\n\n{내역}\n\n총 주문 {금액}\n{입금상태}";
 const DEFAULT_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문하신 내역이에요.\n{내역}\n\n📦 상품 금액: {상품금액}\n🚚 배송비: {택배비} {무배기준}\n💰 입금액: {금액}\n{계좌}\n{결제링크}\n{카드링크}\n\n입금 부탁드려요 🙏";
 const DEFAULT_YEAR_TEMPLATE = "{고객}님 안녕하세요.\n거파금액이 확인되어 앞으로 거래가 제한됨을 알려드립니다.\n\n{내역}\n\n거파금액 합계: {금액}\n{계좌}";
@@ -860,8 +876,8 @@ function applyTheme() {
   document.documentElement.style.setProperty("--primary", COLORS[c]);
   document.documentElement.style.setProperty("--primary-ink", INKS[c]);
   const name = (S.config.storeName || CFG.title || "").trim();
-  $("#brandName").textContent = (name ? name + " " : "") + "LIVE ORDER";
-  document.title = (name || "라이브") + " 오더";
+  $("#brandName").innerHTML = `${esc(name || "라이브")} 오더<span class="pro">PRO</span>`;
+  document.title = (name || "라이브") + " 오더 PRO";
 }
 /* ───────── 화면 그리기 최적화 ─────────
    · render(): 같은 순간에 여러 번 불러도 다음 화면 프레임에 1번만 그려요
@@ -913,7 +929,7 @@ function renderFormMeta() {
 }
 let memoShownFor = null;
 function renderMemo() {
-  $("#memoTitle").textContent = `🗒 메모 (${S.dateFilter})`;
+  $("#memoTitle").innerHTML = `메모 <span class="muted" style="font-size:12px;font-weight:500">${S.dateFilter}</span>`;
   const ta = $("#memo");
   if (document.activeElement !== ta || memoShownFor !== S.dateFilter) { ta.value = S.memos[S.dateFilter] || ""; memoShownFor = S.dateFilter; }
 }
@@ -1086,7 +1102,7 @@ function panelBuyPaid(D) {
   const checked = new Set(lsGet("lo-check-" + key + "-" + S.dateFilter, []));
   const tot = sorted.reduce((s, r) => s + r.total, 0), paid = sorted.reduce((s, r) => s + r.paid, 0);
   const sm = !!S.selMode[key];
-  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">📅 ${S.showAll ? "전체" : "당일"} 고객별 구매·입금</h2>${selButtons(key, sorted.length)}${sorted.length && !sm ? `<span class="row" style="gap:6px"><span class="muted" style="font-size:12px">구매 <b class="c-primary">${won(tot)}</b> · 입금 <b class="c-success">${won(paid)}</b></span>${S.config.cardLink ? `<button class="btn sm${S.config.cardLinkOn !== false ? " primary" : ""}" data-act="cardlinktg" title="안내 문구에 카드결제 링크 넣기/빼기"><span class="always" style="display:inline">💳 카드링크 ${S.config.cardLinkOn !== false ? "넣음 ✓" : "안 넣음"}</span></button>` : ""}<button class="btn sm" data-act="orderall" title="고객별 주문내역을 차례로 복사"><span class="always" style="display:inline">🧾 ${sorted.length}명 한 번에</span></button></span>` : ""}</div>`;
+  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">${S.showAll ? "전체" : "당일"} 고객별 구매·입금</h2>${selButtons(key, sorted.length)}${sorted.length && !sm ? `<span class="row" style="gap:6px"><span class="muted" style="font-size:12px">구매 <b class="c-primary">${won(tot)}</b> · 입금 <b class="c-success">${won(paid)}</b></span>${S.config.cardLink ? `<button class="btn sm${S.config.cardLinkOn !== false ? " primary" : ""}" data-act="cardlinktg" title="안내 문구에 카드결제 링크 넣기/빼기"><span class="always" style="display:inline">💳 카드링크 ${S.config.cardLinkOn !== false ? "넣음 ✓" : "안 넣음"}</span></button>` : ""}<button class="btn sm" data-act="orderall" title="고객별 주문내역을 차례로 복사"><span class="always" style="display:inline">🧾 ${sorted.length}명 한 번에</span></button></span>` : ""}</div>`;
   if (!sorted.length) return h + `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p></section>`;
   h += `<div class="list">`;
   vis.forEach((d, i) => {
@@ -1099,43 +1115,50 @@ function panelBuyPaid(D) {
   if (sorted.length > 10) h += `<button class="more" data-act="more" data-key="${key}">${exp ? "▲ 접기" : `▼ 더보기 (${sorted.length - 10}명)`}</button>`;
   return h + `</section>`;
 }
-function yearHideMap() { const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2); return ((S.config.yearHide || {})[yy]) || {}; }
+function yearHideMap() { return ((S.config.yearHide || {}).all) || {}; } // 해(년도)와 상관없이 하나의 목록
 // 목록에서 삭제한 고객은 숨겨요. 삭제한 뒤 미입금이 더 늘면(새 주문) 다시 보여요.
 function yearUnpaidRows() { const hid = yearHideMap(); return yearUnpaidRowsAll().filter((r) => r.total > 0).filter((r) => !(r.customerName in hid) || r.total > Number(hid[r.customerName])); }
-// 📌 거파고객별 누적액 = 올해 누적 미입금 고객 + 🚫거파 고객(풀기·삭제 전까지 해·금액 상관없이 계속)
+// 📌 거파고객별 누적액 = 전체 기간 누적 미입금 고객 + 🚫거파 고객(풀기·삭제 전까지 해·금액 상관없이 계속)
 function gpaRows() {
   const base = yearUnpaidRows(); const flagged = S.config.avoidNames || []; if (!flagged.length) return base;
-  const fs = new Set(flagged), all = {};
-  for (const o of S.orders) if (fs.has(o.customerName) && !o.isPaid && !o.isCard) all[o.customerName] = (all[o.customerName] || 0) + amt(o);
+  const fs = new Set(flagged), tot = {}; for (const r of yearUnpaidRowsAll()) tot[r.customerName] = r.total;
   const have = new Set(base.map((r) => r.customerName));
-  return [...base.map((r) => (fs.has(r.customerName) ? { ...r, gp: true, total: Math.max(r.total, all[r.customerName] || 0) } : r)), ...flagged.filter((n) => !have.has(n)).map((n) => ({ customerName: n, total: all[n] || 0, gp: true }))];
+  return [...base.map((r) => (fs.has(r.customerName) ? { ...r, gp: true } : r)), ...flagged.filter((n) => !have.has(n)).map((n) => ({ customerName: n, total: tot[n] || 0, gp: true }))];
 }
+// 전체 기간(년도 구분 없음) 고객별 미입금 = 지금 불러온 주문(바로 반영) + 불러오지 않은 지난 주문분(서버 합계)
+function localUnpaid() { const m = {}; for (const o of S.orders) if (!o.isPaid && !o.isCard) m[o.customerName] = (m[o.customerName] || 0) + amt(o); return m; }
+// 한 번 그릴 때 여러 번 불려도 계산은 한 번만 (다음 작업 전에 자동으로 비워져요)
+let UNP_CACHE = null;
 function yearUnpaidRowsAll() {
-  const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
-  if (S.yearUnpaid && S.yearUnpaid.yy === yy) return S.yearUnpaid.rows;
-  // 서버 합계가 아직 없으면 불러온 주문으로 계산
-  const m = {}; S.orders.filter((o) => String(o.date).startsWith(yy + "-") && !o.isPaid && !o.isCard).forEach((o) => { m[o.customerName] = (m[o.customerName] || 0) + amt(o); });
-  return Object.entries(m).map(([customerName, total]) => ({ customerName, total }));
+  if (UNP_CACHE) return UNP_CACHE;
+  UNP_CACHE = yearUnpaidCalc(); queueMicrotask(() => { UNP_CACHE = null; }); return UNP_CACHE;
+}
+function yearUnpaidCalc() {
+  const older = S.cutoff && !S.allLoaded && S.yearUnpaid ? S.yearUnpaid.older : null;
+  const m = localUnpaid();
+  if (older) for (const n in older) m[n] = (m[n] || 0) + older[n];
+  const r = Object.entries(m).map(([customerName, total]) => ({ customerName, total }));
+  return r;
 }
 async function loadYearUnpaid() {
   if (!sb || !SHOP) return;
-  const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
   try {
-    const rows = await q(sb.rpc("unpaid_totals_year", { yy }));
-    S.yearUnpaid = { yy, rows: (rows || []).map((r) => ({ customerName: r.customer_name, total: Number(r.total) || 0, cnt: Number(r.cnt) || 0 })) };
+    const rows = await q(sb.rpc("unpaid_totals_all"));
+    const loc = localUnpaid(), older = {};
+    for (const r of rows || []) { const d = (Number(r.total) || 0) - (loc[r.customer_name] || 0); if (d > 0) older[r.customer_name] = d; }
+    S.yearUnpaid = { yy: "all", older };
     render();
-  } catch (e) { console.warn("unpaid_totals_year 없음", e); }
+  } catch (e) { console.warn("unpaid_totals_all 없음", e); }
 }
 function grandRows(D) { const h = S.config.grandHide || {}; return D.grandCust.filter((r) => !(r.customerName in h) || r.total > Number(h[r.customerName])); }
 function renderPanels(D) {
   const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
-  if (S.yearUnpaid && S.yearUnpaid.yy !== yy && !S.yearUnpaidLoading) { S.yearUnpaidLoading = true; loadYearUnpaid().finally(() => { S.yearUnpaidLoading = false; }); }
   setHTML($("#panels3"), panelBuyPaid(D) + `<div class="stack">`
-    + panel("unpaid", `⚠ ${S.showAll ? "전체" : "당일"} 고객별 미입금 <span class='muted' style='font-size:11px;font-weight:400'>📋 = 입금 안내 복사</span>`, D.unpaidCust, { copy: true })
+    + panel("unpaid", `${S.showAll ? "전체" : "당일"} 고객별 미입금 <span class='muted' style='font-size:11px;font-weight:400'>📋 = 입금 안내 복사</span>`, D.unpaidCust, { copy: true })
     + flagPanelsHTML()
-    + panel("yearunpaid", `📌 거파고객별 누적액 <span class='muted' style='font-size:11px;font-weight:400'>20${yy}년 미입금 + 🚫거파 고객</span>`, gpaRows(), { excel: `거파고객별_누적액_20${yy}년`, copyYear: true })
+    + panel("yearunpaid", `거파고객별 누적액 <span class='muted' style='font-size:11px;font-weight:400'>전체 기간 · 삭제/풀기 전까지 표시</span>`, gpaRows(), { excel: "거파고객별_누적액", copyYear: true })
     + `</div>`);
-  setHTML($("#panels2"), panel("monthly", "📆 월 누적 합계", D.monthlyCust, { grade: true, excel: "월_누적_합계" }) + panel("grand", "👥 고객별 총 누적 합계", grandRows(D), { grade: true, excel: "고객별_총_누적_합계", sel: true }));
+  setHTML($("#panels2"), panel("monthly", "월 누적 합계", D.monthlyCust, { grade: true, excel: "월_누적_합계" }) + panel("grand", "고객별 총 누적 합계", grandRows(D), { grade: true, excel: "고객별_총_누적_합계", sel: true }));
 }
 // 🔖 킵 고객 · 🚫 거파 고객 따로 보기
 function flagPanelsHTML() {
@@ -1144,7 +1167,7 @@ function flagPanelsHTML() {
   for (const o of S.orders) { const n = o.customerName; if (!keepCfg.has(n) && !PCL.keepOf(n)) continue; const r = by.get(n) || (by.set(n, { n, cnt: 0, sum: 0, last: "" }), by.get(n)); if (o.date > r.last) r.last = o.date; if (!o.isPaid && !o.isCard) { r.sum += amt(o); if (!isExtra(o)) r.cnt++; } }
   keepCfg.forEach((n) => { if (!by.has(n)) by.set(n, { n, cnt: 0, sum: 0, last: "" }); });
   const rowsK = [...by.values()].sort((a, b) => cmp(a.n, b.n)); const names = rowsK.map((r) => r.n);
-  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">🔖 킵 고객 <span class="muted" style="font-size:12px;font-weight:400">${names.length}명</span></h2>${names.length ? `<button class="btn sm" data-act="keepview"><span class="always" style="display:inline">📋 킵 주문만 보기</span></button>` : ""}</div>`;
+  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">킵 고객 <span class="muted" style="font-size:12px;font-weight:400">${names.length}명</span></h2>${names.length ? `<button class="btn sm" data-act="keepview"><span class="always" style="display:inline">📋 킵 주문만 보기</span></button>` : ""}</div>`;
   h += names.length ? `<div class="list">${rowsK.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.n)}">${esc(r.n)}</button>${r.last ? ` <small class="muted">마지막 ${esc(r.last)}</small>` : ""}</span></div><span class="row" style="gap:6px;flex-wrap:nowrap"><span style="text-align:right;line-height:1.3;font-size:12px">${r.cnt ? `보관 <b>${r.cnt}건</b><br><b class="c-danger">${won(r.sum)}</b>` : `<span class="muted">보관 주문 없음</span>`}</span>${(S.config.keepNames || []).includes(r.n) ? `<button class="btn sm" data-act="keepoff" data-name="${esc(r.n)}" title="킵 풀기"><span class="always" style="display:inline">풀기</span></button>` : ""}</span></div>`).join("")}</div>`
     : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">고객 이름을 눌러 「🔖 킵 고객」을 체크하면 여기에 모여요. 택배 주소록에서 킵으로 한 고객도 함께 보여요.</p>`;
   h += `</section>`;
@@ -1163,10 +1186,10 @@ function renderTop(D) {
   for (const o of D.monthly) { const c = chOf(o); const r = cm[c] || (cm[c] = { d: 0, m: 0, n: 0 }); const a = amt(o); r.m += a; if (o.date === S.dateFilter) r.d += a; if (!isExtra(o)) r.n += Number(o.quantity) || 0; }
   const mSum = Object.values(cm).reduce((s, r) => s + r.m, 0) || 1;
   const chRows = Object.entries(cm).filter(([c, r]) => r.m || chs.includes(c));
-  const chHTML = `<h2 class="ttl">📡 채널별 매출 <span class="muted" style="font-size:12px;font-weight:400">${esc(mk)} · 당일 ${esc(S.dateFilter)}</span></h2><div class="list">${chRows.map(([c, r]) => `<div class="item" style="display:block"><div class="row between" style="flex-wrap:nowrap"><span class="nm"><b>${esc(c)}</b> <small class="muted">${r.n}개</small></span><span class="v">${won(r.m)} <small class="muted" style="font-weight:400">당일 ${won(r.d)} · ${Math.round((r.m / mSum) * 100)}%</small></span></div><div class="chbar" style="width:${Math.max(2, Math.round((r.m / mSum) * 100))}%"></div></div>`).join("")}</div>`;
+  const chHTML = `<h2 class="ttl">채널별 매출 <span class="muted" style="font-size:12px;font-weight:400">${esc(mk)} · 당일 ${esc(S.dateFilter)}</span></h2><div class="list">${chRows.map(([c, r]) => `<div class="item" style="display:block"><div class="row between" style="flex-wrap:nowrap"><span class="nm"><b>${esc(c)}</b> <small class="muted">${r.n}개</small></span><span class="v">${won(r.m)} <small class="muted" style="font-weight:400">당일 ${won(r.d)} · ${Math.round((r.m / mSum) * 100)}%</small></span></div><div class="chbar" style="width:${Math.max(2, Math.round((r.m / mSum) * 100))}%"></div></div>`).join("")}</div>`;
   setHTML($("#chPanel"), chHTML);
-  setHTML($("#topPanels"), sec("🏆 이번 달 단골 TOP 5", cust.length ? `<div class="list">${cust.map((r, i) => `<div class="item"><div class="l">${medal(i)}<span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.customerName)}">${esc(r.customerName)}</button>${tagsOf(r.customerName)}</span></div><span class="v">${won(r.total)}</span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`)
-    + sec("🔥 많이 팔린 상품 TOP 10", prods.length ? `<div class="list">${prods.map((r, i) => `<div class="item"><div class="l">${medal(i)}<span class="nm">${esc(r.k)}</span></div><span class="v">${r.q}개 <small class="muted" style="font-weight:400">${won(r.t)}</small></span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`));
+  setHTML($("#topPanels"), sec("이번 달 단골 TOP 5", cust.length ? `<div class="list">${cust.map((r, i) => `<div class="item"><div class="l">${medal(i)}<span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.customerName)}">${esc(r.customerName)}</button>${tagsOf(r.customerName)}</span></div><span class="v">${won(r.total)}</span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`)
+    + sec("많이 팔린 상품 TOP 10", prods.length ? `<div class="list">${prods.map((r, i) => `<div class="item"><div class="l">${medal(i)}<span class="nm">${esc(r.k)}</span></div><span class="v">${r.q}개 <small class="muted" style="font-weight:400">${won(r.t)}</small></span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`));
 }
 function renderProducts(D) {
   const m = {};
@@ -1177,7 +1200,7 @@ function renderProducts(D) {
   if (!rows.length) { el.classList.add("hide"); return; }
   el.classList.remove("hide");
   const exp = !!S.expanded.products; const vis = exp ? rows : rows.slice(0, 10);
-  setHTML(el, `<div class="row between"><h2 class="ttl">📦 상품/품목별 수량</h2><button class="btn sm" data-act="prodexcel"><span class="always" style="display:inline">⬇ 엑셀</span></button></div><div class="list">${vis.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm">${esc(r.product)}</span></div><span class="v">${r.quantity}개</span></div>`).join("")}</div>${rows.length > 10 ? `<button class="more" data-act="more" data-key="products">${exp ? "▲ 접기" : `▼ 더보기 (${rows.length - 10}개)`}</button>` : ""}`);
+  setHTML(el, `<div class="row between"><h2 class="ttl">상품/품목별 수량</h2><button class="btn sm" data-act="prodexcel"><span class="always" style="display:inline">⬇ 엑셀</span></button></div><div class="list">${vis.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm">${esc(r.product)}</span></div><span class="v">${r.quantity}개</span></div>`).join("")}</div>${rows.length > 10 ? `<button class="more" data-act="more" data-key="products">${exp ? "▲ 접기" : `▼ 더보기 (${rows.length - 10}개)`}</button>` : ""}`);
 }
 function renderCosts(D) {
   const names = Object.keys(S.costs).sort(cmp);
@@ -1198,7 +1221,7 @@ function renderStatement() {
   el.classList.remove("hide");
   if (S.statementCustomer && !customers.includes(S.statementCustomer)) S.statementCustomer = "";
   if (document.activeElement && document.activeElement.id === "stSel") return;
-  setHTML(el, `<div class="row"><h2 class="ttl" style="margin-right:6px">📄 고객 정산서</h2>
+  setHTML(el, `<div class="row"><h2 class="ttl" style="margin-right:6px">고객 정산서</h2>
     <select class="inp" id="stSel" style="width:auto;min-width:150px;height:32px"><option value="">고객 선택</option>${customers.map((c) => `<option ${c === S.statementCustomer ? "selected" : ""} value="${esc(c)}">${esc(c)}</option>`).join("")}</select>
     <button class="btn sm primary" data-act="stexcel" ${S.statementCustomer ? "" : "disabled"}><span class="always" style="display:inline">⬇ 엑셀</span></button>
     <button class="btn sm" data-act="stcopy" ${S.statementCustomer ? "" : "disabled"}><span class="always" style="display:inline">📋 카톡용 복사</span></button>
@@ -1211,7 +1234,7 @@ function renderChart() {
   S.orders.filter((o) => isCurrentMonth(o.date)).forEach((o) => { const d = Number(o.date.split("-")[2]); day[d] = (day[d] || 0) + amt(o); });
   const pts = Object.entries(day).map(([d, t]) => ({ d: Number(d), t })).sort((a, b) => a.d - b.d);
   const el = $("#chartPanel");
-  let h = `<h2 class="ttl">📊 이번달 일별 매출 <span class="muted" style="font-size:12px;font-weight:400">${y}년 ${mo + 1}월</span></h2>`;
+  let h = `<h2 class="ttl">이번달 일별 매출 <span class="muted" style="font-size:12px;font-weight:400">${y}년 ${mo + 1}월</span></h2>`;
   if (!pts.length) { setHTML(el, h + `<p class="muted" style="text-align:center;padding:30px 0;margin:0">이번달 매출 데이터 없음</p>`); return; }
   const W = 640, H = 230, L = 44, R = 12, T = 14, B = 26, last = new Date(y, mo + 1, 0).getDate();
   const max = Math.max(...pts.map((p) => p.t), 1) * 1.1;
@@ -1429,7 +1452,7 @@ function openBackup() {
     bodyHTML: `<div style="display:flex;flex-direction:column;gap:10px">
       <button type="button" class="btn" data-bk="day" style="height:auto;padding:14px;flex-direction:column;align-items:flex-start;gap:3px;text-align:left"><b class="always" style="display:block;font-size:14px">📅 오늘 백업 (${esc(S.dateFilter)} · ${dayCount}건)</b><span class="muted" style="font-size:12px;white-space:normal">선택한 날짜의 주문 + 고객별 합계(입금/미입금) + 상품별 수량 + 메모</span></button>
       <button type="button" class="btn" data-bk="all" style="height:auto;padding:14px;flex-direction:column;align-items:flex-start;gap:3px;text-align:left"><b class="always" style="display:block;font-size:14px">📦 전체 백업 (${S.orders.length}건)</b><span class="muted" style="font-size:12px;white-space:normal">모든 주문 + 고객별 총 누적 합계 + 상품 원가표 + 고객 정보 + 매출표</span></button>
-      <div class="muted" style="font-size:11.5px">다른 날짜를 백업하려면 「📝 주문 입력」 옆 달력에서 날짜를 먼저 고르세요.</div></div>`,
+      <div class="muted" style="font-size:11.5px">다른 날짜를 백업하려면 「주문 입력」 옆 달력에서 날짜를 먼저 고르세요.</div></div>`,
     onMount: (r) => r.querySelector(".modal").addEventListener("click", (e) => { const b = e.target.closest("[data-bk]"); if (!b) return; r.querySelector("#mOk").click(); setTimeout(() => (b.dataset.bk === "day" ? backupDay() : backupAll()), 50); }) });
 }
 
@@ -1522,28 +1545,27 @@ async function setVipPick(name, on) {
   await patchConfig({ vipNames: [...set].sort(cmp) });
 }
 async function openYearHidden() {
-  const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2); const hid = yearHideMap();
+  const hid = yearHideMap();
   const all = Object.fromEntries(yearUnpaidRowsAll().map((r) => [r.customerName, r.total]));
   const names = Object.keys(hid).sort(cmp);
   if (!names.length) return;
   const body = `<p class="muted" style="font-size:12px;margin:0 0 8px">목록에서만 삭제한 고객이에요. 주문과 입금 기록은 그대로 있어요.<br>되돌릴 고객을 체크하고 「되돌리기」를 누르세요. (삭제 후 미입금이 더 생기면 자동으로 다시 보여요)</p>
     <div class="list" style="max-height:50vh;overflow:auto">${names.map((n) => `<label class="item" style="cursor:pointer"><div class="l"><input type="checkbox" class="yhck" value="${esc(n)}"><span class="nm">${esc(n)}</span></div><span class="v">${all[n] != null ? won(all[n]) : "입금 완료"}</span></label>`).join("")}</div>`;
-  const res = await modal({ title: `↩ 누적 미입금에서 삭제한 고객 (20${yy}년)`, bodyHTML: body, okText: "되돌리기",
+  const res = await modal({ title: "↩ 거파고객별 누적액에서 삭제한 고객", bodyHTML: body, okText: "되돌리기",
     validate: () => { const v = [...document.querySelectorAll(".yhck:checked")].map((x) => x.value); if (!v.length) { toast("되돌릴 고객을 체크해 주세요", "warn"); return false; } return v; } });
   if (!res) return;
-  const hide = { ...(S.config.yearHide || {}) }; const m = { ...(hide[yy] || {}) }; res.forEach((n) => delete m[n]); hide[yy] = m;
+  const hide = { ...(S.config.yearHide || {}) }; const m = { ...(hide.all || {}) }; res.forEach((n) => delete m[n]); hide.all = m;
   await patchConfig({ yearHide: hide }); toast(`${res.length}명을 목록에 되돌렸어요`);
 }
 function yearUnpaidText(name) {
-  const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
-  const gp = isAvoid(name); const row = gpaRows().find((r) => r.customerName === name);
-  const list = S.orders.filter((o) => o.customerName === name && (gp || String(o.date).startsWith(yy + "-")) && !o.isPaid && !o.isCard).sort((a, b) => cmp(a.date, b.date) || xr(a) - xr(b));
+  const row = gpaRows().find((r) => r.customerName === name);
+  const list = S.orders.filter((o) => o.customerName === name && !o.isPaid && !o.isCard).sort((a, b) => cmp(a.date, b.date) || xr(a) - xr(b));
   const loadedSum = list.reduce((s, o) => s + amt(o), 0);
   const total = row ? Math.max(row.total, loadedSum) : loadedSum;
   let items = list.map((o) => `· ${o.date} ${o.productNumber || "상품"}${o.size ? " / " + o.size : ""} ×${o.quantity} = ${won(amt(o))}`).join("\n");
   if (total > loadedSum) items += (items ? "\n" : "") + `· 그 이전 주문 ${won(total - loadedSum)}`;
   const tpl = S.config.templateYear || DEFAULT_YEAR_TEMPLATE;
-  return fillTpl(tpl, { name, date: gp ? "그동안" : `20${yy}년`, items, total, acc: payMethodOf(name) === "card" ? "" : accountLine() || "(계좌는 설정에서 입력해 주세요)", list, method: payMethodOf(name) });
+  return fillTpl(tpl, { name, date: "그동안", items, total, acc: payMethodOf(name) === "card" ? "" : accountLine() || "(계좌는 설정에서 입력해 주세요)", list, method: payMethodOf(name) });
 }
 
 /* ───────── excel import ───────── */
@@ -1665,7 +1687,7 @@ const PARCEL_HELP = [
   ["📦 송장 카드", "고객 한 명씩 「① 받는분 복사」「② 주소 복사」로 LoIS에 직접 넣을 때 써요. 송장번호를 넣고 「송장 저장」을 누르면 📦 송장✓ 표시가 붙어요."],
   ["🧾 송장 일괄입력", "LoIS에서 받은 송장번호 목록을 붙여넣으면 고객과 맞춰서 한 번에 저장돼요. 저장된 고객은 주문 리스트에 「📦 출고(송장✓)」로 보여요."],
   ["발송 안내", "「💬 오늘 발송 안내 전체 복사」로 송장번호가 담긴 발송 안내 문구를 복사해 카톡으로 보내요. 한 명만 보낼 때는 「발송 안내 복사」."],
-  ["킵 · 단골", "고객 카드의 「킵」을 누르면 킵 고객이 되고 주문 화면의 「🔖 킵 고객」에도 같이 보여요."],
+  ["킵 · 단골", "고객 카드의 「킵」을 누르면 킵 고객이 되고 주문 화면의 「킵 고객」에도 같이 보여요."],
   ["주소록 백업", "「⬇ 주소록」(컴퓨터)으로 고객 주소록 전체를 엑셀로 받아 둘 수 있어요."],
 ];
 function openParcelHelp() {
@@ -1676,9 +1698,9 @@ function openParcelHelp() {
 const HELP = [
   { id: "before", tab: "라방 전", steps: [
     ["앱 열기", "컴퓨터·태블릿·폰 중 쓸 기기에서 이 앱을 열고 아이디·비밀번호로 로그인해요. 위쪽에 「● 실시간 동기화」가 보이면 모든 기기가 같은 주문을 봐요."],
-    ["날짜 확인", "「📝 주문 입력」 옆 날짜가 오늘인지 봐요. 달력에서 굵은 날짜는 주문이 있는 날이에요."],
+    ["날짜 확인", "「주문 입력」 옆 날짜가 오늘인지 봐요. 달력에서 굵은 날짜는 주문이 있는 날이에요."],
     ["오늘 메모", "오른쪽 「🗒 메모」에 오늘 라방 상품, 할인, 공지할 내용을 적어 두면 모든 기기에서 같이 보여요."],
-    ["새 상품 원가", "오늘 처음 파는 상품은 아래 「🏷 상품 원가표」에 원가를 먼저 넣어 두면 순이익이 정확해요. 상품이 많으면 「엑셀로 올리기」를 써요."],
+    ["새 상품 원가", "오늘 처음 파는 상품은 아래 「상품 원가표」에 원가를 먼저 넣어 두면 순이익이 정확해요. 상품이 많으면 「엑셀로 올리기」를 써요."],
   ] },
   { id: "during", tab: "라방 중", steps: [
     ["주문 받기", "고객명 → 상품 → 사이즈 → 수량 → 단가 순서로 쓰고 엔터를 누르면 다음 칸으로, 마지막 칸에서 엔터를 누르면 주문이 들어가요. 폰에서는 「추가」 버튼을 눌러요."],
@@ -1689,18 +1711,18 @@ const HELP = [
     ["잘못 넣었을 때", "목록의 ✏ 버튼으로 고치고, 체크해서 「선택 삭제」로 지워요. 지운 주문은 「♻ 휴지통」에 30일 동안(또는 다음 당월초기화 전까지) 남아서 되돌릴 수 있어요."],
   ] },
   { id: "after", tab: "라방 후", steps: [
-    ["미입금 확인", "「⚠ 고객별 미입금」에서 고객 옆 📋를 누르면 주문 내역 + 금액 + 계좌가 담긴 문구가 복사돼요. 카톡에 붙여넣어 보내요."],
-    ["거파고객별 누적액", "「📌 거파고객별 누적액」에는 올해 미입금이 고객별로 모이고, 🚫거파로 표시한 고객은 해가 바뀌어도 「풀기」나 「선택 삭제」를 할 때까지 맨 위에 계속 보여요. 📋로 한 명씩, 「○명 한 번에」로 거파 안내 문구를 보내요."],
+    ["미입금 확인", "「당일 고객별 미입금」에서 고객 옆 📋를 누르면 주문 내역 + 금액 + 계좌가 담긴 문구가 복사돼요. 카톡에 붙여넣어 보내요."],
+    ["거파고객별 누적액", "「거파고객별 누적액」에는 년도 구분 없이 전체 기간 미입금이 고객별로 모여요. 작업자가 「선택 삭제」하거나 「풀기」할 때까지 계속 보이고, 🚫거파로 표시한 고객은 「풀기」나 「선택 삭제」를 할 때까지 맨 위에 계속 보여요. 📋로 한 명씩, 「○명 한 번에」로 거파 안내 문구를 보내요."],
     ["미입금 한 번에", "「📋 ○명 한 번에」를 누르면 미입금 고객 문구가 모두 나와요. 차례로 「복사」 → 카톡 붙여넣기 하면 보낸 고객에 ✓ 표시가 남아요."],
     ["입금 들어오면", "주문 목록에서 그 고객 「입금」 칸을 체크해요. 「고객 검색」에 이름을 쓰면 빨리 찾아요."],
-    ["포장 준비", "「📦 상품/품목별 수량」에서 오늘 나간 상품 개수를 보고, 「📅 당일 고객별 구매·입금」에서 포장 끝난 고객을 체크해요. 「☑ 선택」을 누르면 고객을 골라 그날 주문을 한꺼번에 지울 수 있어요(휴지통으로 가서 되돌릴 수 있어요)."],
+    ["포장 준비", "「상품/품목별 수량」에서 오늘 나간 상품 개수를 보고, 「당일 고객별 구매·입금」에서 포장 끝난 고객을 체크해요. 「☑ 선택」을 누르면 고객을 골라 그날 주문을 한꺼번에 지울 수 있어요(휴지통으로 가서 되돌릴 수 있어요)."],
     ["정산서 보내기", "「📄 고객 정산서」에서 고객을 골라 「카톡용 복사」나 「엑셀」로 보내요."],
     ["백업", "위쪽 「💾 백업 → 오늘 백업」으로 하루 한 번 받아 두면 안심이에요. 주문·고객별·상품별이 한 파일에 들어가요. (폰은 ⋯ 더보기 안에 있어요)"],
   ] },
   { id: "month", tab: "월말", steps: [
     ["매출 확인", "「월 판매총액」「월 순매출」「월 순이익(추정)」과 아래 매출 그래프로 한 달을 확인해요. 순이익 카드에 마우스를 올리면 계산 방법이 나와요."],
-    ["고객 등급", "「👥 고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「📅 당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「📌 거파고객별 누적액」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·거파 고객", "주문 리스트 고객 줄의 「🔖 킵」「🚫 거파」를 누르거나 고객 이름을 눌러 체크해요. 킵 고객은 「🔖 킵 고객」 칸에, 거파 고객은 「📌 거파고객별 누적액」 맨 위에 모여요. 거파 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요. 옆의 「🔖 킵」「🚫 거파」로 바로 표시할 수 있어요."], ["판매채널", "주문은 기본 「라방」으로 들어가요. 주문 입력칸 맨 앞 「채널」에서 미리 고르거나, 주문 리스트 상품 옆 채널칸에서 언제든 바꿔요. 목록에서 「📡 전체 채널」을 바꾸면 그 채널 주문만 보이고, 「📡 채널별 매출」에서 채널마다 매출을 봐요. 채널 이름은 ⚙ 설정에서 바꿔요."], ["위탁배송", "업체가 직접 보내는 주문은 주문 리스트 고객별 줄의 「🏭 위탁」을 누르면 📦 출고(위탁배송), 「🚀 바로출고」를 누르면 📦 출고(바로출고)로 표시돼요(송장 없이 직접 전달·즉시 발송할 때). 제목 옆 필터에서 「📦 출고 대기」를 고르면 입금은 됐는데 아직 안 보낸 고객만 보여요."], ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 위 검색칸은 고객 이름과 상품 이름 모두 찾아요."], ["카드링크 넣기·빼기", "「📅 당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
-    ["총 누적 합계 정리", "「👥 고객별 총 누적 합계」에서 「☑ 선택」 → 고객 체크 → 「목록에서 빼기」를 누르면 목록에서만 빠져요(매출 기록은 그대로). 「↩ 뺀 고객」에서 되돌려요."],
+    ["고객 등급", "「고객별 총 누적 합계」에서 💎VIP 고객을 확인해요. 기준 금액은 ⚙ 설정에서 바꿔요. 등급 옆 체크칸(또는 고객 정보 창)을 체크하면 금액과 상관없이 VIP가 돼요."], ["할인·쿠폰", "주문 입력칸 옆 「➖ 할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨요. 합계·미입금 안내에서 자동으로 빠져요."], ["고객 택배비", "⚙ 설정 → 「🚚 고객 택배비 자동 추가」를 켜면 같은 날 상품 합계가 기준 이하인 고객에게 「🚚 택배비」 줄이 자동으로 붙어요. 택배비 줄의 🗑를 두 번 누르면 그 고객은 그날 택배비가 빠지고 다시 붙지 않아요(휴지통에서 되돌리면 다시 붙어요). 택배비·할인 줄 입금 체크는 상품이 모두 입금되면 같이 바뀌어요."], ["주문내역 카톡", "「당일 고객별 구매·입금」에서 고객 옆 💬를 누르면 그 고객 주문내역(입금 상태 포함)이 복사돼요. 폰에서는 공유창이 열리니 카카오톡을 고르세요. 「🧾 ○명 한 번에」로 차례로 보낼 수도 있어요."], ["누적 미입금 선택 삭제", "「거파고객별 누적액」에서 고객을 체크하고 「🗑 선택 삭제」를 누르면 목록에서 빠져요(주문은 그대로). 「↩ 삭제한 고객」에서 되돌릴 수 있어요."], ["결제링크", "⚙ 설정 → 「🔗 결제링크」에 송금·카드 결제링크를 넣으면 안내 문구 끝에 고객별 금액과 함께 붙어요. 주소에 {금액}을 넣으면 금액이 자동으로 들어가요. 결제가 들어오면 지금처럼 직접 「입금」·「카드」를 체크해요."], ["여러 주문 한 번에", "주문 리스트에서 체크하면 「✅ 입금」「💳 카드」「↩ 미입금」「📅 날짜 변경」 버튼이 생겨요. 제목 옆 「전체」를 「미입금만」으로 바꾸면 안 들어온 주문만 보여요."], ["킵·거파 고객", "주문 리스트 고객 줄의 「🔖 킵」「🚫 거파」를 누르거나 고객 이름을 눌러 체크해요. 킵 고객은 「🔖 킵 고객」 칸에, 거파 고객은 「거파고객별 누적액」 맨 위에 모여요. 거파 고객 이름으로 주문을 넣으면 경고가 떠요."], ["제주·산간 택배비", "⚙ 설정에서 제주·산간 택배비를 넣어 두면 주소가 제주·도서산간인 고객은 자동으로 그 금액이 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」를 직접 고를 수도 있어요."], ["고객별 계좌·카드 안내", "주문 리스트에서 고객 주문 아래 줄의 「💸 계좌」「💳 카드」를 고르면 그 고객 안내 문구가 바뀌어요. 계좌는 계좌번호와 송금 링크, 카드는 카드결제 링크만 들어가요. 「💬 안내」로 바로 복사해요. 같은 버튼을 다시 누르면 선택이 풀려요. 옆의 「🔖 킵」「🚫 거파」로 바로 표시할 수 있어요."], ["판매채널", "주문은 기본 「라방」으로 들어가요. 주문 입력칸 맨 앞 「채널」에서 미리 고르거나, 주문 리스트 상품 옆 채널칸에서 언제든 바꿔요. 목록에서 「📡 전체 채널」을 바꾸면 그 채널 주문만 보이고, 「채널별 매출」에서 채널마다 매출을 봐요. 채널 이름은 ⚙ 설정에서 바꿔요."], ["위탁배송", "업체가 직접 보내는 주문은 주문 리스트 고객별 줄의 「🏭 위탁」을 누르면 📦 출고(위탁배송), 「🚀 바로출고」를 누르면 📦 출고(바로출고)로 표시돼요(송장 없이 직접 전달·즉시 발송할 때). 제목 옆 필터에서 「📦 출고 대기」를 고르면 입금은 됐는데 아직 안 보낸 고객만 보여요."], ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 위 검색칸은 고객 이름과 상품 이름 모두 찾아요."], ["카드링크 넣기·빼기", "「당일 고객별 구매·입금」 위 「💳 카드링크」 버튼을 누를 때마다 안내 문구에 카드결제 링크가 들어가거나 빠져요."],
+    ["총 누적 합계 정리", "「고객별 총 누적 합계」에서 「☑ 선택」 → 고객 체크 → 「목록에서 빼기」를 누르면 목록에서만 빠져요(매출 기록은 그대로). 「↩ 뺀 고객」에서 되돌려요."],
     ["일매출초기화", "그날 정리가 끝나면 날짜를 고른 뒤 「일매출초기화」를 눌러요. 그날 주문만 지워지고 매출 그래프와 고객 누적 합계에는 남아요. 휴지통은 그대로예요."],
     ["당월초기화", "새 달이 시작되면 「💾 백업 → 전체 백업」을 받은 뒤 「당월초기화」를 눌러요. 지난달 주문은 지워지지만 매출 그래프와 고객 누적 합계는 남아요. 이때 ♻ 휴지통도 함께 비워져요."],
     ["비용 점검", "⚙ 설정의 순이익 비율, 카드 수수료, 택배비, 포장비가 실제와 맞는지 한 번씩 확인해요."],
@@ -2056,10 +2078,10 @@ async function openSettings() {
     <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">바뀌는 칸: {고객} {날짜} {내역} {금액} {계좌} {상품금액} {택배비} {무배기준} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
     ${sec("🧾 주문내역 안내 문구")}
     <textarea class="inp" id="sTplOrder" rows="7" style="width:100%">${esc(c.templateOrder || DEFAULT_ORDER_TEMPLATE)}</textarea>
-    <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">「📅 당일 고객별 구매·입금」의 💬·「○명 한 번에」에 쓰여요. 바뀌는 칸: {고객} {날짜} {내역} {금액} {입금상태} {계좌} {상품금액} {택배비} {무배기준} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplOrderReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
+    <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">「당일 고객별 구매·입금」의 💬·「○명 한 번에」에 쓰여요. 바뀌는 칸: {고객} {날짜} {내역} {금액} {입금상태} {계좌} {상품금액} {택배비} {무배기준} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplOrderReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
     ${sec("📌 누적 미입금(거파) 안내 문구")}
     <textarea class="inp" id="sTplYear" rows="7" style="width:100%">${esc(c.templateYear || DEFAULT_YEAR_TEMPLATE)}</textarea>
-    <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">「📌 거파고객별 누적액」의 📋·「○명 한 번에」에 쓰여요. 바뀌는 칸: {고객} {날짜} {내역} {금액} {계좌} {상품금액} {택배비} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplYearReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
+    <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">「거파고객별 누적액」의 📋·「○명 한 번에」에 쓰여요. 바뀌는 칸: {고객} {날짜} {내역} {금액} {계좌} {상품금액} {택배비} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplYearReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
     </div>`;
   const ok = await modal({
     title: "⚙ 업체 설정", bodyHTML: body, okText: "저장",
@@ -2270,10 +2292,9 @@ function bind() {
       const names = gpaRows().filter((r) => S.yearSel.has(r.customerName));
       if (!names.length) return;
       if (!confirmInline(b, `한 번 더 누르면 ${names.length}명 삭제`)) return;
-      const yy = String(S.dateFilter || toShort(new Date())).slice(0, 2);
-      const hide = { ...(S.config.yearHide || {}) }; const m = { ...(hide[yy] || {}) };
+      const hide = { ...(S.config.yearHide || {}) }; const m = { ...(hide.all || {}) };
       const av = new Set(S.config.avoidNames || []);
-      names.forEach((r) => { m[r.customerName] = r.total; av.delete(r.customerName); }); hide[yy] = m;
+      names.forEach((r) => { m[r.customerName] = r.total; av.delete(r.customerName); }); hide.all = m;
       S.yearSel = new Set(); patchConfig({ yearHide: hide, avoidNames: [...av].sort(cmp) });
       toast(`${names.length}명을 거파고객별 누적액에서 삭제했어요 (거파 표시도 풀었어요 · 주문은 그대로예요)`);
     } else if (act === "selmode") {
@@ -2651,7 +2672,7 @@ function bindCenter(root) {
     if (d.pnew) { const r = rowsOf(P.date).find((x) => x.name === d.pnew); P.pend = { nick: r.name, date: P.date, items: r.items }; P.view = "input"; P.forceInput = true; paint(); setTimeout(() => $("#pcKakao") && $("#pcKakao").focus(), 30); return; }
     if (d.psave !== undefined) { const p = (P.parsed || []).filter((x) => x.name || x.phone || x.address)[+d.psave]; if (p) saveOrder(p); return; }
     switch (d.pact) {
-      case "close": if (document.documentElement.classList.contains("pc-only")) { document.documentElement.classList.remove("pc-only"); document.title = "혜마켓 오더"; history.replaceState(null, "", location.pathname + location.search); } closeCenter(); break;
+      case "close": if (document.documentElement.classList.contains("pc-only")) { document.documentElement.classList.remove("pc-only"); document.title = "혜마켓 오더 PRO"; history.replaceState(null, "", location.pathname + location.search); } closeCenter(); break;
       case "bulk": openBulk(); break;
       case "xls": exportToday(); break;
       case "book": exportBook(); break;
@@ -2763,8 +2784,8 @@ async function logout() {
 }
 async function boot() {
   if (lsGet("lo-theme", "dark") === "light") document.body.classList.add("light");
-  $("#lgTitle").textContent = (CFG.title || "") + " LIVE ORDER";
-  document.title = (CFG.title || "라이브") + " 오더";
+  $("#lgTitle").innerHTML = `${esc(CFG.title || "라이브")} 오더<span class="pro">PRO</span>`;
+  document.title = (CFG.title || "라이브") + " 오더 PRO";
   bind();
   if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) { showLogin("⚙ 아직 서버 설정이 안 됐어요. index.html 위쪽 설정 칸에 수파베이스 주소와 키를 넣어 주세요."); $("#lgBtn").disabled = true; return; }
   if (!window.supabase || !window.supabase.createClient) { showLogin("서버 연결 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요."); return; }

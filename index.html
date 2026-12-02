@@ -170,6 +170,9 @@ td.amt{color:var(--text);font-weight:650}
 .more{width:100%;margin-top:6px;height:30px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;font-weight:550;border-radius:var(--r-md)}
 .more:hover{background:var(--card2)}
 .grade{font-size:11.5px}
+.rk{width:20px;height:20px;border-radius:50%;display:inline-grid!important;place-items:center;font-size:11px!important;font-weight:800;color:#fff!important;text-align:center!important}
+.rk.r1{background:#c99a2e}.rk.r2{background:#8d98a6}.rk.r3{background:#b0703f}
+@media(min-width:768px){.list.cols2{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:28px}}
 .vipck{display:inline-flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap}.vipck input{width:13px;height:13px;margin:0}
 
 /* chart */
@@ -188,6 +191,18 @@ td.amt{color:var(--text);font-weight:650}
 .modal p{margin:0 0 14px;color:var(--muted);white-space:pre-line;line-height:1.55;font-size:13.5px}
 .modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
+/* 설정 창: 왼쪽 메뉴 + 오른쪽 내용 */
+.setwrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;margin:0 -20px -4px;border-top:1px solid var(--border);height:min(66vh,640px)}
+.setnav{display:flex;flex-direction:column;gap:2px;padding:10px 8px;border-right:1px solid var(--border);background:var(--card2);overflow:auto}
+.setnav button{text-align:left;font:inherit;font-size:13px;font-weight:550;color:var(--muted);background:none;border:0;border-radius:var(--r-md);padding:8px 10px;cursor:pointer;white-space:nowrap}
+.setnav button:hover{color:var(--text);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.setnav button.on{color:var(--text);background:var(--card);box-shadow:inset 3px 0 var(--primary)}
+.setbody{overflow:auto;padding:4px 20px 24px;scroll-behavior:smooth}
+.sgrp{padding:16px 0 18px;border-bottom:1px solid var(--line)}.sgrp:last-child{border-bottom:0;min-height:60%}
+.sgh{margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:-.01em}.sgh small{font-weight:500;font-size:11.5px;color:var(--muted);margin-left:4px}
+@media(max-width:700px){.setwrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);margin:0 -16px;height:70vh}
+  .setnav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--border);padding:8px;scrollbar-width:none}.setnav::-webkit-scrollbar{display:none}
+  .setnav button.on{box-shadow:inset 0 -2px var(--primary)}.setbody{padding:4px 16px 20px}}
 .sw{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer}
 .sw.on{border-color:var(--text)}
 .spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--primary);animation:spin .8s linear infinite}
@@ -251,17 +266,23 @@ tr.grp td{padding:5px 10px 7px!important;border-bottom:1px solid color-mix(in sr
 #tableWrap tbody tr{content-visibility:auto;contain-intrinsic-size:auto 44px}
 .ocard{content-visibility:auto;contain-intrinsic-size:auto 96px}
 #panels3>section,#panels3 .stack>section,#panels2>section,#productPanel,#topPanels>section,#chPanel,#chartPanel,#costPanel,#statement{content-visibility:auto;contain-intrinsic-size:auto 420px}
-.ocard{padding:12px;border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent);display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center}
+.ocard{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 12px;align-items:center}
 .ocard.sel{background:color-mix(in srgb,var(--primary) 10%,transparent)}
-.ocard .who{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:baseline;min-width:0}
-.ocard .who small{font-weight:400;color:var(--muted);font-size:12px}
-.ocard .what{grid-column:2/3;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ocard .money{grid-column:3/4;grid-row:1/3;text-align:right;font-weight:700;color:var(--text);font-size:15px}
-.ocard .money small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
-.ocard .acts{grid-column:2/4;display:flex;gap:8px;align-items:center;margin-top:4px}
-.pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--border);font-size:13px;cursor:pointer;user-select:none}
-.pill.on{background:color-mix(in srgb,var(--success) 18%,transparent);border-color:var(--success);color:var(--success);font-weight:700}
-.pill.card.on{background:color-mix(in srgb,var(--primary) 18%,transparent);border-color:var(--primary);color:var(--primary)}
+.ocard>input[type=checkbox]{grid-row:1/3}
+.ocard .who{grid-column:2;font-weight:700;font-size:15px;display:flex;gap:4px;align-items:center;min-width:0;letter-spacing:-.01em}
+.ocard .money{grid-column:3;grid-row:1;text-align:right;font-weight:700;font-size:15.5px;letter-spacing:-.02em;white-space:nowrap}.ocard .money.neg{color:var(--danger)}
+.ocard .what{grid-column:2;grid-row:2;color:var(--text);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ocard .what small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.ocard .ost{grid-column:3;grid-row:2;align-self:start;justify-self:end;font-size:11.5px;font-weight:650;padding:2px 7px;border-radius:var(--r-sm)}
+.ocard .ost.paid{color:var(--success);background:color-mix(in srgb,var(--success) 13%,transparent)}
+.ocard .ost.card{color:var(--primary);background:color-mix(in srgb,var(--primary) 13%,transparent)}
+.ocard .ost.due{color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent)}
+.ocard .acts{grid-column:2/4;display:flex;gap:8px;align-items:center;margin-top:6px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--card2)}
+.pill{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;font-size:13px;font-weight:550;color:var(--muted);cursor:pointer;user-select:none}
+.seg .pill+.pill{border-left:1px solid var(--border)}
+.pill.on{background:var(--success);color:#fff}
+.pill.pcd.on{background:var(--primary);color:var(--primary-ink)}
 .pill input{display:none}
 .ro #formCard input,.ro #tableWrap input,.ro button.w{pointer-events:none;opacity:.5}
 
@@ -366,6 +387,15 @@ body:not(.light) .pc-tag.ok{background:rgba(52,165,111,.16);color:#6fd19f}
 .ic-book{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 4.5A2 2 0 0 1 6 2.5h14v16H6a2 2 0 0 0-2 2z%22/%3E%3Cpath d=%22M4 20.5a2 2 0 0 0 2 1h14%22/%3E%3C/svg%3E")}
 .ic-x{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 6l12 12M18 6 6 18%22/%3E%3C/svg%3E")}
 .ic-back{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15 5l-7 7 7 7%22/%3E%3C/svg%3E")}
+.ic-copy{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%228.5%22 y=%228.5%22 width=%2212%22 height=%2212%22 rx=%222%22/%3E%3Cpath d=%22M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5%22/%3E%3C/svg%3E")}
+.ic-checksq{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.5%22 y=%223.5%22 width=%2217%22 height=%2217%22 rx=%222.5%22/%3E%3Cpath d=%22m8 12 3 3 5-6%22/%3E%3C/svg%3E")}
+.ic-inbox{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5M5.5 5h13l2 8.5v6h-17v-6z%22/%3E%3C/svg%3E")}
+.ic-file{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 3H6.5v18h11V6.5z%22/%3E%3Cpath d=%22M14 3v3.5h3.5M9 12h6m-6 4h6%22/%3E%3C/svg%3E")}
+.ic-user{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%224%22/%3E%3Cpath d=%22M4 21a8 8 0 0 1 16 0%22/%3E%3C/svg%3E")}
+.ic-plus{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 5v14M5 12h14%22/%3E%3C/svg%3E")}
+.ic-minus{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14%22/%3E%3C/svg%3E")}
+.ic-edit{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 20h4L19 9l-4-4L4 16z%22/%3E%3C/svg%3E")}
+.ic-reset{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 12a8.5 8.5 0 1 0 2.5-6%22/%3E%3Cpath d=%22M3.5 3.5V8H8%22/%3E%3C/svg%3E")}
 .pvfoot{text-align:center;padding:14px 0 20px;font-size:12px}
 .pvfoot a,.lgpv{color:var(--muted);text-decoration:underline}
 .lgpv{display:block;font-size:11.5px;margin-top:6px}
@@ -454,7 +484,7 @@ body:not(.light) .pc-tag.ok{background:rgba(52,165,111,.16);color:#6fd19f}
         <label class="chk"><input type="checkbox" id="fPaid">입금</label>
         <label class="chk"><input type="checkbox" id="fCard">카드</label>
         <button class="btn primary w" id="fSubmit" type="submit" style="height:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="always" style="display:inline">추가</span></button>
-        <button class="btn w" id="fDisc" type="button" style="height:36px" title="할인·쿠폰처럼 빼는 금액 입력"><span class="always" style="display:inline">➖ 할인/쿠폰</span></button>
+        <button class="btn w" id="fDisc" type="button" style="height:36px" title="할인·쿠폰처럼 빼는 금액 입력"><span class="always" style="display:inline"><i class="ic ic-minus"></i>할인/쿠폰</span></button>
       </form>
       <div id="custHint" style="font-size:12.5px;margin-top:8px;min-height:18px;line-height:1.5"></div>
     </section>
@@ -496,17 +526,17 @@ body:not(.light) .pc-tag.ok{background:rgba(52,165,111,.16);color:#6fd19f}
 
   <div class="g2" id="panels3"></div>
   <div class="g2" id="panels2"></div>
-  <div class="g2" id="topPanels"></div>
+  <div id="topPanels"></div>
   <section class="card pad" id="productPanel"></section>
   <section class="card pad" id="chPanel"></section>
   <section class="card pad chart" id="chartPanel"></section>
   <section class="card pad" id="costPanel">
     <div class="row between"><h2 class="ttl">상품 원가표 <span class="muted" style="font-size:11.5px;font-weight:400">등록하면 순이익이 더 정확해져요</span></h2>
-      <div class="row" style="gap:6px"><button class="btn sm w" id="bCostImport" type="button"><span class="always" style="display:inline">📥 엑셀로 올리기</span></button><button class="btn sm" id="bCostExport" type="button"><span class="always" style="display:inline">⬇ 엑셀 양식·받기</span></button></div></div>
+      <div class="row" style="gap:6px"><button class="btn sm w" id="bCostImport" type="button"><span class="always" style="display:inline"><i class="ic ic-inbox"></i>엑셀로 올리기</span></button><button class="btn sm" id="bCostExport" type="button"><span class="always" style="display:inline"><i class="ic ic-down"></i>엑셀 양식·받기</span></button></div></div>
     <form id="costForm" class="row" style="margin-top:12px" autocomplete="off">
       <input class="inp" id="cProd" placeholder="상품/품목 (주문에 쓰는 이름 그대로)" style="flex:2;min-width:160px">
       <input class="inp" id="cCost" type="number" min="0" placeholder="원가 (1개당)" inputmode="numeric" style="flex:1;min-width:110px">
-      <button class="btn primary w" type="submit" style="height:36px"><span class="always" style="display:inline">＋ 저장</span></button>
+      <button class="btn primary w" type="submit" style="height:36px"><span class="always" style="display:inline"><i class="ic ic-plus"></i>저장</span></button>
     </form>
     <div id="costMissing"></div>
     <div id="costList"></div>
@@ -561,7 +591,7 @@ const INKS = { gold: "#ffffff", pink: "#ffffff", mint: "#ffffff", blue: "#ffffff
 const DEFAULT_ORDER_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문 내역이에요.\n\n{내역}\n\n총 주문 {금액}\n{입금상태}";
 const DEFAULT_TEMPLATE = "{고객}님 안녕하세요 😊\n{날짜} 주문하신 내역이에요.\n{내역}\n\n📦 상품 금액: {상품금액}\n🚚 배송비: {택배비} {무배기준}\n💰 입금액: {금액}\n{계좌}\n{결제링크}\n{카드링크}\n\n입금 부탁드려요 🙏";
 const DEFAULT_YEAR_TEMPLATE = "{고객}님 안녕하세요.\n거파금액이 확인되어 앞으로 거래가 제한됨을 알려드립니다.\n\n{내역}\n\n거파금액 합계: {금액}\n{계좌}";
-const DEFAULT_CONFIG = { storeName: "", color: "gold", profitRate: 20, vipLine: 500000, vipAuto: true, vipNames: [], yearHide: {}, grandHide: {}, cardFee: 0, payLink: "", cardLink: "", payLinkOn: true, cardLinkOn: true, keepNames: [], avoidNames: [], shipMode: {}, payMethod: {}, consign: {}, channels: ["라방", "밴드", "인스타", "온라인", "오프라인"], jejuCharge: 7000, jejuFreeCharge: 0, shipFee: 0, packFee: 0, shipAuto: false, shipCharge: 4000, shipFreeLine: 100000, bank: "", account: "", holder: "", template: DEFAULT_TEMPLATE, templateYear: DEFAULT_YEAR_TEMPLATE, templateOrder: DEFAULT_ORDER_TEMPLATE };
+const DEFAULT_CONFIG = { storeName: "", color: "gold", profitRate: 20, vipLine: 500000, vipAuto: true, vipNames: [], yearHide: {}, grandHide: {}, prodSince: 0, prodArc: {}, cardFee: 0, payLink: "", cardLink: "", payLinkOn: true, cardLinkOn: true, keepNames: [], avoidNames: [], shipMode: {}, payMethod: {}, consign: {}, channels: ["라방", "밴드", "인스타", "온라인", "오프라인"], jejuCharge: 7000, jejuFreeCharge: 0, shipFee: 0, packFee: 0, shipAuto: false, shipCharge: 4000, shipFreeLine: 100000, bank: "", account: "", holder: "", template: DEFAULT_TEMPLATE, templateYear: DEFAULT_YEAR_TEMPLATE, templateOrder: DEFAULT_ORDER_TEMPLATE };
 
 /* ───────── state ───────── */
 const S = {
@@ -633,7 +663,7 @@ const loaders = {
       catch (e) { console.warn("order_totals_before 없음", e); }
     }
     S.olderTotals = older; S.olderCount = olderCount;
-    loadUsage(); loadYearUnpaid();
+    loadUsage(); loadYearUnpaid(); loadProdOlder();
   },
   customer_totals: async () => { S.custArchive = (await selectAll("customer_totals")).map((r) => ({ customerName: r.customer_name, total: Number(r.total) || 0 })); },
   sales_archive: async () => { S.salesRaw = (await selectAll("sales_archive")).map((r) => ({ monthKey: r.month_key, day: Number(r.day), total: Number(r.total) || 0 })); },
@@ -655,7 +685,7 @@ function touch(...tables) {
    · 혹시 빠진 게 있을까 봐 조용해지면(1분) 한 번 전체를 맞춰요 */
 const SOFT = { t: null, full: null };
 function softSync() {
-  clearTimeout(SOFT.t); SOFT.t = setTimeout(() => { loadUsage(); loadYearUnpaid(); }, 2500);
+  clearTimeout(SOFT.t); SOFT.t = setTimeout(() => { loadUsage(); loadYearUnpaid(); loadProdOlder(); }, 2500);
   clearTimeout(SOFT.full); SOFT.full = setTimeout(quietReload, 60000);
 }
 async function quietReload() {
@@ -981,7 +1011,7 @@ function renderMemo() {
   if (document.activeElement !== ta || memoShownFor !== S.dateFilter) { ta.value = S.memos[S.dateFilter] || ""; memoShownFor = S.dateFilter; }
 }
 function renderFilters(D) {
-  $("#bAllDates").innerHTML = `<span class="always" style="display:inline">🗓 ${S.showAll ? "선택 날짜만 보기" : "전체 날짜 보기"}</span>`;
+  $("#bAllDates").innerHTML = `<span class="always" style="display:inline"><i class="ic ic-cal"></i>${S.showAll ? "선택 날짜만 보기" : "전체 날짜 보기"}</span>`;
   $("#bClearSearch").classList.toggle("hide", !S.search);
   const rs = $("#loadRange"); const rv = lsGet(RANGE_KEY, "3"); if (rs.value !== rv) rs.value = rv;
   const note = $("#rangeNote");
@@ -1040,13 +1070,13 @@ function renderTable(D) {
     rows = list.map((o) => cachedRow(wrap, o, mobile, () => {
       const id = esc(o.id), a = amt(o);
       return `<div class="ocard ${S.selected.has(o.id) ? "sel" : ""}">
-        <input type="checkbox" data-act="sel" data-id="${id}" ${S.selected.has(o.id) ? "checked" : ""} style="grid-row:1/3">
-        <div class="who"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(o.customerName)}">${esc(o.customerName)}</button>${tagsOf(o.customerName)}<small>${esc(o.date)}</small></div>
-        <div class="money" ${a < 0 ? 'style="color:var(--danger)"' : ""}>${won(a)}<small>${o.unitPrice ? won(o.unitPrice) : "0원"} × ${esc(o.quantity)}</small></div>
-        <div class="what">${esc(o.productNumber || "상품 없음")}${o.size ? ` · ${esc(o.size)}` : ""}${chTag(o)}</div>
+        <input type="checkbox" data-act="sel" data-id="${id}" ${S.selected.has(o.id) ? "checked" : ""}>
+        <div class="who"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(o.customerName)}">${esc(o.customerName)}</button>${tagsOf(o.customerName)}</div>
+        <div class="money ${a < 0 ? "neg" : ""}">${won(a)}</div>
+        <div class="what">${esc(o.productNumber || "상품 없음")}${o.size ? ` · ${esc(o.size)}` : ""}${chTag(o)}<small>${esc(o.date)} · ${o.unitPrice ? won(o.unitPrice) : "0원"} × ${esc(o.quantity)}</small></div>
+        <div class="ost ${o.isCard ? "card" : o.isPaid ? "paid" : isExtra(o) ? "" : "due"}">${o.isCard ? "카드" : o.isPaid ? "입금" : isExtra(o) ? "" : "미입금"}</div>
         <div class="acts">
-          <label class="pill ${o.isPaid && !o.isCard ? "on" : ""}"><input type="checkbox" data-act="paid" data-id="${id}" ${o.isPaid && !o.isCard ? "checked" : ""}>${o.isPaid && !o.isCard ? "✔ 입금" : "입금 전"}</label>
-          <label class="pill card ${o.isCard ? "on" : ""}"><input type="checkbox" data-act="card" data-id="${id}" ${o.isCard ? "checked" : ""}>💳 카드</label>
+          <span class="seg"><label class="pill ${o.isPaid && !o.isCard ? "on" : ""}"><input type="checkbox" data-act="paid" data-id="${id}" ${o.isPaid && !o.isCard ? "checked" : ""}><i class="ic ic-pay"></i>입금</label><label class="pill pcd ${o.isCard ? "on" : ""}"><input type="checkbox" data-act="card" data-id="${id}" ${o.isCard ? "checked" : ""}><i class="ic ic-card"></i>카드</label></span>
           ${isAutoShip(o) ? `<button class="ib w" data-act="shipdel" data-id="${id}" title="이 고객 택배비 빼기" style="margin-left:auto;color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>` : ""}<button class="ib w" data-act="medit" data-id="${id}" title="수정" ${isAutoShip(o) ? "" : 'style="margin-left:auto"'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
         </div></div>`;
     }));
@@ -1092,21 +1122,21 @@ function panel(key, title, data, { grade = false, check = false, excel = null, c
   const exp = !!S.expanded[key]; const vis = exp ? sorted : sorted.slice(0, 10);
   const checked = check ? new Set(lsGet("lo-check-" + key + "-" + S.dateFilter, [])) : null;
   const selBtns = sel ? selButtons(key, sorted.length) : "";
-  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">${title}</h2>${selBtns}${excel && sorted.length ? `<button class="btn sm" data-act="pexcel" data-key="${key}"><span class="always" style="display:inline">⬇ 엑셀</span></button>` : ""}${copy && sorted.length ? `<button class="btn sm primary" data-act="unpaidall"><span class="always" style="display:inline">📋 ${sorted.length}명 한 번에</span></button>` : ""}${copyYear && sorted.length ? `<button class="btn sm primary" data-act="yearunpaidall"><span class="always" style="display:inline">📋 ${sorted.filter((r) => r.total > 0).length}명 한 번에</span></button>` : ""}</div>`;
+  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">${title}</h2>${selBtns}${excel && sorted.length ? `<button class="btn sm" data-act="pexcel" data-key="${key}"><span class="always" style="display:inline"><i class="ic ic-down"></i>엑셀</span></button>` : ""}${copy && sorted.length ? `<button class="btn sm primary" data-act="unpaidall"><span class="always" style="display:inline"><i class="ic ic-copy"></i>${sorted.length}명 한 번에</span></button>` : ""}${copyYear && sorted.length ? `<button class="btn sm primary" data-act="yearunpaidall"><span class="always" style="display:inline"><i class="ic ic-copy"></i>${sorted.filter((r) => r.total > 0).length}명 한 번에</span></button>` : ""}</div>`;
   if (!sorted.length) h += `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`;
   else {
     h += `<div class="list">`;
     vis.forEach((d, i) => {
       const on = checked && checked.has(d.customerName);
       const ysel = copyYear && S.yearSel.has(d.customerName);
-      h += `<div class="item ${on || ysel ? "checked" : ""}"><div class="l">${check ? `<input type="checkbox" data-act="pcheck" data-key="${key}" data-name="${esc(d.customerName)}" ${on ? "checked" : ""}>` : ""}${copyYear ? `<input type="checkbox" data-act="ysel" data-name="${esc(d.customerName)}" ${ysel ? "checked" : ""} title="선택 (목록에서 삭제할 고객)">` : ""}${sm ? `<input type="checkbox" class="selck" data-act="psel" data-key="${key}" data-name="${esc(d.customerName)}" ${ps.has(d.customerName) ? "checked" : ""}>` : ""}<span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(d.customerName)}">${esc(d.customerName)}</button>${d.gp ? ' <span class="ctag avoid"><i class="ic ic-avoid"></i>거파</span>' : ""}</span>${grade ? `<label class="grade vipck" title="체크하면 금액과 상관없이 VIP"><input type="checkbox" data-act="vipck" data-name="${esc(d.customerName)}" ${isVipPick(d.customerName) ? "checked" : ""}>${vip(d.total, d.customerName)}</label>` : ""}</div><span class="row" style="gap:4px;flex-wrap:nowrap">${d.gp ? `<button class="btn sm" data-act="avoidoff" data-name="${esc(d.customerName)}" title="거파 풀기"><span class="always" style="display:inline">풀기</span></button>` : ""}<span class="v">${won(d.total)}</span>${copyYear ? `<button class="ib" data-act="yearcopy" data-name="${esc(d.customerName)}" title="누적 미입금 안내 문구 복사" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>` : ""}${copy ? `<button class="ib" data-act="unpaidcopy" data-name="${esc(d.customerName)}" title="입금 안내 문구 복사" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>` : ""}</span></div>`;
+      h += `<div class="item ${on || ysel ? "checked" : ""}"><div class="l">${check ? `<input type="checkbox" data-act="pcheck" data-key="${key}" data-name="${esc(d.customerName)}" ${on ? "checked" : ""}>` : ""}${copyYear ? `<input type="checkbox" data-act="ysel" data-name="${esc(d.customerName)}" ${ysel ? "checked" : ""} title="선택 (목록에서 삭제할 고객)">` : ""}${sm ? `<input type="checkbox" class="selck" data-act="psel" data-key="${key}" data-name="${esc(d.customerName)}" ${ps.has(d.customerName) ? "checked" : ""}>` : ""}<span class="n${grade && i < 3 ? ` rk r${i + 1}` : ""}">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(d.customerName)}">${esc(d.customerName)}</button>${d.gp ? ' <span class="ctag avoid"><i class="ic ic-avoid"></i>거파</span>' : tagsOf(d.customerName)}</span>${grade ? `<label class="grade vipck" title="체크하면 금액과 상관없이 VIP"><input type="checkbox" data-act="vipck" data-name="${esc(d.customerName)}" ${isVipPick(d.customerName) ? "checked" : ""}>${vip(d.total, d.customerName)}</label>` : ""}</div><span class="row" style="gap:4px;flex-wrap:nowrap">${d.gp ? `<button class="btn sm" data-act="avoidoff" data-name="${esc(d.customerName)}" title="거파 풀기"><span class="always" style="display:inline">풀기</span></button>` : ""}<span class="v">${won(d.total)}</span>${copyYear ? `<button class="ib" data-act="yearcopy" data-name="${esc(d.customerName)}" title="누적 미입금 안내 문구 복사" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>` : ""}${copy ? `<button class="ib" data-act="unpaidcopy" data-name="${esc(d.customerName)}" title="입금 안내 문구 복사" style="color:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>` : ""}</span></div>`;
     });
     h += `</div>`;
     if (sorted.length > 10) h += `<button class="more" data-act="more" data-key="${key}">${exp ? "▲ 접기" : `▼ 더보기 (${sorted.length - 10}명)`}</button>`;
   }
   if (copyYear) {
     const nSel = [...S.yearSel].filter((n) => sorted.some((d) => d.customerName === n)).length; const nHid = Object.keys(yearHideMap()).length;
-    if (sorted.length || nHid) h += `<div class="row between" style="margin-top:8px;gap:6px">${sorted.length ? `<button class="btn sm" data-act="yselall"><span class="always" style="display:inline">${nSel && nSel === sorted.length ? "☐ 선택 해제" : "☑ 전체 선택"}</span></button>` : "<span></span>"}<span class="row" style="gap:6px">${nHid ? `<button class="btn sm" data-act="yhidden"><span class="always" style="display:inline">↩ 삭제한 고객 ${nHid}명</span></button>` : ""}${nSel ? `<button class="btn sm danger" data-act="ydel"><span class="always" style="display:inline">🗑 선택 삭제 (${nSel}명)</span></button>` : ""}</span></div>`;
+    if (sorted.length || nHid) h += `<div class="row between" style="margin-top:8px;gap:6px">${sorted.length ? `<button class="btn sm" data-act="yselall"><span class="always" style="display:inline">${nSel && nSel === sorted.length ? "☐ 선택 해제" : "☑ 전체 선택"}</span></button>` : "<span></span>"}<span class="row" style="gap:6px">${nHid ? `<button class="btn sm" data-act="yhidden"><span class="always" style="display:inline"><i class="ic ic-undo"></i>삭제한 고객 ${nHid}명</span></button>` : ""}${nSel ? `<button class="btn sm danger" data-act="ydel"><span class="always" style="display:inline"><i class="ic ic-trash"></i>선택 삭제 (${nSel}명)</span></button>` : ""}</span></div>`;
   }
   PANEL_DATA[key] = { sorted, excel };
   return h + `</section>`;
@@ -1115,10 +1145,10 @@ const PANEL_DATA = {};
 // ☑ 선택 → 🗑 삭제 (당일 구매·입금 / 총 누적 합계)
 function selButtons(key, n) {
   if (!n && !(key === "grand" && Object.keys(S.config.grandHide || {}).length)) return "";
-  const hid = key === "grand" && Object.keys(S.config.grandHide || {}).length ? `<button class="btn sm" data-act="grandhidden" title="목록에서 뺀 고객 되돌리기"><span class="always" style="display:inline">↩ 뺀 고객</span></button>` : "";
-  if (!S.selMode[key]) return `<span class="row" style="gap:6px">${hid}${n ? `<button class="btn sm" data-act="selmode" data-key="${key}"><span class="always" style="display:inline">☑ 선택</span></button>` : ""}</span>`;
+  const hid = key === "grand" && Object.keys(S.config.grandHide || {}).length ? `<button class="btn sm" data-act="grandhidden" title="목록에서 뺀 고객 되돌리기"><span class="always" style="display:inline"><i class="ic ic-undo"></i>뺀 고객</span></button>` : "";
+  if (!S.selMode[key]) return `<span class="row" style="gap:6px">${hid}${n ? `<button class="btn sm" data-act="selmode" data-key="${key}"><span class="always" style="display:inline"><i class="ic ic-checksq"></i>선택</span></button>` : ""}</span>`;
   const k = S.psel[key].size;
-  return `<span class="row" style="gap:6px"><button class="btn sm" data-act="pselall" data-key="${key}"><span class="always" style="display:inline">전체</span></button><button class="btn sm danger" data-act="seldo" data-key="${key}" ${k ? "" : "disabled"}><span class="always" style="display:inline">🗑 ${k}명 ${key === "daily" ? "주문 삭제" : "목록에서 빼기"}</span></button><button class="btn sm" data-act="selmode" data-key="${key}"><span class="always" style="display:inline">취소</span></button></span>`;
+  return `<span class="row" style="gap:6px"><button class="btn sm" data-act="pselall" data-key="${key}"><span class="always" style="display:inline">전체</span></button><button class="btn sm danger" data-act="seldo" data-key="${key}" ${k ? "" : "disabled"}><span class="always" style="display:inline"><i class="ic ic-trash"></i>${k}명 ${key === "daily" ? "주문 삭제" : "목록에서 빼기"}</span></button><button class="btn sm" data-act="selmode" data-key="${key}"><span class="always" style="display:inline">취소</span></button></span>`;
 }
 async function selDo(key) {
   const names = [...S.psel[key]]; if (!names.length) return;
@@ -1149,7 +1179,7 @@ function panelBuyPaid(D) {
   const checked = new Set(lsGet("lo-check-" + key + "-" + S.dateFilter, []));
   const tot = sorted.reduce((s, r) => s + r.total, 0), paid = sorted.reduce((s, r) => s + r.paid, 0);
   const sm = !!S.selMode[key];
-  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">${S.showAll ? "전체" : "당일"} 고객별 구매·입금</h2>${selButtons(key, sorted.length)}${sorted.length && !sm ? `<span class="row" style="gap:6px"><span class="muted" style="font-size:12px">구매 <b class="c-primary">${won(tot)}</b> · 입금 <b class="c-success">${won(paid)}</b></span>${S.config.cardLink ? `<button class="btn sm${S.config.cardLinkOn !== false ? " primary" : ""}" data-act="cardlinktg" title="안내 문구에 카드결제 링크 넣기/빼기"><span class="always" style="display:inline">💳 카드링크 ${S.config.cardLinkOn !== false ? "넣음 ✓" : "안 넣음"}</span></button>` : ""}<button class="btn sm" data-act="orderall" title="고객별 주문내역을 차례로 복사"><span class="always" style="display:inline">🧾 ${sorted.length}명 한 번에</span></button></span>` : ""}</div>`;
+  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">${S.showAll ? "전체" : "당일"} 고객별 구매·입금</h2>${selButtons(key, sorted.length)}${sorted.length && !sm ? `<span class="row" style="gap:6px"><span class="muted" style="font-size:12px">구매 <b class="c-primary">${won(tot)}</b> · 입금 <b class="c-success">${won(paid)}</b></span>${S.config.cardLink ? `<button class="btn sm${S.config.cardLinkOn !== false ? " primary" : ""}" data-act="cardlinktg" title="안내 문구에 카드결제 링크 넣기/빼기"><span class="always" style="display:inline"><i class="ic ic-card"></i>카드링크 ${S.config.cardLinkOn !== false ? "넣음 ✓" : "안 넣음"}</span></button>` : ""}<button class="btn sm" data-act="orderall" title="고객별 주문내역을 차례로 복사"><span class="always" style="display:inline"><i class="ic ic-receipt"></i>${sorted.length}명 한 번에</span></button></span>` : ""}</div>`;
   if (!sorted.length) return h + `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p></section>`;
   h += `<div class="list">`;
   vis.forEach((d, i) => {
@@ -1205,7 +1235,7 @@ function renderPanels(D) {
     + flagPanelsHTML()
     + panel("yearunpaid", `거파고객별 누적액 <span class='muted' style='font-size:11px;font-weight:400'>전체 기간 · 삭제/풀기 전까지 표시</span>`, gpaRows(), { excel: "거파고객별_누적액", copyYear: true })
     + `</div>`);
-  setHTML($("#panels2"), panel("monthly", "월 누적 합계", D.monthlyCust, { grade: true, excel: "월_누적_합계" }) + panel("grand", "고객별 총 누적 합계", grandRows(D), { grade: true, excel: "고객별_총_누적_합계", sel: true }));
+  setHTML($("#panels2"), panel("monthly", `월 누적 합계 <span class="muted" style="font-size:12px;font-weight:400">단골 순위 · ${esc(monthOf(S.dateFilter))}</span>`, D.monthlyCust, { grade: true, excel: "월_누적_합계" }) + panel("grand", "고객별 총 누적 합계", grandRows(D), { grade: true, excel: "고객별_총_누적_합계", sel: true }));
 }
 // 🔖 킵 고객 · 🚫 거파 고객 따로 보기
 function flagPanelsHTML() {
@@ -1214,19 +1244,47 @@ function flagPanelsHTML() {
   for (const o of S.orders) { const n = o.customerName; if (!keepCfg.has(n) && !PCL.keepOf(n)) continue; const r = by.get(n) || (by.set(n, { n, cnt: 0, sum: 0, last: "" }), by.get(n)); if (o.date > r.last) r.last = o.date; if (!o.isPaid && !o.isCard) { r.sum += amt(o); if (!isExtra(o)) r.cnt++; } }
   keepCfg.forEach((n) => { if (!by.has(n)) by.set(n, { n, cnt: 0, sum: 0, last: "" }); });
   const rowsK = [...by.values()].sort((a, b) => cmp(a.n, b.n)); const names = rowsK.map((r) => r.n);
-  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">킵 고객 <span class="muted" style="font-size:12px;font-weight:400">${names.length}명</span></h2>${names.length ? `<button class="btn sm" data-act="keepview"><span class="always" style="display:inline">📋 킵 주문만 보기</span></button>` : ""}</div>`;
+  let h = `<section class="card pad"><div class="row between"><h2 class="ttl">킵 고객 <span class="muted" style="font-size:12px;font-weight:400">${names.length}명</span></h2>${names.length ? `<button class="btn sm" data-act="keepview"><span class="always" style="display:inline"><i class="ic ic-copy"></i>킵 주문만 보기</span></button>` : ""}</div>`;
   h += names.length ? `<div class="list">${rowsK.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.n)}">${esc(r.n)}</button>${r.last ? ` <small class="muted">마지막 ${esc(r.last)}</small>` : ""}</span></div><span class="row" style="gap:6px;flex-wrap:nowrap"><span style="text-align:right;line-height:1.3;font-size:12px">${r.cnt ? `보관 <b>${r.cnt}건</b><br><b class="c-danger">${won(r.sum)}</b>` : `<span class="muted">보관 주문 없음</span>`}</span>${(S.config.keepNames || []).includes(r.n) ? `<button class="btn sm" data-act="keepoff" data-name="${esc(r.n)}" title="킵 풀기"><span class="always" style="display:inline">풀기</span></button>` : ""}</span></div>`).join("")}</div>`
     : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">고객 이름을 눌러 「🔖 킵 고객」을 체크하면 여기에 모여요. 택배 주소록에서 킵으로 한 고객도 함께 보여요.</p>`;
   h += `</section>`;
   return h;
 }
-// 📈 이번 달 단골 TOP 5 · 많이 팔린 상품 TOP 10
+// 📈 월 누적 합계(단골 순위) · 많이 팔린 상품 TOP 10
+// 🔥 많이 팔린 상품 = (일·당월초기화로 지운 주문의 보관분) + (지금 주문) + (불러오지 않은 지난 주문, 서버 합계)
+function prodLocal(since) { const m = {}; for (const o of S.orders) { if (isExtra(o) || !o.productNumber || (Number(o.createdAt) || 0) < since) continue; const k = String(o.productNumber).trim(); const r = m[k] || (m[k] = [0, 0]); r[0] += Number(o.quantity) || 0; r[1] += amt(o); } return m; }
+function prodTop(n) {
+  const since = Number(S.config.prodSince) || 0; const pm = {};
+  const add = (src) => { for (const k in src) { const r = pm[k] || (pm[k] = { k, q: 0, t: 0 }); r.q += Number(src[k][0]) || 0; r.t += Number(src[k][1]) || 0; } };
+  add(S.config.prodArc || {}); add(prodLocal(since));
+  if (S.cutoff && !S.allLoaded && S.prodOlder && S.prodOlder.since === since) add(S.prodOlder.m);
+  return Object.values(pm).filter((r) => r.q > 0).sort((a, b) => b.q - a.q || b.t - a.t).slice(0, n);
+}
+async function loadProdOlder() {
+  if (!sb || !SHOP || !S.cutoff || S.allLoaded) return;
+  const since = Number(S.config.prodSince) || 0;
+  try {
+    const rows = await q(sb.rpc("product_totals", { since })); const loc = prodLocal(since), m = {};
+    for (const r of rows || []) { const k = String(r.product_number || "").trim(), l = loc[k] || [0, 0]; const dq = (Number(r.qty) || 0) - l[0], dt = (Number(r.total) || 0) - l[1]; if (dq > 0) m[k] = [dq, Math.max(0, dt)]; }
+    S.prodOlder = { since, m }; render();
+  } catch (e) { console.warn("product_totals 없음", e); }
+}
+// 일·당월·전체 초기화로 주문을 지우기 전에 상품 순위분을 보관해요
+async function archiveProducts(list) {
+  const since = Number(S.config.prodSince) || 0; const arc = { ...(S.config.prodArc || {}) }; let ch = false;
+  for (const o of list) { if (isExtra(o) || !o.productNumber || (Number(o.createdAt) || 0) < since) continue; const k = String(o.productNumber).trim(); const r = arc[k] ? [...arc[k]] : [0, 0]; r[0] += Number(o.quantity) || 0; r[1] += amt(o); arc[k] = r; ch = true; }
+  if (!ch) return;
+  const keys = Object.keys(arc); if (keys.length > 300) { keys.sort((a, b) => arc[b][0] - arc[a][0]).slice(300).forEach((k) => delete arc[k]); }
+  const c = { ...S.config, prodArc: arc }; await api.setConfig(c); S.config = { ...DEFAULT_CONFIG, ...c };
+}
+async function resetProdTop() {
+  if (!(await modal({ title: "많이 팔린 상품 순위를 초기화할까요?", message: "지금까지 쌓인 순위를 지우고, 지금부터 들어오는 주문으로 다시 세요.\n주문·매출 기록은 그대로예요.", okText: "순위 초기화", danger: true }))) return;
+  S.prodOlder = null; await patchConfig({ prodSince: Date.now(), prodArc: {} }); toast("상품 순위를 초기화했어요. 지금부터 다시 세요");
+}
 function renderTop(D) {
   const mk = monthOf(S.dateFilter);
-  const cust = [...D.monthlyCust].filter((r) => r.total > 0).sort((a, b) => b.total - a.total).slice(0, 5);
-  const pm = {}; D.monthly.filter((o) => !isExtra(o) && o.productNumber).forEach((o) => { const k = String(o.productNumber).trim(); const r = pm[k] || (pm[k] = { k, q: 0, t: 0 }); r.q += Number(o.quantity) || 0; r.t += amt(o); });
-  const prods = Object.values(pm).sort((a, b) => b.q - a.q || b.t - a.t).slice(0, 10);
-  const medal = (i) => ["🥇", "🥈", "🥉"][i] || `<span class="n">${i + 1}</span>`;
+  const prods = prodTop(10); const since = Number(S.config.prodSince) || 0;
+  const rk = (i) => `<span class="n${i < 3 ? ` rk r${i + 1}` : ""}">${i + 1}</span>`;
   const sec = (title, body) => `<section class="card pad"><h2 class="ttl">${title} <span class="muted" style="font-size:12px;font-weight:400">${esc(mk)}</span></h2>${body}</section>`;
   // 📡 채널별 매출 (당일 · 이번 달)
   const chs = chList(); const cm = Object.fromEntries(chs.map((c) => [c, { d: 0, m: 0, n: 0 }]));
@@ -1235,8 +1293,9 @@ function renderTop(D) {
   const chRows = Object.entries(cm).filter(([c, r]) => r.m || chs.includes(c));
   const chHTML = `<h2 class="ttl">채널별 매출 <span class="muted" style="font-size:12px;font-weight:400">${esc(mk)} · 당일 ${esc(S.dateFilter)}</span></h2><div class="list">${chRows.map(([c, r]) => `<div class="item" style="display:block"><div class="row between" style="flex-wrap:nowrap"><span class="nm"><b>${esc(c)}</b> <small class="muted">${r.n}개</small></span><span class="v">${won(r.m)} <small class="muted" style="font-weight:400">당일 ${won(r.d)} · ${Math.round((r.m / mSum) * 100)}%</small></span></div><div class="chbar" style="width:${Math.max(2, Math.round((r.m / mSum) * 100))}%"></div></div>`).join("")}</div>`;
   setHTML($("#chPanel"), chHTML);
-  setHTML($("#topPanels"), sec("이번 달 단골 TOP 5", cust.length ? `<div class="list">${cust.map((r, i) => `<div class="item"><div class="l">${medal(i)}<span class="nm"><button type="button" class="linkbtn" data-act="cust" data-name="${esc(r.customerName)}">${esc(r.customerName)}</button>${tagsOf(r.customerName)}</span></div><span class="v">${won(r.total)}</span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`)
-    + sec("많이 팔린 상품 TOP 10", prods.length ? `<div class="list">${prods.map((r, i) => `<div class="item"><div class="l">${medal(i)}<span class="nm">${esc(r.k)}</span></div><span class="v">${r.q}개 <small class="muted" style="font-weight:400">${won(r.t)}</small></span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">데이터 없음</p>`));
+  const from = since ? (() => { const d = new Date(since); return `${d.getMonth() + 1}월 ${d.getDate()}일부터`; })() : "처음부터";
+  setHTML($("#topPanels"), `<section class="card pad"><div class="row between"><h2 class="ttl">많이 팔린 상품 TOP 10 <span class="muted" style="font-size:12px;font-weight:400">${from} · 초기화 전까지 유지</span></h2>${S.canWrite ? `<button class="btn sm" data-act="prodreset" title="순위를 지우고 지금부터 다시 세요">${'<i class="ic ic-reset"></i>'}순위 초기화</button>` : ""}</div>`
+    + (prods.length ? `<div class="list cols2">${prods.map((r, i) => `<div class="item"><div class="l">${rk(i)}<span class="nm">${esc(r.k)}</span></div><span class="v">${r.q.toLocaleString()}개 <small class="muted" style="font-weight:400">${won(r.t)}</small></span></div>`).join("")}</div>` : `<p class="muted" style="text-align:center;padding:14px 0;margin:0">아직 집계된 상품이 없어요</p>`) + `</section>`);
 }
 function renderProducts(D) {
   const m = {};
@@ -1247,7 +1306,7 @@ function renderProducts(D) {
   if (!rows.length) { el.classList.add("hide"); return; }
   el.classList.remove("hide");
   const exp = !!S.expanded.products; const vis = exp ? rows : rows.slice(0, 10);
-  setHTML(el, `<div class="row between"><h2 class="ttl">상품/품목별 수량</h2><button class="btn sm" data-act="prodexcel"><span class="always" style="display:inline">⬇ 엑셀</span></button></div><div class="list">${vis.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm">${esc(r.product)}</span></div><span class="v">${r.quantity}개</span></div>`).join("")}</div>${rows.length > 10 ? `<button class="more" data-act="more" data-key="products">${exp ? "▲ 접기" : `▼ 더보기 (${rows.length - 10}개)`}</button>` : ""}`);
+  setHTML(el, `<div class="row between"><h2 class="ttl">상품/품목별 수량</h2><button class="btn sm" data-act="prodexcel"><span class="always" style="display:inline"><i class="ic ic-down"></i>엑셀</span></button></div><div class="list">${vis.map((r, i) => `<div class="item"><div class="l"><span class="n">${i + 1}</span><span class="nm">${esc(r.product)}</span></div><span class="v">${r.quantity}개</span></div>`).join("")}</div>${rows.length > 10 ? `<button class="more" data-act="more" data-key="products">${exp ? "▲ 접기" : `▼ 더보기 (${rows.length - 10}개)`}</button>` : ""}`);
 }
 function renderCosts(D) {
   const names = Object.keys(S.costs).sort(cmp);
@@ -1270,9 +1329,9 @@ function renderStatement() {
   if (document.activeElement && document.activeElement.id === "stSel") return;
   setHTML(el, `<div class="row"><h2 class="ttl" style="margin-right:6px">고객 정산서</h2>
     <select class="inp" id="stSel" style="width:auto;min-width:150px;height:32px"><option value="">고객 선택</option>${customers.map((c) => `<option ${c === S.statementCustomer ? "selected" : ""} value="${esc(c)}">${esc(c)}</option>`).join("")}</select>
-    <button class="btn sm primary" data-act="stexcel" ${S.statementCustomer ? "" : "disabled"}><span class="always" style="display:inline">⬇ 엑셀</span></button>
-    <button class="btn sm" data-act="stcopy" ${S.statementCustomer ? "" : "disabled"}><span class="always" style="display:inline">📋 카톡용 복사</span></button>
-    <button class="btn sm" data-act="cust" data-name="${esc(S.statementCustomer)}" ${S.statementCustomer ? "" : "disabled"}><span class="always" style="display:inline">👤 고객 정보</span></button></div>`);
+    <button class="btn sm primary" data-act="stexcel" ${S.statementCustomer ? "" : "disabled"}><span class="always" style="display:inline"><i class="ic ic-down"></i>엑셀</span></button>
+    <button class="btn sm" data-act="stcopy" ${S.statementCustomer ? "" : "disabled"}><span class="always" style="display:inline"><i class="ic ic-copy"></i>카톡용 복사</span></button>
+    <button class="btn sm" data-act="cust" data-name="${esc(S.statementCustomer)}" ${S.statementCustomer ? "" : "disabled"}><span class="always" style="display:inline"><i class="ic ic-user"></i>고객 정보</span></button></div>`);
 }
 function renderChart() {
   const n = new Date(); const y = n.getFullYear(), mo = n.getMonth(); const mk = curMonthKey();
@@ -1396,8 +1455,8 @@ function openUnpaidAll(mode = "day") {
       <div class="row between"><b>${done.has(c.customerName) ? "✓ " : ""}${esc(c.customerName)} <span class="c-primary" style="font-weight:700">${won(c.total)}</span></b>
       <button type="button" class="btn sm ${done.has(c.customerName) ? "" : "primary"}" data-ua="${esc(c.customerName)}"><span class="always" style="display:inline">${done.has(c.customerName) ? "다시 복사" : "📋 복사"}</span></button></div>
       <details style="margin-top:6px"><summary class="muted" style="font-size:12px;cursor:pointer">문구 미리보기</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:12.5px;margin:6px 0 0;color:var(--muted)">${esc(texts[c.customerName])}</pre></details></div>`).join("")}</div>
-    <button type="button" class="btn sm" id="uaAll" style="margin-top:10px"><span class="always" style="display:inline">📄 전체를 한 문서로 복사 (단체방·기록용)</span></button>
-    <button type="button" class="btn sm" id="uaReset" style="margin-top:10px"><span class="always" style="display:inline">✓ 표시 지우기</span></button>`;
+    <button type="button" class="btn sm" id="uaAll" style="margin-top:10px"><span class="always" style="display:inline"><i class="ic ic-file"></i>전체를 한 문서로 복사 (단체방·기록용)</span></button>
+    <button type="button" class="btn sm" id="uaReset" style="margin-top:10px"><span class="always" style="display:inline"><i class="ic ic-check"></i>표시 지우기</span></button>`;
   modal({ title: year ? "📌 누적 미입금(거파) 안내 한 번에" : ord ? "🧾 주문내역 안내 한 번에" : "📋 미입금 안내 한 번에", bodyHTML: body, okText: "닫기", cancelText: null,
     onMount: (r) => {
       r.querySelector(".modal").style.maxWidth = "560px";
@@ -1422,8 +1481,8 @@ function openTrash() {
     r.querySelector("#trBody").innerHTML = list.length
       ? `<div class="muted" style="font-size:12px;margin-bottom:8px">지운 주문 ${list.length}건 · 당월초기화를 하거나 ${TRASH_DAYS}일이 지나면 완전히 지워져요.</div>
         <div style="display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto">${list.map((t) => `<div class="item" style="flex-wrap:wrap"><div style="min-width:0;flex:1"><div><b>${esc(t.customerName)}</b> <span class="muted" style="font-size:12px">${esc(t.date)}</span></div><div class="muted" style="font-size:12px">${esc(t.productNumber || "")}${t.size ? " · " + esc(t.size) : ""} ×${esc(t.quantity)} = <b class="c-primary">${won(amt(t))}</b> · ${fmt(t.deletedAt)} 삭제 · ${left(t.deletedAt)}일 남음</div></div>
-          <div class="row" style="gap:6px;flex-wrap:nowrap"><button type="button" class="btn sm primary" data-tr="restore" data-id="${esc(t.id)}"><span class="always" style="display:inline">↩ 되돌리기</span></button><button type="button" class="ib" data-tr="purge" data-id="${esc(t.id)}" title="완전히 지우기" style="color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>`).join("")}</div>
-        <div class="row" style="margin-top:10px;gap:6px"><button type="button" class="btn sm" data-tr="restoreall"><span class="always" style="display:inline">↩ 모두 되돌리기</span></button><button type="button" class="btn sm danger" data-tr="empty"><span class="always" style="display:inline">휴지통 비우기</span></button></div>`
+          <div class="row" style="gap:6px;flex-wrap:nowrap"><button type="button" class="btn sm primary" data-tr="restore" data-id="${esc(t.id)}"><span class="always" style="display:inline"><i class="ic ic-undo"></i>되돌리기</span></button><button type="button" class="ib" data-tr="purge" data-id="${esc(t.id)}" title="완전히 지우기" style="color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>`).join("")}</div>
+        <div class="row" style="margin-top:10px;gap:6px"><button type="button" class="btn sm" data-tr="restoreall"><span class="always" style="display:inline"><i class="ic ic-undo"></i>모두 되돌리기</span></button><button type="button" class="btn sm danger" data-tr="empty"><span class="always" style="display:inline">휴지통 비우기</span></button></div>`
       : `<p class="muted" style="text-align:center;padding:24px 0;margin:0">휴지통이 비어 있어요</p>`;
   };
   modal({ title: "♻ 휴지통", bodyHTML: `<div id="trBody"></div><div class="muted" style="font-size:11.5px;margin-top:10px;line-height:1.5">※ 「선택 삭제」와 주문 수정 창의 「삭제」로 지운 주문만 들어와요.<br>※ 전체 삭제·초기화·당월초기화는 엑셀 백업과 누적 합계 보관으로 대신해요.</div>`, okText: "닫기", cancelText: null,
@@ -2018,7 +2077,7 @@ async function resetAll() {
   if (!(await modal({ title: "모든 데이터를 초기화할까요?", message: "주문과 매출표가 모두 지워져요.\n(고객별 총 누적 합계는 유지됩니다)\n\n계속하려면 \"초기화\"라고 입력하세요.", okText: "초기화", danger: true, requireText: "초기화" }))) return;
   await ensureAllLoaded();
   const all = [...S.orders];
-  try { if (all.length) await archiveCustomerTotals(all); }
+  try { if (all.length) { await archiveCustomerTotals(all); await archiveProducts(all); } }
   catch (e) { console.error(e); busy(null); api.flush(); toast(ARCHIVE_FAIL, "err", 4000); return; }
   try { await deleteOrders(all, "주문 삭제 중"); await clearSales(); toast("초기화 완료"); S.selected.clear(); }
   catch (e) { console.error(e); toast(errMsg(e), "err"); }
@@ -2030,7 +2089,7 @@ async function resetMonth() {
   if (!(await modal({ title: "이번 달 주문을 초기화할까요?", message: `이번 달 주문 ${list.length}건이 지워져요.\n매출표와 고객별 총 누적 합계에는 그대로 남아요.${trash.length ? `\n\n♻ 휴지통의 주문 ${trash.length}건도 함께 완전히 지워져요.` : ""}`, okText: "당월초기화", danger: true }))) return;
   if (!list.length && !trash.length) return;
   if (list.length) {
-    try { await archiveSales(list); await archiveCustomerTotals(list); }
+    try { await archiveSales(list); await archiveCustomerTotals(list); await archiveProducts(list); }
     catch (e) { console.error(e); busy(null); api.flush(); toast(ARCHIVE_FAIL, "err", 4000); return; }
   }
   try {
@@ -2047,7 +2106,7 @@ async function resetDay() {
   if (!list.length) { toast(`${day} 주문이 없어요`, "warn"); return; }
   const sum = list.reduce((s, o) => s + amt(o), 0); const unpaid = list.filter((o) => !o.isPaid && !o.isCard && !isExtra(o)).length;
   if (!(await modal({ title: `${day} 주문을 초기화할까요?`, message: `${day} 주문 ${list.length}건(합계 ${won(sum)})이 지워져요.\n매출표와 고객별 총 누적 합계에는 그대로 남아요.${unpaid ? `\n\n⚠ 아직 미입금인 주문 ${unpaid}건도 함께 지워져요 (누적 미입금에서도 빠져요).` : ""}\n\n먼저 「💾 백업」으로 엑셀을 받아 두면 안전해요.`, okText: "일매출초기화", danger: true }))) return;
-  try { await archiveSales(list); await archiveCustomerTotals(list); }
+  try { await archiveSales(list); await archiveCustomerTotals(list); await archiveProducts(list); }
   catch (e) { console.error(e); busy(null); api.flush(); toast(ARCHIVE_FAIL, "err", 4000); return; }
   try { await deleteOrders(list, "주문 삭제 중"); S.selected.clear(); toast(`${day} 일매출초기화 완료 (매출표·누적에 보관했어요)`); }
   catch (e) { console.error(e); toast(errMsg(e), "err"); }
@@ -2066,7 +2125,7 @@ async function openEditModal(id) {
     <div class="row" style="gap:10px;margin-top:8px">${f("productNumber", "상품/품목", o.productNumber)}${f("size", "사이즈", o.size || "")}</div>
     <div class="field" style="margin-top:8px"><label>판매채널</label><select class="inp" id="e_channel">${chList().map((c) => `<option ${c === chOf(o) ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
     <div class="row" style="gap:10px;margin-top:8px">${f("quantity", "수량", o.quantity, "number", 'min="1" inputmode="numeric"')}${f("unitPrice", "단가 (할인은 마이너스)", o.unitPrice, "number", 'inputmode="numeric"')}</div>
-    <div class="row" style="margin-top:12px;justify-content:space-between"><button type="button" class="btn danger sm" id="e_del"><span class="always" style="display:inline">🗑 이 주문 삭제</span></button></div>`;
+    <div class="row" style="margin-top:12px;justify-content:space-between"><button type="button" class="btn danger sm" id="e_del"><span class="always" style="display:inline"><i class="ic ic-trash"></i>이 주문 삭제</span></button></div>`;
   let del = false;
   const res = await modal({ title: "✏ 주문 수정", bodyHTML: body, okText: "저장",
     onMount: (r) => r.querySelector("#e_del").addEventListener("click", () => { del = true; r.querySelector("#mOk").click(); }),
@@ -2088,52 +2147,58 @@ async function openSettings() {
   if (!S.isOwner) { toast("설정은 사장님 계정만 바꿀 수 있어요", "warn"); return; }
   const c = { ...DEFAULT_CONFIG, ...S.config };
   let color = c.color;
-  const sec = (t) => `<div style="font-weight:700;font-size:13px;color:var(--primary);margin:16px 0 8px;border-top:1px solid var(--border);padding-top:12px">${t}</div>`;
+  const NAV = ["기본"]; const sec = (t, nav) => { NAV.push(nav); return `</div><div class="sgrp" id="sg${NAV.length - 1}"><h4 class="sgh">${t}</h4>`; };
   const num = (id, label, v, extra = "") => `<div class="field" style="flex:1;min-width:110px"><label>${label}</label><input class="inp" id="${id}" type="number" min="0" value="${esc(v)}" ${extra}></div>`;
-  const body = `<div style="max-height:62vh;overflow:auto;margin:0 -6px;padding:0 6px">
+  const inner = `<div class="sgrp" id="sg0"><h4 class="sgh">기본</h4>
     <div class="field" style="margin-bottom:12px"><label>업체명 (화면 위 제목, 엑셀 파일 이름에 들어가요)</label><input class="inp" id="sName" maxlength="30" value="${esc(c.storeName)}" placeholder="예: 혜마켓"></div>
     <div class="field"><label>브랜드 색</label><div class="swatches" id="sSw">${Object.entries(COLORS).map(([k, v]) => `<button type="button" class="sw ${k === color ? "on" : ""}" data-c="${k}" style="background:${v}" title="${k}"></button>`).join("")}</div></div>
-    ${sec("💰 순이익 계산")}
+    ${sec("순이익 계산", "순이익")}
     <div class="row" style="gap:10px;align-items:flex-end">${num("sRate", "순이익 비율 (%)<br><span style='font-size:10px'>원가표에 없는 상품에 적용</span>", c.profitRate, 'max="100"')}${num("sCard", "카드 수수료 (%)", c.cardFee, 'step="0.1" max="20"')}</div>
     <div class="row" style="gap:10px;margin-top:8px">${num("sShip", "택배비 원가 (원/건)<br><span style='font-size:10px'>내가 택배사에 내는 비용</span>", c.shipFee, 'step="100"')}${num("sPack", "포장비 (원/건)", c.packFee, 'step="100"')}</div>
     <div class="muted" style="font-size:11px;margin-top:6px">택배·포장은 같은 날 같은 고객 주문을 1건으로 계산해요.</div>
-    ${sec("🚚 고객 택배비 자동 추가")}
+    ${sec("고객 택배비 자동 추가", "택배비")}
     <label class="row" style="gap:6px;font-size:13px;margin-bottom:6px"><input type="checkbox" id="sShipAuto" ${c.shipAuto ? "checked" : ""}> 자동 추가 켜기 (ON)</label>
     <div class="row" style="gap:10px">${num("sShipCharge", "고객 택배비 (원)", c.shipCharge, 'step="500"')}${num("sShipLine", "이 금액 이하면 붙여요 (원)", c.shipFreeLine, 'step="10000"')}</div>
     <div class="row" style="gap:10px;margin-top:8px">${num("sJeju", "🏝 제주·산간 택배비 (원)", c.jejuCharge, 'step="500"')}${num("sJejuFree", "무료배송일 때 제주·산간 추가비 (원)", c.jejuFreeCharge, 'step="500"')}</div>
     <div class="muted" style="font-size:11px;margin-top:6px">주소(고객 정보·택배 주소록)가 제주·도서산간이면 제주·산간 택배비가 붙어요. 고객 이름을 눌러 「택배비: 자동 / 제주·산간 / 무료」로 직접 정할 수도 있어요.</div>
     <div class="muted" style="font-size:11px;margin-top:6px">같은 날 같은 고객의 상품 합계(할인 전)가 기준 이하이면 주문표에 「🚚 택배비」 줄이 자동으로 생기고, 넘으면 없어져요. 켜면 오늘 주문에도 바로 적용돼요.</div>
-    ${sec("💎 VIP")}
+    ${sec("VIP 기준", "VIP")}
     <label class="row" style="gap:6px;font-size:13px;margin-bottom:6px"><input type="checkbox" id="sVipAuto" ${c.vipAuto !== false ? "checked" : ""}> 금액 기준으로 자동 VIP</label>
     <div class="row">${num("sVip", "VIP 기준 금액 (원)", c.vipLine, 'step="10000"')}</div>
     <div class="muted" style="font-size:11px;margin-top:6px">금액과 상관없이 VIP로 정하려면 「월 누적·고객별 총 누적」 목록의 등급 옆 체크칸이나 고객 정보 창에서 체크하세요. 지금 체크된 고객: ${(c.vipNames || []).length}명</div>
-    ${sec("🏦 입금 계좌 (미입금 안내·정산서 문구에 들어가요)")}
+    ${sec("입금 계좌 <small>미입금 안내·정산서 문구에 들어가요</small>", "입금 계좌")}
     <div class="row" style="gap:10px"><div class="field" style="flex:1;min-width:90px"><label>은행</label><input class="inp" id="sBank" maxlength="20" value="${esc(c.bank)}" placeholder="예: 카카오뱅크"></div><div class="field" style="flex:1;min-width:90px"><label>예금주</label><input class="inp" id="sHolder" maxlength="20" value="${esc(c.holder)}"></div></div>
     <div class="field" style="margin-top:8px"><label>계좌번호</label><input class="inp" id="sAcc" maxlength="40" value="${esc(c.account)}" inputmode="numeric"></div>
-    ${sec("📡 판매채널")}
+    ${sec("판매채널", "판매채널")}
     <div class="field"><label>채널 이름 (쉼표로 구분, 첫 번째가 기본)</label><input class="inp" id="sChannels" maxlength="200" value="${esc(chList().join(", "))}" placeholder="라방, 밴드, 인스타, 온라인, 오프라인"></div>
     <div class="muted" style="font-size:11px;margin-top:4px">주문 입력칸 맨 앞에서 채널을 골라요. 예전 주문(채널 없음)은 첫 번째 채널로 계산돼요.</div>
-    ${sec("🔗 결제링크 (안내 문구에 자동으로 붙어요)")}
+    ${sec("결제링크 <small>안내 문구에 자동으로 붙어요</small>", "결제링크")}
     <label class="row" style="gap:6px;font-size:13px;margin-bottom:6px"><input type="checkbox" id="sPayOn" ${c.payLinkOn !== false ? "checked" : ""}> 💸 송금 링크를 문구에 넣기</label>
     <div class="field"><label>계좌이체·송금 링크</label><input class="inp" id="sPayLink" maxlength="300" value="${esc(c.payLink || "")}" placeholder="예: https://송금링크주소/{금액}"></div>
     <label class="row" style="gap:6px;font-size:13px;margin:10px 0 6px"><input type="checkbox" id="sCardOn" ${c.cardLinkOn !== false ? "checked" : ""}> 💳 카드결제 링크를 문구에 넣기 <span class="muted" style="font-size:11px">(「당일 고객별 구매·입금」 위 버튼으로도 켜고 꺼요)</span></label>
     <div class="field"><label>카드결제 링크</label><input class="inp" id="sCardLink" maxlength="300" value="${esc(c.cardLink || "")}" placeholder="예: https://카드결제링크주소"></div>
     <div id="sLinkPrev" class="muted" style="font-size:11px;margin-top:6px;line-height:1.6;word-break:break-all"></div>
     <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">· 주소에 <b>{금액}</b>을 넣으면 고객마다 그 금액으로 바뀌어요(금액 자동 링크). 없으면 같은 주소가 나가고 "○○원 입력해 주세요"가 붙어요.<br>· 계좌·카드 모두 <b>같은 금액</b>으로 안내돼요(카드 수수료를 고객에게 더 받는 건 법으로 금지돼요).<br>· 비워 두면 그 줄은 문구에서 빠져요. 문구에 {결제링크}·{카드링크}가 없으면 맨 끝에 붙어요.</div>
-    ${sec("📋 미입금 안내 문구")}
+    ${sec("미입금 안내 문구", "미입금 문구")}
     <textarea class="inp" id="sTpl" rows="7" style="width:100%">${esc(c.template || DEFAULT_TEMPLATE)}</textarea>
     <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">바뀌는 칸: {고객} {날짜} {내역} {금액} {계좌} {상품금액} {택배비} {무배기준} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
-    ${sec("🧾 주문내역 안내 문구")}
+    ${sec("주문내역 안내 문구", "주문내역 문구")}
     <textarea class="inp" id="sTplOrder" rows="7" style="width:100%">${esc(c.templateOrder || DEFAULT_ORDER_TEMPLATE)}</textarea>
     <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">「당일 고객별 구매·입금」의 💬·「○명 한 번에」에 쓰여요. 바뀌는 칸: {고객} {날짜} {내역} {금액} {입금상태} {계좌} {상품금액} {택배비} {무배기준} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplOrderReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
-    ${sec("📌 누적 미입금(거파) 안내 문구")}
+    ${sec("거파 안내 문구", "거파 문구")}
     <textarea class="inp" id="sTplYear" rows="7" style="width:100%">${esc(c.templateYear || DEFAULT_YEAR_TEMPLATE)}</textarea>
     <div class="muted" style="font-size:11px;margin-top:4px;line-height:1.5">「거파고객별 누적액」의 📋·「○명 한 번에」에 쓰여요. 바뀌는 칸: {고객} {날짜} {내역} {금액} {계좌} {상품금액} {택배비} {결제링크} {카드링크}<br><button type="button" class="btn sm" id="sTplYearReset" style="margin-top:4px"><span class="always" style="display:inline">기본 문구로 되돌리기</span></button></div>
     </div>`;
+  const body = `<div class="setwrap"><nav class="setnav">${NAV.map((t, i) => `<button type="button" data-sg="${i}" class="${i ? "" : "on"}">${t}</button>`).join("")}</nav><div class="setbody" id="setBody">${inner}</div></div>`;
   const ok = await modal({
-    title: "⚙ 업체 설정", bodyHTML: body, okText: "저장",
+    title: "업체 설정", bodyHTML: body, okText: "저장",
     onMount: (root) => {
-      root.querySelector(".modal").style.maxWidth = "480px";
+      root.querySelector(".modal").style.maxWidth = "860px";
+      // 왼쪽 메뉴 누르면 그 항목으로, 스크롤하면 메뉴 표시가 따라와요
+      const sb_ = root.querySelector("#setBody"), navB = [...root.querySelectorAll(".setnav button")], grps = [...root.querySelectorAll(".sgrp")];
+      const mark = (i) => navB.forEach((b, k) => { b.classList.toggle("on", k === i); if (k === i && b.scrollIntoView && innerWidth < 700) b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+      root.querySelector(".setnav").addEventListener("click", (e) => { const b = e.target.closest("[data-sg]"); if (!b) return; const i = +b.dataset.sg; sb_.scrollTo({ top: grps[i].offsetTop - sb_.offsetTop - 4, behavior: "smooth" }); mark(i); });
+      let raf = 0; sb_.addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const y = sb_.scrollTop + sb_.offsetTop + 40; let i = 0; grps.forEach((g, k) => { if (g.offsetTop <= y) i = k; }); if (sb_.scrollTop + sb_.clientHeight >= sb_.scrollHeight - 2) i = grps.length - 1; mark(i); }); }, { passive: true });
       root.querySelector("#sSw").addEventListener("click", (e) => { const b = e.target.closest(".sw"); if (!b) return; color = b.dataset.c; root.querySelectorAll(".sw").forEach((x) => x.classList.toggle("on", x === b)); document.documentElement.style.setProperty("--primary", COLORS[color]); });
       root.querySelector("#sTplReset").addEventListener("click", () => { $("#sTpl").value = DEFAULT_TEMPLATE; });
       root.querySelector("#sTplYearReset").addEventListener("click", () => { $("#sTplYear").value = DEFAULT_YEAR_TEMPLATE; });
@@ -2349,6 +2414,8 @@ function bind() {
     } else if (act === "pselall") {
       const k = b.dataset.key; const names = k === "daily" ? derive().buyPaid.map((r) => r.customerName) : ((PANEL_DATA.grand && PANEL_DATA.grand.sorted) || []).map((r) => r.customerName);
       const all = names.length && names.every((n) => S.psel[k].has(n)); S.psel[k] = all ? new Set() : new Set(names); render();
+    } else if (act === "prodreset") {
+      resetProdTop();
     } else if (act === "seldo") {
       selDo(b.dataset.key);
     } else if (act === "grandhidden") {
@@ -2607,9 +2674,9 @@ function ordersHTML() {
   const rows = rowsOf(P.date).map((r) => { const c = byNick(r.name); return { r, c, done: !!(c && arr(c.applied).includes(P.date)) }; });
   const ready = rows.filter((x) => x.c && !x.done && x.r.paid), unpaid = rows.filter((x) => x.c && !x.done && !x.r.paid), need = rows.filter((x) => !x.c), done = rows.filter((x) => x.done);
   h += `<div class="pc-sum">주문자 <b>${rows.length}명</b> · 연결됨 ${ready.length + unpaid.length + done.length} · <b class="pc-acc">주소 필요 ${need.length}</b>${outCount(P.date) ? ` · <span class="muted">🏭 위탁·🚀 바로출고 ${outCount(P.date)}명 제외</span>` : ""}</div>`;
-  if (ready.length) h += `<button class="btn primary pc-wide" data-pact="all">✓ 입금·주소 확인된 ${ready.length}명 한 번에 송장 목록에 추가</button>`;
-  if (need.length) h += `<button class="btn pc-wide pc-orange" data-pact="needall">✎ 주소 필요 ${need.length}명 연속 등록 (카톡 붙여넣기 → Ctrl+Enter → 자동 다음)</button>`;
-  if (!ready.length && !need.length && done.length) h += `<div class="pc-done">✓ 이 방송 정리 끝! <button class="btn sm primary" data-pact="xls">⬇ LoIS 대량접수 엑셀</button></div>`;
+  if (ready.length) h += `<button class="btn primary pc-wide" data-pact="all"><i class="ic ic-check"></i>입금·주소 확인된 ${ready.length}명 한 번에 송장 목록에 추가</button>`;
+  if (need.length) h += `<button class="btn pc-wide pc-orange" data-pact="needall"><i class="ic ic-edit"></i>주소 필요 ${need.length}명 연속 등록 (카톡 붙여넣기 → Ctrl+Enter → 자동 다음)</button>`;
+  if (!ready.length && !need.length && done.length) h += `<div class="pc-done">✓ 이 방송 정리 끝! <button class="btn sm primary" data-pact="xls"><i class="ic ic-down"></i>LoIS 대량접수 엑셀</button></div>`;
   const one = (x) => {
     const r = x.r, c = x.c;
     const head = `<div class="pc-oh"><b>${H(r.name)}</b>${r.paid ? "" : ' <span class="pc-tag warn">미입금</span>'} <small class="muted">${won(r.amount)} · ${r.n}건</small></div><div class="pc-it">${H(r.items)}</div>`;

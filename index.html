@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
-<meta name="app-build" content="2612031348">
+<meta name="app-build" content="2612031434">
 <title>혜마켓 오더 PRO</title>
 <script>try{if(/^#(parcel|택배)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("pc-only");document.title="혜마켓 택배센터 PRO";}}catch(e){}</script>
 <meta name="theme-color" content="#11151b">
@@ -109,11 +109,38 @@ main{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 /* form */
 .formgrid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:1024px){.formgrid{grid-template-columns:1fr 280px}}
-.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-items:end}
-@media(min-width:640px){.fields{grid-template-columns:repeat(4,1fr);gap:12px}}
-@media(min-width:1280px){.fields{grid-template-columns:.85fr 1.3fr 1.3fr .9fr .7fr 1fr auto auto 1fr}}
-#fSubmit{grid-column:span 2}
-@media(min-width:900px){#fSubmit{grid-column:auto}}
+/* 주문 입력 — 한 줄 입력 + 아래 결제·합계·버튼 */
+#formCard{container-type:inline-size}
+.ofm-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 10px;grid-template-areas:"ch ch name name name name" "prod prod prod prod prod prod" "size size qty qty price price"}
+.f-ch{grid-area:ch}.f-name{grid-area:name}.f-prod{grid-area:prod}.f-size{grid-area:size}.f-qty{grid-area:qty}.f-price{grid-area:price}
+@container (min-width:560px){.ofm-grid{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:"ch ch ch name name name name prod prod prod prod prod" "size size size qty qty qty qty price price price price price"}}
+@container (min-width:860px){.ofm-grid{grid-template-columns:110px minmax(0,1.15fr) minmax(0,1.7fr) minmax(0,.75fr) 128px minmax(0,1fr);grid-template-areas:"ch name prod size qty price"}}
+.ofm .field{min-width:0}
+.ofm .field label{margin-bottom:5px}
+.ofm .inp{background:var(--card);font-size:14px}
+.ofm .inp::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+.inp.num{font-variant-numeric:tabular-nums;text-align:right}
+.inp.num::-webkit-inner-spin-button,.inp.num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.inp.num{-moz-appearance:textfield}
+.qstep{display:flex;align-items:stretch}.qstep .inp{border-radius:0;text-align:center;min-width:0;padding:0 4px}
+.qb{flex:none;width:34px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.qb:first-child{border-radius:var(--r-md) 0 0 var(--r-md);border-right:0}.qb:last-child{border-radius:0 var(--r-md) var(--r-md) 0;border-left:0}.qb:hover{background:color-mix(in srgb,var(--primary) 10%,var(--card2))}
+.affix{position:relative}.affix .inp{padding-right:28px}.affix span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+.ofm-foot{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.payseg{display:inline-flex;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--card2);flex:none}
+.pseg{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 14px;font:inherit;font-size:13px;font-weight:550;color:var(--muted);background:transparent;border:0;cursor:pointer;user-select:none;white-space:nowrap}
+.pseg+.pseg{border-left:1px solid var(--border)}
+.pseg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pseg:has(input:checked){background:var(--primary);color:#fff}
+.payseg:not(:has(input:checked)) .pnone{background:color-mix(in srgb,var(--danger,#d63031) 12%,transparent);color:var(--danger,#d63031)}
+.pseg:has(input:focus-visible),.pseg:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.ofm-sum{flex:1 1 auto;text-align:right;font-size:13px;white-space:nowrap}.ofm-sum b{font-size:17px;font-variant-numeric:tabular-nums;margin-left:4px}
+.ofm-act{display:flex;gap:8px;flex:none}
+.ofm-act .btn{height:38px}
+#fSubmit{min-width:132px;font-weight:650}
+#fSubmit kbd{font:inherit;font-size:10.5px;padding:1px 5px;border-radius:4px;background:rgba(255,255,255,.2);margin-left:4px;font-weight:500}
+.btn.ghost{background:transparent;border:1px solid var(--border)}.btn.ghost:hover{background:var(--card2)}
+@media(min-width:1024px){.memo textarea{min-height:72px}}
+@container (max-width:559px){.ofm-foot{gap:10px}.payseg{flex:1 1 100%}.pseg{flex:1}.ofm-sum{text-align:left}.ofm-act{flex:1 1 100%}.ofm-act .btn{flex:1}#fSubmit{flex:2}}
 .field label{display:block;font-size:11.5px;font-weight:550;color:var(--muted);margin-bottom:4px}
 .inp{width:100%;height:36px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--card2);padding:0 10px;outline:none;transition:border-color .12s}
 .inp:hover{border-color:color-mix(in srgb,var(--muted) 45%,var(--border))}
@@ -126,6 +153,7 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary);cursor:p
 .ring i{position:absolute;inset:4px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:9px;font-style:normal;font-weight:700;color:var(--primary)}
 .memo{display:flex;flex-direction:column}
 .memo textarea{flex:1;min-height:96px;margin-top:10px}
+@media(max-width:1023px){.memo textarea{min-height:56px}.memo.pad{padding-top:12px;padding-bottom:12px}}
 
 /* calendar */
 .calwrap{position:relative}
@@ -263,6 +291,7 @@ td.amt{color:var(--text);font-weight:650}
   .btn{height:36px}
   .btn.sm{height:34px}
   .chk{height:42px;font-size:14px}
+  .pseg{height:42px;font-size:14px}.qb{width:42px}.ofm-act .btn{height:44px}
   .ib{width:36px;height:36px}
   .hbtns .btn{width:38px;padding:0}
   .modal{padding:16px;border-radius:14px}
@@ -564,17 +593,23 @@ body:not(.light) .pc-tag.ok{background:rgba(52,165,111,.16);color:#6fd19f}
           <span id="usageTxt"></span>
         </div>
       </div>
-      <form id="orderForm" class="fields" autocomplete="off">
-        <div class="field"><label>채널</label><select class="inp" id="fCh" title="판매채널 — 고른 채널이 다음 주문에도 그대로 유지돼요"></select></div>
-        <div class="field"><label>고객명</label><input class="inp" id="fName" placeholder="고객명" list="custList"><datalist id="custList"></datalist></div>
-        <div class="field"><label>상품/품목</label><input class="inp" id="fProd" placeholder="상품/품목" list="prodList" autocomplete="off"><datalist id="prodList"></datalist></div>
-        <div class="field"><label>사이즈</label><input class="inp" id="fSize" placeholder="사이즈"></div>
-        <div class="field"><label>수량</label><input class="inp" id="fQty" type="number" min="1" value="1" inputmode="numeric"></div>
-        <div class="field"><label>단가</label><input class="inp" id="fPrice" type="number" min="0" placeholder="단가" inputmode="numeric"></div>
-        <label class="chk"><input type="checkbox" id="fPaid">입금</label>
-        <label class="chk"><input type="checkbox" id="fCard">카드</label>
-        <button class="btn primary w" id="fSubmit" type="submit" style="height:36px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="always" style="display:inline">추가</span></button>
-        <button class="btn w" id="fDisc" type="button" style="height:36px" title="할인·쿠폰처럼 빼는 금액 입력"><span class="always" style="display:inline"><i class="ic ic-minus"></i>할인/쿠폰</span></button>
+      <form id="orderForm" class="ofm" autocomplete="off">
+        <div class="ofm-grid">
+          <div class="field f-ch"><label for="fCh">채널</label><select class="inp" id="fCh" title="판매채널 — 고른 채널이 다음 주문에도 그대로 유지돼요"></select></div>
+          <div class="field f-name"><label for="fName">고객명</label><input class="inp" id="fName" placeholder="이름" list="custList" enterkeyhint="next"><datalist id="custList"></datalist></div>
+          <div class="field f-prod"><label for="fProd">상품/품목</label><input class="inp" id="fProd" placeholder="상품명·번호" list="prodList" autocomplete="off" enterkeyhint="next"><datalist id="prodList"></datalist></div>
+          <div class="field f-size"><label for="fSize">사이즈</label><input class="inp" id="fSize" placeholder="FREE" enterkeyhint="next"></div>
+          <div class="field f-qty"><label for="fQty">수량</label><div class="qstep"><button type="button" class="qb" data-q="-1" tabindex="-1" aria-label="수량 빼기">−</button><input class="inp num" id="fQty" type="number" min="1" value="1" inputmode="numeric" enterkeyhint="next"><button type="button" class="qb" data-q="1" tabindex="-1" aria-label="수량 더하기">+</button></div></div>
+          <div class="field f-price"><label for="fPrice">단가</label><div class="affix"><input class="inp num" id="fPrice" type="number" min="0" placeholder="0" inputmode="numeric" enterkeyhint="done"><span>원</span></div></div>
+        </div>
+        <div class="ofm-foot">
+          <div class="payseg" role="group" aria-label="결제 상태"><button type="button" class="pseg pnone" data-pay="none">미입금</button><label class="pseg"><input type="checkbox" id="fPaid">입금</label><label class="pseg"><input type="checkbox" id="fCard">카드</label></div>
+          <div class="ofm-sum"><span class="muted">합계</span> <b id="fTotal">0원</b></div>
+          <div class="ofm-act">
+            <button class="btn ghost" id="fDisc" type="button" title="할인·쿠폰처럼 빼는 금액 입력"><span class="always" style="display:inline"><i class="ic ic-minus"></i>할인/쿠폰</span></button>
+            <button class="btn primary" id="fSubmit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="always" style="display:inline">주문 추가</span><kbd class="desk-only">Enter</kbd></button>
+          </div>
+        </div>
       </form>
       <div id="custHint" style="font-size:12.5px;margin-top:8px;min-height:18px;line-height:1.5"></div>
     </section>
@@ -1126,6 +1161,8 @@ function openShipMenu(btn) {
   document.body.appendChild(m); openChMenu.y = window.scrollY; const r = btn.getBoundingClientRect();
   const below = r.bottom + 4 + m.offsetHeight < window.innerHeight; m.style.top = (window.scrollY + (below ? r.bottom + 4 : r.top - m.offsetHeight - 4)) + "px"; m.style.left = (window.scrollX + Math.max(8, Math.min(document.documentElement.clientWidth - m.offsetWidth - 8, r.left))) + "px";
 }
+// 주문 입력칸 합계 미리보기 (수량 × 단가)
+function fTotalUpd() { const el = $("#fTotal"); if (!el) return; const t = Math.max(1, Number($("#fQty").value) || 1) * (Number($("#fPrice").value) || 0); el.textContent = won(t); el.classList.toggle("muted", !t); }
 function setShip(ids, v, label, action) {
   const list = S.orders.filter((o) => ids.includes(o.id) && !isExtra(o) && shipOf(o) !== v); if (!list.length) return;
   api.updateMany(list.map((o) => o.id), { ship: v }).then(() => toast(label || `${list[0].customerName}님 「${list[0].productNumber || "상품"}」 → ${OUT_LABEL[v]}`, "ok", 2800, action || null)).catch((e) => { console.error(e); toast(errMsg(e), "err"); });
@@ -2208,13 +2245,13 @@ const HELP = [
     ["계좌·결제링크", "⚙ 설정 → 「입금 계좌」「결제링크」를 한 번 넣어 두면 모든 안내 문구에 자동으로 들어가요. 주소에 {금액}을 넣으면 고객마다 금액이 바뀌어요."],
   ] },
   { id: "during", tab: "라방 중", steps: [
-    ["주문 받기", "채널 → 고객명 → 상품 → 사이즈 → 수량 → 단가 순서로 쓰고 엔터를 누르면 다음 칸으로, 마지막 칸에서 엔터를 누르면 주문이 들어가요. 폰에서는 「추가」 버튼을 눌러요."],
+    ["주문 받기", "입력칸은 한 줄(채널 → 고객명 → 상품 → 사이즈 → 수량 → 단가)이에요. 엔터를 누르면 다음 칸으로, 단가에서 엔터를 누르면 주문이 들어가요(폰은 「주문 추가」). 수량은 「−」「+」로 바로 바꾸고, 아래 「합계」에서 수량×단가가 미리 보여요. 결제는 「미입금 | 입금 | 카드」 중 하나를 눌러 고르고(기본 미입금, 빨강), 추가하면 다시 미입금으로 돌아가요. 할인·쿠폰은 오른쪽 「할인/쿠폰」 버튼이에요."],
     ["거파·주의 실시간 확인", "고객명을 쓰는 순간 그 이름이 「거파 고객」「주의 고객」 칸에서 강조되고, 아래에 🚫 거파 / ⚠ 주의 경고가 떠요. 거파 고객은 추가할 때 한 번 더 물어보고, 주의 고객은 알림만 떠요."],
     ["고객 정보 보기", "고객명을 쓰면 아래에 등급·미입금·메모가 바로 보여요. 이름(밑줄)을 누르면 연락처·주소·메모와 킵·거파·주의 표시를 바꿀 수 있어요."],
     ["상품 빠른 입력", "상품칸을 누르면 최근에 넣은 상품 목록이 나와요. 고르면 마지막 단가가 자동으로 들어가요. 같은 상품은 늘 같은 이름으로 써야 수량·원가가 맞아요."],
     ["판매채널", "주문은 기본 「라방」으로 들어가요. 입력칸 맨 앞 「채널」에서 고르거나, 주문 리스트 상품 옆 채널칸에서 언제든 바꿔요."],
     ["할인·쿠폰", "주문 입력칸 아래 「할인/쿠폰」을 누르고 고객·금액을 넣으면 마이너스 줄이 생겨 합계와 안내 문구에서 자동으로 빠져요."],
-    ["입금·카드 체크", "주문마다 「입금」 또는 「카드」 중 하나만 체크돼요. 고객 묶음 줄의 「계좌」를 누르면 그 고객 주문이 모두 입금으로, 「카드」를 누르면 모두 카드로 체크되고, 다시 누르면 풀려요."],
+    ["입금·카드 체크", "주문마다 「입금」 또는 「카드」 중 하나만 체크돼요(입력할 때는 아래 「미입금 | 입금 | 카드」로 골라요). 고객 묶음 줄의 「계좌」를 누르면 그 고객 주문이 모두 입금으로, 「카드」를 누르면 모두 카드로 체크되고, 다시 누르면 풀려요."],
     ["잘못 넣었을 때", "✏로 고치고, 줄 끝 휴지통을 두 번 누르면 바로 지워져요(체크 필요 없음). 지운 직후 알림창의 「되돌리기」로 바로 복구돼요. 여러 건은 체크해서 「선택 삭제」를 써요."],
     ["여러 명이 같이 입력", "한 사람은 폰, 한 사람은 컴퓨터로 입력해도 같은 목록에 바로 쌓여요. 거파·주의 표시도 모든 기기에 바로 반영돼요."],
   ] },
@@ -2330,12 +2367,12 @@ async function addOrder() {
   if (isKeep(o.customerName) && !isExtra(o)) o.ship = 3; // 🔖 킵 고객 주문은 기본 「보관」
   // 입력칸은 바로 비우고 다음 주문을 받을 수 있게 해요 (저장은 뒤에서)
   const form = { n: $("#fName").value, p: $("#fProd").value, s: $("#fSize").value, q: $("#fQty").value, pr: $("#fPrice").value, paid: $("#fPaid").checked, card: $("#fCard").checked };
-  $("#fName").value = ""; $("#fProd").value = ""; $("#fSize").value = ""; $("#fQty").value = 1; $("#fPrice").value = ""; $("#fPaid").checked = false; $("#fCard").checked = false; renderCustHint();
+  $("#fName").value = ""; $("#fProd").value = ""; $("#fSize").value = ""; $("#fQty").value = 1; $("#fPrice").value = ""; $("#fPaid").checked = false; $("#fCard").checked = false; renderCustHint(); fTotalUpd();
   S.dateFilter = o.date; S.showAll = false; S.search = ""; $("#search").value = ""; $("#fName").focus();
   try { await api.addOrder(o); syncExtras([[o.date, o.customerName]]); }
   catch (e) {
     console.error(e); toast(`저장 못 했어요: ${errMsg(e)} — 입력칸에 되돌려 놨어요`, "err", 5000);
-    if (!$("#fName").value && !$("#fProd").value) { $("#fName").value = form.n; $("#fProd").value = form.p; $("#fSize").value = form.s; $("#fQty").value = form.q; $("#fPrice").value = form.pr; $("#fPaid").checked = form.paid; $("#fCard").checked = form.card; renderCustHint(); }
+    if (!$("#fName").value && !$("#fProd").value) { $("#fName").value = form.n; $("#fProd").value = form.p; $("#fSize").value = form.s; $("#fQty").value = form.q; $("#fPrice").value = form.pr; $("#fPaid").checked = form.paid; $("#fCard").checked = form.card; renderCustHint(); fTotalUpd(); }
   }
 }
 async function updateOrder(id, u) {
@@ -2681,6 +2718,9 @@ async function openSettings() {
 function bind() {
   $("#fProd").addEventListener("focus", refreshProdList);
   $("#fPaid").addEventListener("change", (e) => { if (e.target.checked) $("#fCard").checked = false; });
+  $(".payseg .pnone").addEventListener("click", () => { $("#fPaid").checked = false; $("#fCard").checked = false; });
+  document.querySelectorAll(".qstep .qb").forEach((b) => b.addEventListener("click", () => { const i = $("#fQty"); i.value = Math.max(1, (Number(i.value) || 1) + Number(b.dataset.q)); fTotalUpd(); }));
+  ["#fQty", "#fPrice"].forEach((sel) => $(sel).addEventListener("input", fTotalUpd)); $("#fProd").addEventListener("input", () => setTimeout(fTotalUpd, 0)); fTotalUpd();
   $("#fCard").addEventListener("change", (e) => { if (e.target.checked) $("#fPaid").checked = false; });
   // 고객 이름 목록은 입력을 방해하지 않게 잠깐 뒤에(쉬는 틈에) 만들어요
   $("#fName").addEventListener("focus", () => { clearTimeout(refreshCustList.t); refreshCustList.t = setTimeout(() => (window.requestIdleCallback || ((f) => f()))(() => refreshCustList()), 250); });

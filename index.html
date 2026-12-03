@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
-<meta name="app-build" content="2612032012">
+<meta name="app-build" content="2612032015">
 <title>오더혜 PRO</title>
 <script>try{if(/^#(parcel|택배)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("pc-only");document.title="오더혜 택배센터 PRO";}}catch(e){}</script>
 <meta name="theme-color" content="#11151b">
@@ -546,6 +546,8 @@ body:not(.light) .pc-tag.ok{background:rgba(52,165,111,.16);color:#6fd19f}
 .pvfoot{text-align:center;padding:14px 0 20px;font-size:12px}
 .pvfoot a,.lgpv{color:var(--muted);text-decoration:underline}
 .lgpv{display:block;font-size:11.5px;margin-top:6px}
+.brand .ohlogo{margin-right:0;color:var(--text)}.brand .ohlogo{font-size:15px}
+.ohlogo{display:inline-flex;align-items:center;flex:none;font-weight:900;letter-spacing:-.03em;font-size:14px;line-height:1;padding:5px 8px 5px 9px;border-radius:9px;border:1.5px solid currentColor;margin-right:8px;white-space:nowrap;vertical-align:middle}.ohlogo b{color:#e9789a;font-weight:900}#lgForm>.ohlogo,.lgcard>.ohlogo{font-size:17px;padding:7px 12px;margin:0 auto 12px}
 </style>
 </head>
 <body class="notranslate" translate="no">
@@ -553,11 +555,12 @@ body:not(.light) .pc-tag.ok{background:rgba(52,165,111,.16);color:#6fd19f}
 <section id="login" class="hide">
   <div class="lgwrap">
     <aside class="lgside" aria-hidden="true">
-      <div class="lgmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg><span id="lgBrand">오더</span><span class="pro">PRO</span></div>
+      <div class="lgmark"><span class="ohlogo" aria-label="오더혜">오더<b>혜</b></span><span id="lgBrand"></span><span class="pro">PRO</span></div>
       <div class="lgday"><small id="lgDow"></small><span id="lgDate"></span></div>
       <p class="lgline">라방 주문 입력부터 입금 확인, 택배 송장까지<br>오늘 장부를 한 화면에서 정리해요.</p>
     </aside>
     <form id="lgForm" class="lgcard" autocomplete="on">
+      <span class="ohlogo" aria-label="오더혜">오더<b>혜</b></span>
       <h1 id="lgTitle">오더혜<span class="pro">PRO</span></h1>
       <div class="lgsub">관리자 로그인</div>
       <label class="lgf"><span>아이디</span><input class="inp" id="lgId" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
@@ -572,8 +575,8 @@ body:not(.light) .pc-tag.ok{background:rgba(52,165,111,.16);color:#6fd19f}
 <header>
   <div class="container hbar">
     <div class="brand">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>
-      <h1 id="brandName">오더혜<span class="pro">PRO</span></h1>
+      <span class="ohlogo" aria-label="오더혜">오더<b>혜</b></span>
+      <h1 id="brandName"><span class="pro">PRO</span></h1>
       <span id="syncBadge" class="badge">연결 중…</span>
       <span id="who" class="badge desk-only" style="border-style:dashed"></span>
     </div>
@@ -1258,7 +1261,7 @@ function applyTheme() {
   document.documentElement.style.setProperty("--primary", COLORS[c]);
   document.documentElement.style.setProperty("--primary-ink", INKS[c]);
   // 상단 로고: 오더혜 PRO (가게 이름은 안내 문구·정산서에 그대로 써요)
-  $("#brandName").innerHTML = `오더혜<span class="pro">PRO</span>`;
+  $("#brandName").innerHTML = `<span class="pro">PRO</span>`;
   document.title = "오더혜 PRO";
 }
 /* ───────── 화면 그리기 최적화 ─────────
@@ -3603,7 +3606,7 @@ async function logout() {
 }
 async function boot() {
   if (lsGet("lo-theme", "dark") === "light") document.body.classList.add("light");
-  $("#lgTitle").innerHTML = `오더혜<span class="pro">PRO</span>`; $("#lgBrand").textContent = "오더혜";
+  $("#lgTitle").innerHTML = `오더혜<span class="pro">PRO</span>`; $("#lgBrand").textContent = "";
   { const d = new Date(); $("#lgDate").textContent = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`; $("#lgDow").textContent = "오늘 · " + "일월화수목금토"[d.getDay()] + "요일"; }
   document.title = "오더혜 PRO";
   bind();

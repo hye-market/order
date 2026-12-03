@@ -1080,10 +1080,10 @@ function openBooksMenu(btn) {
   if (document.querySelector('.chmenu[data-kind="books"]')) { closeChMenu(); return; }
   closeChMenu(); const m = document.createElement("div"); m.className = "chmenu bkmenu"; m.dataset.kind = "books";
   m.innerHTML = BOOKS.map(([t, d, u]) => `<a href="${u}" target="_blank" rel="noopener"><b>${t}</b><small>${d}</small></a>`).join("")
-    + `<button type="button" class="bkcopy" data-bk="copy"><b>${esc(S.dateFilter)} 오더 매출 복사</b><small>계좌·카드·미입금으로 나눠서 복사돼요</small></button><button type="button" class="bkcopy" data-bk="sync"><b>가계부에 지금 반영</b><small>평소엔 30분마다 자동 · 하루 정리·초기화 직후엔 바로</small></button><div class="bknote">하루 정리·초기화로 지운 날도 가계부에는 그대로 남아요(휴지통으로 옮긴 실수 주문은 빠져요).</div>`;
+    + `<button type="button" class="bkcopy" data-bk="sync"><b>가계부에 지금 반영</b><small>평소엔 30분마다 자동 · 하루 정리·초기화 직후엔 바로</small></button><div class="bknote">하루 정리·초기화로 지운 날도 가계부에는 그대로 남아요(휴지통으로 옮긴 실수 주문은 빠져요).</div>`;
   document.body.appendChild(m); openChMenu.y = window.scrollY; const r = btn.getBoundingClientRect();
   m.style.top = (window.scrollY + r.bottom + 4) + "px"; m.style.left = (window.scrollX + Math.max(8, Math.min(document.documentElement.clientWidth - m.offsetWidth - 8, r.right - m.offsetWidth))) + "px";
-  m.addEventListener("click", (e) => { if (e.target.closest("a")) setTimeout(closeChMenu, 0); if (e.target.closest("[data-bk=sync]")) { closeChMenu(); ledgerSync(true); } if (e.target.closest("[data-bk=copy]")) { closeChMenu(); shareText(daySalesText(), `${S.dateFilter} 오더 매출을 복사했어요 — 가계부에 붙여넣으세요`); } });
+  m.addEventListener("click", (e) => { if (e.target.closest("a")) setTimeout(closeChMenu, 0); if (e.target.closest("[data-bk=sync]")) { closeChMenu(); ledgerSync(true); } });
 }
 // 📒 가계부에 지금 바로 반영 요청 (평소엔 30분마다 자동) — 가계부 쪽에서 40초에 한 번만 받아요
 const LEDGER_API = "https://qiftxoamhjptmxrhnqnd.supabase.co/rest/v1/rpc/request_order_sync", LEDGER_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpZnR4b2FtaGpwdG14cmhucW5kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwODU0MzYsImV4cCI6MjExMDY2MTQzNn0.veOyGHVV0ibKQXlYayLmUU3ZEj7VZGH0g-5gSM0qNYg";
@@ -1092,13 +1092,6 @@ function ledgerSync(manual) {
   return fetch(LEDGER_API, { method: "POST", headers: { apikey: LEDGER_ANON, Authorization: "Bearer " + LEDGER_ANON, "Content-Type": "application/json" }, body: "{}" })
     .then((r) => (r.ok ? r.json() : null)).then((v) => { if (manual) toast(v === "wait" ? "방금 반영했어요. 40초 뒤에 다시 눌러 주세요" : v ? "가계부에 반영했어요 (가계부를 새로고침하면 보여요)" : "가계부에 연결하지 못했어요. 30분 안에 자동으로 들어가요", v ? "ok" : "warn"); return v; })
     .catch(() => { if (manual) toast("가계부에 연결하지 못했어요. 30분 안에 자동으로 들어가요", "warn"); return null; });
-}
-// 보고 있는 날짜 오더 매출 (가계부용) — 계좌이체 / 카드 / 미입금
-function daySalesText() {
-  const d = S.dateFilter, l = S.orders.filter((o) => o.date === d); const t = { 계좌이체: 0, 카드: 0, 미입금: 0 }, c = { 계좌이체: 0, 카드: 0, 미입금: 0 };
-  l.forEach((o) => { const k = o.isCard ? "카드" : o.isPaid ? "계좌이체" : "미입금"; t[k] += amt(o); c[k]++; });
-  const tot = t.계좌이체 + t.카드 + t.미입금, ship = l.filter(isAutoShip).reduce((a, o) => a + amt(o), 0);
-  return [`[${fileTag()} 오더 매출] ${shortToFull(d)}`, `총 판매 ${won(tot)} (${l.length}건)`, `· 계좌이체 ${won(t.계좌이체)} (${c.계좌이체}건)`, `· 카드 ${won(t.카드)} (${c.카드}건)`, `· 미입금 ${won(t.미입금)} (${c.미입금}건)`, ship ? `· 그중 고객 택배비 ${won(ship)}` : ""].filter(Boolean).join("\n");
 }
 // 채널 고르기 작은 메뉴 (줄마다 선택칸을 두지 않아 화면이 가벼워요)
 function openChMenu(btn) {
@@ -2144,7 +2137,7 @@ const HELP = [
     ["정산서 보내기", "「고객 정산서」에서 고객을 골라 「카톡용 복사」나 「엑셀」로 보내요."],
     ["하루 정리", "주문 리스트의 「일 리스트 삭제」나 위쪽 「초기화」를 누르면 정리 창이 열려요. 「하루 정리」(기록 남기고 비우기)는 매출표·고객 누적·상품 순위에 보관하고 그날 리스트를 비워요. 「휴지통으로 옮기기」는 잘못 넣은 주문용이에요(30일 안에 되돌리기 가능). 지우기 전 「백업 엑셀 받기」가 기본으로 켜져 있어서, 정리할 주문이 엑셀로 먼저 저장돼요(저장이 안 되면 멈춰요)."],
     ["백업", "위쪽 「백업 → 오늘 백업」으로 하루 한 번 받아 두면 안심이에요. 주문·고객별·상품별·채널이 한 파일에 들어가요. (폰은 ⋯ 더보기 안에 있어요)"],
-    ["가계부·세무", "위쪽 「가계부·세무」를 누르면 「판매허브 가계부」와 「판매허브 세무」가 새 창으로 열려요. 오더 매출(계좌이체·카드·미입금)은 가계부에 30분마다 자동으로 들어가고, 하루 정리·당월·전체 초기화를 하면 그 자리에서 바로 반영돼요. 지운 날도 가계부에는 그대로 남아요(휴지통으로 옮긴 실수 주문은 빠져요). 같은 메뉴의 「가계부에 지금 반영」으로 언제든 바로 맞추고, 「오더 매출 복사」로 보고 있는 날짜 매출을 나눠서 복사해요. 공구 주문은 가계부에 「혜마켓 공구」, 나머지는 「혜마켓오더」로 나뉘어 들어가요."],
+    ["가계부·세무", "위쪽 「가계부·세무」를 누르면 「판매허브 가계부」와 「판매허브 세무」가 새 창으로 열려요. 오더 매출(계좌이체·카드·미입금)은 가계부에 30분마다 자동으로 들어가고, 하루 정리·당월·전체 초기화를 하면 그 자리에서 바로 반영돼요. 지운 날도 가계부에는 그대로 남아요(휴지통으로 옮긴 실수 주문은 빠져요). 같은 메뉴의 「가계부에 지금 반영」으로 언제든 바로 맞춰요. 공구 주문은 가계부에 「혜마켓 공구」, 나머지는 「혜마켓오더」로 나뉘어 들어가요."],
   ] },
   { id: "cust", tab: "고객 관리", steps: [
     ["킵 고객", "주문 리스트 묶음 줄 「킵」을 누르거나 고객 창에서 체크해요. 「킵 고객」 칸에 모이고 「킵 주문만 보기」로 보관 주문만 볼 수 있어요. 주문 리스트에서 그 고객 주문을 모두 지우면(줄 삭제·선택 삭제·일 리스트 삭제·하루 정리·초기화) 킵·공구 칸에서도 자동으로 빠지고, 「되돌리기」나 휴지통에서 되살리면 다시 들어와요. 보관 중인 킵 고객은 「보관 시작 26-11-17 · 기한 26-12-01」이 한 줄로 보이고(기한은 ⚙ 설정 「킵 보관 기본 기한」 14일, 고객마다 달력으로 바꾸기 가능) 기한 D-3·○일 지남 표시가 붙어요. 기한이 오늘이거나 지난 킵 고객은 위쪽 「출고 요약」에 「킵 기한 ○명」으로 알려 줘요. 칸 위 「보관 없음 ○명 정리」로 보관 주문이 없는 킵 고객을 한 번에 풀어요(되돌리기 가능)."],

@@ -837,11 +837,52 @@ async function ensureAllLoaded(reason) {
   finally { busy(null); }
 }
 const chunk = (arr, n) => { const o = []; for (let i = 0; i < arr.length; i += n) o.push(arr.slice(i, i + n)); return o; };
+/* ───────── 바뀐 주문만 받기 (전송량 아끼기) ─────────
+   서버가 주문마다 「바뀐 시각(updated_at)」을 적어 둬요 → 다시 맞출 때는 그 뒤에 바뀐 주문만 받아요.
+   지운 주문은 개수로 확인하고, 다를 때만 번호(id)만 받아서 맞춰요.
+   예전 서버(이 칸이 없는 곳)는 지금처럼 전체를 받아요. 처음 열 때·기간을 바꿀 때는 언제나 전체. */
+const DELTA = { at: 0, off: false, run: null };
+function syncMark(raw) {
+  if (raw.length && !("updated_at" in raw[0])) { DELTA.off = true; return; }
+  let m = 0; for (const r of raw) { const u = Number(r.updated_at) || 0; if (u > m) m = u; }
+  DELTA.at = m || 1;
+}
+function deltaOrders() {
+  if (DELTA.off || !DELTA.at) return loaders.orders();
+  if (DELTA.run) return DELTA.run;
+  DELTA.run = (async () => {
+    const cut = S.allLoaded ? null : S.cutoff;
+    const inRange = (qq) => (cut ? qq.gte("date", cut) : qq);
+    let rows;
+    try { rows = await selectAll("orders", "updated_at", (qq) => inRange(qq.gt("updated_at", DELTA.at - 30000))); }
+    catch (e) { if (e && (e.code === "42703" || /updated_at/.test(e.message || ""))) { DELTA.off = true; return loaders.orders(); } throw e; }
+    let m = DELTA.at, changed = false;
+    const idx = new Map(S.orders.map((o, i) => [o.id, i]));
+    for (const r of rows) {
+      const u = Number(r.updated_at) || 0; if (u > m) m = u;
+      const n = fromOrder(r); const i = idx.get(n.id);
+      if (i == null) { idx.set(n.id, S.orders.length); S.orders.push(n); changed = true; }
+      else { const c = S.orders[i]; if (JSON.stringify(c) !== JSON.stringify({ ...c, ...n })) { Object.assign(c, n); changed = true; } }
+    }
+    const { count, error } = await inRange(sb.from("orders").select("id", { count: "exact", head: true }));
+    if (error) throw error;
+    if (count !== S.orders.length) {
+      const ids = new Set();
+      for (let from = 0; ; from += 1000) { const d = await q(inRange(sb.from("orders").select("id")).order("id").range(from, from + 999)); (d || []).forEach((r) => ids.add(r.id)); if (!d || d.length < 1000) break; }
+      S.orders = S.orders.filter((o) => ids.has(o.id)); changed = true;
+      if (S.orders.length !== ids.size) return loaders.orders();   // 서버에만 있는 주문이 있으면 전체로 맞춰요
+    }
+    DELTA.at = m;
+    if (changed) { S.orders = S.orders.slice(); if (typeof loadYearUnpaid === "function") loadYearUnpaid(); if (typeof loadProdOlder === "function") loadProdOlder(); }
+  })().finally(() => { DELTA.run = null; });
+  return DELTA.run;
+}
 const loaders = {
   orders: async () => {
     const cut = S.allLoaded ? null : rangeCutoff();
     S.cutoff = cut;
-    S.orders = (await selectAll("orders", "created_at", cut ? (qq) => qq.gte("date", cut) : null)).map(fromOrder);
+    const raw = await selectAll("orders", "created_at", cut ? (qq) => qq.gte("date", cut) : null);
+    S.orders = raw.map(fromOrder); syncMark(raw);
     // 불러오지 않은 지난 주문은 서버에서 고객별 합계만 받아와요 (총 누적 합계가 정확하도록)
     const older = {}; let olderCount = 0;
     if (cut) {
@@ -863,7 +904,7 @@ const TABLES = Object.keys(loaders);
 const W = { dirty: new Set(), t: null };
 function touch(...tables) {
   tables.forEach((t) => W.dirty.add(t)); clearTimeout(W.t);
-  W.t = setTimeout(async () => { const ts = [...W.dirty]; W.dirty.clear(); try { await Promise.all(ts.map((t) => loaders[t]())); } catch (e) { console.error(e); } render(); }, 250);
+  W.t = setTimeout(async () => { const ts = [...W.dirty]; W.dirty.clear(); try { await Promise.all(ts.map((t) => (t === "orders" ? deltaOrders() : loaders[t]()))); } catch (e) { console.error(e); } render(); }, 250);
 }
 /* 주문 한 건이 바뀔 때마다 전체 주문을 다시 받지 않아요.
    · 내 기기에서 바꾼 것: 화면에 바로 반영 → 2.5초 뒤 합계(누적 미입금·저장공간)만 새로
@@ -876,7 +917,7 @@ function softSync() {
 }
 async function quietReload() {
   if (document.visibilityState !== "visible" || S.editingId) { SOFT.full = setTimeout(quietReload, 60000); return; }
-  try { await loaders.orders(); render(); } catch (e) { console.warn(e); }
+  try { await deltaOrders(); render(); } catch (e) { console.warn(e); }
 }
 function applyOrderEvent(p) {
   if (!p || !p.eventType) { touch("orders"); return; }
@@ -2494,6 +2535,7 @@ const HELP = [
     ["휴대폰", "주문이 카드로 보여요. 「입금|카드」 버튼으로 체크하고, ✏로 고치고, 휴지통을 두 번 눌러 지워요. 설정 창은 위쪽 탭으로 항목을 골라요."],
     ["화면 밝기", "위쪽 달 모양 버튼으로 어두운 화면/밝은 화면을 바꿔요. 기기마다 따로 기억해요."],
     ["모든 기기 공통", "한 번 로그인하면 계속 로그인돼 있어요. 폰에서는 공유 버튼 → 「홈 화면에 추가」를 하면 「오더혜」 앱처럼 바로 열려요. 새 버전이 배포되면 화면 아래에 「새 버전이 나왔어요 · 새로고침」 알림이 떠요. 누르면 바로 최신 화면으로 바뀌어요."],
+    ["여러 기기 같이 쓰기", "폰·컴퓨터·태블릿에서 같이 써도 돼요. 다른 기기에서 넣은 주문은 실시간으로 바로 보이고, 잠깐 다른 앱을 보다 돌아오면 그사이 「바뀐 주문만」 받아서 맞춰요. 그래서 주문이 많아도 빠르고 데이터도 적게 써요. 1분 안에 돌아오면(카톡 보내고 오기 등) 다시 받지 않아요."],
   ] },
 ];
 function openHelp() {

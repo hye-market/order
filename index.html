@@ -2745,7 +2745,7 @@ function openParcelHelp() {
     onMount: (r) => { r.querySelector(".modal").style.maxWidth = "560px"; } });
 }
 const HELP = [
-  { id: "news", tab: "🆕 업데이트", steps: [["12월 10일 · 📶 블루투스 라벨기 (삼성폰)", "위쪽 🖨 라벨 → 「📶 블루투스 라벨기」를 누르고 라벨기 이름(예: Phomemo M220)을 고르면, PC 없이 폰에서 닉네임을 누르자마자 스티커가 나와요(삼성폰·노트북 크롬). 아이폰은 애플이 웹 블루투스를 막아 둬서 「📡 출력 기기로 보내기」로 — 켜 둔 노트북(USB)이나 블루투스 삼성폰이 대신 찍어요. 사용법 「🖨 라벨기」 탭에 순서가 있어요."], ["12월 9일 · 업데이트 소식 24시간 표시", "업데이트가 나오면 24시간 동안 앱을 열 때마다 아래쪽에 「🆕 업데이트」 알림이 뜨고, 위쪽 「사용법」 버튼에 빨간 NEW 표시가 붙어요. 사용법 창도 이 「🆕 업데이트」 탭이 먼저 열려요. ✕를 누르면 이번에만 닫혀요. 24시간이 지나면 알림은 사라지고 이 탭에 기록으로 남아요."], ["12월 9일 · 틱톡 최근 아이디 지우기", "💬 댓글 화면의 틱톡 「최근 아이디」 옆 ✕로 필요 없는 아이디를 지울 수 있어요. 틱톡 주소를 붙여 넣어도 @아이디로 깔끔하게 정리돼서 같은 아이디가 겹치지 않아요."], ["12월 9일 · 🛍 쇼핑몰 주소·QR", "위쪽 🛍 쇼핑몰에서 미니몰(라이브 주문 페이지) 주소와 방송 주소를 QR과 함께 보고, 복사·QR 저장·QR 인쇄를 할 수 있어요. 미니몰 주문은 「오더혜로 가져오기」 한 번이면 주문과 고객 연락처·주소가 들어와요. 미니몰 서버의 손님 주소는 48시간 뒤 자동으로 지워져요."], ["12월 9일 · 틱톡 댓글 | 유튜브 댓글 나눠 보기", "둘 다 연결하면 댓글이 틱톡 칸과 유튜브 칸으로 나뉘어 따로 쌓여요. 목록 위 버튼으로 틱톡만 · 유튜브만 · 섞어 보기도 돼요."], ["12월 9일 · 틱톡·유튜브 동시 라방 댓글", "💬 댓글 화면에 틱톡 칸과 유튜브 칸이 따로 생겼어요. 둘 다 「연결」하면 두 곳 댓글이 한 목록에 섞여 올라오고, 줄마다 틱톡/유튜브 표시가 붙어요. 라벨에도 작게 찍혀요."], ["12월 9일 · 로그인이 빨라졌어요", "로그인하거나 앱을 다시 열면 주문 화면이 더 빨리 떠요. 가게 확인과 주문·고객 불러오기를 한꺼번에 하고, 주문이 많아도 나눠서 동시에 받아요. 폰 신호가 약할 때 「서버 연결 도구를 불러오지 못했어요」가 뜨던 것도 막았어요. 화면·데이터는 그대로예요."], ["12월 9일 · 엑셀 도구는 화면이 뜬 뒤에", "엑셀 도구는 주문 화면이 뜬 다음에 받아요(그만큼 로그인이 빨라요). 앱을 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."], ["12월 9일 · 새 버전 확인이 가벼워졌어요", "새 버전이 나왔는지 볼 때 파일 앞부분만 확인해요. 라방 중 카톡에 다녀올 때마다 쓰던 데이터(약 0.5MB)가 거의 없어졌어요. 새 버전이 나오면 아래쪽에 「새로고침」 알림이 떠요."], ["12월 9일 · 라방 댓글 바로 연결", "댓글 기능을 쓰는 가게는 앱을 열 때 댓글 서버를 미리 깨워 둬요. 「연결」을 누르면 바로 붙어요(예전엔 처음에 30초쯤 걸릴 수 있었어요)."], ["12월 9일 · 입금 차액 고객 칸", "「₩ 입금 차액 고객」 칸이 비어 있어도 다른 칸처럼 「데이터 없음」으로 보여요."], ["12월 9일 · 폰·태블릿 입력칸 확대 막기", "아이폰·아이패드에서 이름·상품·가격 칸을 눌러도 화면이 저절로 커지지 않아요. 두 손가락으로 크게 보기는 그대로 돼요."]] },   /*ohye-news*/
+  { id: "news", tab: "🆕 업데이트", steps: [["12월 10일 · 📶 라벨기를 폰·태블릿에 바로 (블루투스·USB 선)", "위쪽 🖨 라벨 → 「📶 이 기기에 바로 연결」 → 블루투스 또는 USB 선을 고르고 라벨기(예: Phomemo M220)를 고르면, PC 없이 폰에서 닉네임을 누르자마자 스티커가 나와요(삼성폰·삼성 태블릿 크롬). 아이폰·아이패드는 애플이 막아 둬서 「📡 출력 기기로 보내기」로 — 라벨기를 연결한 삼성폰·태블릿이 대신 찍어요. 사용법 「🖨 라벨기」 탭에 순서가 있어요."], ["12월 9일 · 업데이트 소식 24시간 표시", "업데이트가 나오면 24시간 동안 앱을 열 때마다 아래쪽에 「🆕 업데이트」 알림이 뜨고, 위쪽 「사용법」 버튼에 빨간 NEW 표시가 붙어요. 사용법 창도 이 「🆕 업데이트」 탭이 먼저 열려요. ✕를 누르면 이번에만 닫혀요. 24시간이 지나면 알림은 사라지고 이 탭에 기록으로 남아요."], ["12월 9일 · 틱톡 최근 아이디 지우기", "💬 댓글 화면의 틱톡 「최근 아이디」 옆 ✕로 필요 없는 아이디를 지울 수 있어요. 틱톡 주소를 붙여 넣어도 @아이디로 깔끔하게 정리돼서 같은 아이디가 겹치지 않아요."], ["12월 9일 · 🛍 쇼핑몰 주소·QR", "위쪽 🛍 쇼핑몰에서 미니몰(라이브 주문 페이지) 주소와 방송 주소를 QR과 함께 보고, 복사·QR 저장·QR 인쇄를 할 수 있어요. 미니몰 주문은 「오더혜로 가져오기」 한 번이면 주문과 고객 연락처·주소가 들어와요. 미니몰 서버의 손님 주소는 48시간 뒤 자동으로 지워져요."], ["12월 9일 · 틱톡 댓글 | 유튜브 댓글 나눠 보기", "둘 다 연결하면 댓글이 틱톡 칸과 유튜브 칸으로 나뉘어 따로 쌓여요. 목록 위 버튼으로 틱톡만 · 유튜브만 · 섞어 보기도 돼요."], ["12월 9일 · 틱톡·유튜브 동시 라방 댓글", "💬 댓글 화면에 틱톡 칸과 유튜브 칸이 따로 생겼어요. 둘 다 「연결」하면 두 곳 댓글이 한 목록에 섞여 올라오고, 줄마다 틱톡/유튜브 표시가 붙어요. 라벨에도 작게 찍혀요."], ["12월 9일 · 로그인이 빨라졌어요", "로그인하거나 앱을 다시 열면 주문 화면이 더 빨리 떠요. 가게 확인과 주문·고객 불러오기를 한꺼번에 하고, 주문이 많아도 나눠서 동시에 받아요. 폰 신호가 약할 때 「서버 연결 도구를 불러오지 못했어요」가 뜨던 것도 막았어요. 화면·데이터는 그대로예요."], ["12월 9일 · 엑셀 도구는 화면이 뜬 뒤에", "엑셀 도구는 주문 화면이 뜬 다음에 받아요(그만큼 로그인이 빨라요). 앱을 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."], ["12월 9일 · 새 버전 확인이 가벼워졌어요", "새 버전이 나왔는지 볼 때 파일 앞부분만 확인해요. 라방 중 카톡에 다녀올 때마다 쓰던 데이터(약 0.5MB)가 거의 없어졌어요. 새 버전이 나오면 아래쪽에 「새로고침」 알림이 떠요."], ["12월 9일 · 라방 댓글 바로 연결", "댓글 기능을 쓰는 가게는 앱을 열 때 댓글 서버를 미리 깨워 둬요. 「연결」을 누르면 바로 붙어요(예전엔 처음에 30초쯤 걸릴 수 있었어요)."], ["12월 9일 · 입금 차액 고객 칸", "「₩ 입금 차액 고객」 칸이 비어 있어도 다른 칸처럼 「데이터 없음」으로 보여요."], ["12월 9일 · 폰·태블릿 입력칸 확대 막기", "아이폰·아이패드에서 이름·상품·가격 칸을 눌러도 화면이 저절로 커지지 않아요. 두 손가락으로 크게 보기는 그대로 돼요."]] },   /*ohye-news*/
   { id: "before", tab: "라방 전", steps: [
     ["앱 열기", "컴퓨터·태블릿·폰 중 쓸 기기에서 이 앱을 열고 아이디·비밀번호로 로그인해요. 위쪽에 「● 실시간 동기화」가 보이면 모든 기기가 같은 주문을 봐요. 로그인하면 가게 확인과 주문·고객 불러오기를 한꺼번에 해서 바로 열려요(주문이 많거나 폰 신호가 약해도 빨라요). 엑셀 도구는 주문 화면이 뜬 뒤에 받아요 — 막 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."],
     ["날짜 확인", "「주문 입력」 옆 날짜가 오늘인지 봐요. 달력에서 굵은 날짜는 주문이 있는 날이에요."],
@@ -2802,11 +2802,12 @@ const HELP = [
     ["비용 점검", "⚙ 설정의 순이익 비율, 카드 수수료, 택배비, 포장비가 실제와 맞는지 한 번씩 확인해요."],
   ] },
   { id: "label", tab: "🖨 라벨기", steps: [
-    ["한눈에 보기", "연결 방법 2가지 — 위쪽 <b>🖨 라벨</b> 창 맨 위에서 골라요.<br>• <b>📶 블루투스 (삼성폰·노트북 크롬)</b>: 폰에 휴대용 라벨기를 블루투스로 바로 연결 → 닉네임을 누르면 PC 없이 바로 찍혀요.<br>• <b>📡 출력 기기로 보내기 (아이폰·태블릿)</b>: USB 프린터가 꽂힌 <b>출력 PC</b>나 블루투스 라벨기를 연결한 <b>삼성폰</b>을 켜 두면, 어느 폰에서 눌러도 거기서 찍혀요."],
-    ["준비물", "<b>휴대용 감열 라벨기</b>(추천 <b>Phomemo M220</b> — 블루투스+USB 둘 다, M110·M221·M260도 돼요) 또는 USB 감열 프린터(윈도우 드라이버 제품, 예: Xprinter XP-DT108B) + <b>감열 라벨지</b>(40×30mm 추천, 60×40·70×50도 돼요). 블루투스는 <b>삼성폰(안드로이드) 크롬</b>이나 노트북 크롬에서 돼요."],
-    ["📶 블루투스로 바로 (삼성폰)", "① 라벨기 전원을 켜고 라벨지를 끼워요 (폰 설정의 블루투스 「페어링」은 안 해도 돼요. 포메모 앱이 켜져 있으면 닫아요).<br>② 삼성폰 <b>크롬</b>에서 오더혜 → 위쪽 <b>🖨 라벨</b> → <b>「📶 블루투스 라벨기」</b> → 목록에서 라벨기 이름(예: <b>M220</b>)을 골라 「페어링」.<br>③ 「● 연결됨」이 뜨면 끝 — 닉네임·🖨 를 누르면 바로 찍혀요. 기종은 이름으로 알아서 골라지고, 흐리면 <b>진하기</b>를 7~8로.<br>④ 앱을 다시 열면 「다시 연결」(또는 라벨 누를 때 뜨는 알림의 「다시 연결」)을 한 번 눌러요."],
-    ["🍎 아이폰이면", "아이폰은 <b>애플이 웹 블루투스를 막아 둬서</b> 라벨기에 바로 연결할 수 없어요(사파리·크롬 모두). 대신 <b>「📡 출력 기기로 보내기」</b>: 노트북(라벨기 USB) 또는 삼성폰(블루투스)에서 🖨 라벨 → <b>「이 기기를 출력 PC로」</b>를 켜 두면, 아이폰에서 누른 라벨이 거기서 바로 찍혀요."],
-    ["🔌 USB로 (노트북·PC)", "라벨기를 USB로 꽂고 드라이버를 설치해 쓰는 방법이에요(아래 ①~④). 노트북 크롬이라면 USB 대신 <b>📶 블루투스</b>를 골라도 돼요 — 드라이버 없이 바로 연결돼요."],
+    ["한눈에 보기", "연결 방법 2가지 — 위쪽 <b>🖨 라벨</b> 창 맨 위에서 골라요. PC·노트북 없이 폰·태블릿만으로 돼요.<br>• <b>📶 이 기기에 바로 연결 (삼성폰·삼성 태블릿 크롬)</b>: 휴대용 라벨기를 <b>블루투스</b>(선 없이) 또는 <b>USB 선</b>으로 바로 연결 → 닉네임을 누르면 바로 찍혀요.<br>• <b>📡 출력 기기로 보내기 (아이폰·아이패드)</b>: 라벨기를 연결한 <b>삼성폰·태블릿</b>을 「출력 기기」로 켜 두면, 어느 폰에서 눌러도 거기서 찍혀요."],
+    ["준비물", "<b>휴대용 감열 라벨기</b>(추천 <b>Phomemo M220</b> — 블루투스+USB 둘 다, M110·M221·M260도 돼요) 또는 USB 감열 프린터(윈도우 드라이버 제품, 예: Xprinter XP-DT108B) + <b>감열 라벨지</b>(40×30mm 추천, 60×40·70×50도 돼요). 블루투스·USB 선 바로 연결은 <b>삼성폰·삼성 태블릿(안드로이드) 크롬</b>에서 돼요. USB 선은 라벨기 C타입 단자 ↔ 폰 C타입을 잇는 <b>C to C 데이터 선</b>(충전 전용 선은 안 돼요)."],
+    ["📶 블루투스로 바로 (삼성폰·태블릿)", "① 라벨기 전원을 켜고 라벨지를 끼워요 (폰 설정의 블루투스 「페어링」은 안 해도 돼요. 포메모 앱이 켜져 있으면 닫아요).<br>② 삼성폰 <b>크롬</b>에서 오더혜 → 위쪽 <b>🖨 라벨</b> → <b>「📶 이 기기에 바로 연결」</b> → <b>📶 블루투스</b> → 목록에서 라벨기 이름(예: <b>M220</b>)을 골라 「페어링」.<br>③ 「● 연결됨」이 뜨면 끝 — 닉네임·🖨 를 누르면 바로 찍혀요. 기종은 이름으로 알아서 골라지고, 흐리면 <b>진하기</b>를 7~8로.<br>④ 앱을 다시 열면 「다시 연결」(또는 라벨 누를 때 뜨는 알림의 「다시 연결」)을 한 번 눌러요."],
+    ["🔌 USB 선으로 바로 (삼성폰·태블릿)", "블루투스가 자주 끊기는 곳이면 선으로 연결해요. ① 라벨기 C타입 단자와 폰·태블릿을 <b>C to C 데이터 선</b>으로 연결, 라벨기 전원 켜기 ② 🖨 라벨 → 「📶 이 기기에 바로 연결」 → <b>🔌 USB 선</b> → 목록에서 라벨기 고르기 → 「허용」. ③ 다음부턴 선만 꽂으면 저절로 다시 연결돼요. 선을 쓰면 폰 배터리가 조금 더 닳아요."],
+    ["🍎 아이폰·아이패드면", "아이폰·아이패드는 <b>애플이 웹 블루투스·USB를 막아 둬서</b> 라벨기에 바로 연결할 수 없어요(사파리·크롬 모두). 대신 <b>「📡 출력 기기로 보내기」</b>: 라벨기를 연결한 <b>삼성폰·삼성 태블릿</b>에서 🖨 라벨 → <b>「이 기기를 출력 PC로」</b>를 켜 두면(화면은 켜진 채로), 아이폰에서 누른 라벨이 거기서 바로 찍혀요."],
+    ["🖨 PC 인쇄 (드라이버 방식)", "윈도우 PC에 라벨기 드라이버를 설치해 쓰는 예전 방법이에요(아래 ①~④). 폰·태블릿만 쓰면 건너뛰어도 돼요."],
     ["① 프린터 설치 (처음 한 번)", "프린터를 PC에 USB로 꽂고 프린터 회사 <b>드라이버</b>를 설치해요. 윈도우 「설정 → 프린터」에서 그 프린터를 <b>기본 프린터</b>로 정하고, 프린터 「인쇄 기본 설정」에서 <b>용지 크기를 라벨 크기(예: 40×30mm)</b>로 만들어 골라요. 라벨지를 끼운 뒤 프린터의 <b>용지 맞춤(캘리브레이션)</b> 버튼을 한 번 눌러요."],
     ["② 출력 PC 정하기 (처음 한 번)", "그 PC에서 오더혜 PRO 로그인 → 위쪽 <b>🖨 라벨</b> → <b>「이 PC를 출력 PC로」</b>. 라벨 출력 화면이 뜨면 <b>라벨 크기</b>(40×30 등)를 고르고 <b>테스트 출력</b>으로 한 장 찍어 봐요. 글자가 작으면 「글자 크기」를 키워요."],
     ["③ 인쇄창 없이 바로 찍기 (처음 한 번)", "라벨 출력 화면의 「사용법」에서 <b>바로가기 글자를 복사</b> → 바탕화면 빈 곳 오른쪽 클릭 → 새로 만들기 → 바로 가기 → 붙여넣기 → 이름 「오더혜 라벨」. 앞으로 <b>이 바로가기로 열면</b> 인쇄창 없이 바로 찍혀요(처음 한 번 그 창에서 로그인)."],
@@ -4180,7 +4181,7 @@ return { init, open: () => openCenter(), hint, ready: () => !!P.loaded, keepOf: 
    서버에 표를 새로 만들지 않아요: Supabase 실시간 방송으로 보내고, 출력 화면이 「찍었어요」 답을 돌려줘요.
    방 이름은 업체 설정(shop_config)에 저장된 비밀 열쇠(printKey) → 다른 업체·외부에서 엿볼 수 없어요. */
 const LBP = (() => {
-  const LS = "ho-lbp", DEF = { w: 40, h: 30, fs: 100, price: true, items: true, tag: true, hd: true, no: true, thx: true, info: false, auto: false, out: "", bm: "m220", dens: 6 };
+  const LS = "ho-lbp", DEF = { w: 40, h: 30, fs: 100, price: true, items: true, tag: true, hd: true, no: true, thx: true, info: false, auto: false, out: "", conn: "bt", bm: "m220", dens: 6 };
   const cfg = () => { try { return { ...DEF, ...(JSON.parse(localStorage.getItem(LS)) || {}) }; } catch (e) { return { ...DEF }; } };
   const setCfg = (p) => { try { localStorage.setItem(LS, JSON.stringify({ ...cfg(), ...p })); } catch (e) {} };
   const isStationHash = () => { try { return /^#(printer|라벨)$/.test(decodeURIComponent(location.hash)); } catch (e) { return false; } };
@@ -4188,19 +4189,52 @@ const LBP = (() => {
   let T0 = "오더혜", ch = null, chKey = "", station = false, stations = 0, live = false, waits = new Map(), jq = [], busyP = false, log = [], me = rid();
   const key = () => (S.config && S.config.printKey) || "";
 
-  // ── 📶 블루투스 라벨기 (이 기기에 바로: 삼성폰·노트북 크롬) ──
-  // 라벨 그림(아래 labelHTML)을 그대로 감열 점(1mm = 8점, 203dpi)으로 바꿔 블루투스로 보내요. 드라이버·PC 필요 없음.
-  // 아이폰(사파리·크롬 모두)은 애플이 웹 블루투스를 막아 둬서 → 「출력 기기로 보내기」(켜 둔 PC·삼성폰이 찍어요).
+  // ── 📶 이 기기에 바로 (블루투스 또는 USB 선: 삼성폰·삼성 태블릿 크롬) ──
+  // 라벨 그림(아래 labelHTML)을 그대로 감열 점(1mm = 8점, 203dpi)으로 바꿔 블루투스(Web Bluetooth) 또는 USB 선(WebUSB)으로 보내요. 드라이버·PC 필요 없음.
+  // 아이폰·아이패드는 애플이 웹 블루투스·웹 USB를 막아 둬서 → 「출력 기기로 보내기」(켜 둔 삼성폰·태블릿이 찍어요).
   const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  const canBT = () => !!(navigator.bluetooth && navigator.bluetooth.requestDevice);
+  const canBLE = () => !!(navigator.bluetooth && navigator.bluetooth.requestDevice);
+  const canUSB = () => !!(navigator.usb && navigator.usb.requestDevice);
+  const canBT = () => canBLE() || canUSB();
+  const conn = () => { const c = cfg().conn === "usb" ? "usb" : "bt"; return c === "usb" ? (canUSB() ? "usb" : "bt") : canBLE() ? "bt" : "usb"; };
   const way = () => (cfg().out === "bt" && canBT() ? "bt" : "send");
   const BTM = { m220: { n: "Phomemo M220", wb: 72, al: "r" }, m221: { n: "Phomemo M221", wb: 72, al: "c" }, m260: { n: "Phomemo M260", wb: 72, al: "c" }, m200: { n: "Phomemo M200·M250", wb: 76, al: "c" }, m110: { n: "Phomemo M110·M120", wb: 48, al: "c", p: "m110" }, e80: { n: "다른 80mm 감열 (ESC/POS)", wb: 72, al: "l" }, e58: { n: "다른 58mm 감열 (ESC/POS)", wb: 48, al: "l" } };
   const SVC = [0xff00, 0xffe0, 0xae30, 0x18f0, "49535343-fe7d-4ae5-8fa9-9fafd205e455", "e7810a71-73ae-499d-8c15-faa9aef0c3f2"];
   const guessM = (nm) => { nm = String(nm || "").toUpperCase(); return /M221/.test(nm) ? "m221" : /M220/.test(nm) ? "m220" : /M260/.test(nm) ? "m260" : /M200|M250/.test(nm) ? "m200" : /M110|M120/.test(nm) ? "m110" : ""; };
-  const bt = { dev: null, ch: null, wr: false, st: "off" };
+  const bt = { dev: null, ch: null, wr: false, st: "off", kind: "bt", ep: 0 };
+  const kn = () => (bt.kind === "usb" ? "USB" : "블루투스");
+  function btReset() { const d = bt.dev; Object.assign(bt, { dev: null, ch: null, wr: false, st: "off", ep: 0, kind: conn() }); try { if (d && d.gatt) d.gatt.disconnect(); else if (d && d.close) d.close().catch(() => {}); } catch (e) {} }
+  if (canUSB()) navigator.usb.addEventListener("disconnect", (e) => { if (e.device === bt.dev) { bt.ep = 0; bt.st = "off"; refresh(); } });
+  const btLink = (pick) => { if (bt.kind !== conn()) btReset(); return bt.kind === "usb" ? usbLink(pick) : bleLink(pick); };
+  // USB 선 (WebUSB): 포메모는 STM 칩(0x0483), 그 밖엔 프린터 종류(7) 기기
+  async function usbLink(pick) {
+    if (!canUSB()) throw new Error(IOS ? "아이폰·아이패드는 웹에서 USB 프린터를 쓸 수 없어요 — 「출력 기기로 보내기」를 써 주세요" : "이 브라우저는 USB 프린터를 못 써요 — 크롬으로 열어 주세요");
+    if (!pick && bt.dev && bt.dev.opened && bt.ep) return;
+    bt.st = "ing"; refresh();
+    try {
+      if (!bt.dev && !pick) { try { const ds = await navigator.usb.getDevices(), sn = cfg().usbSn; bt.dev = ds.find((d) => sn && d.serialNumber === sn) || ds.find((d) => d.vendorId === 0x0483 || d.vendorId === 0x2e3c) || null; } catch (e) {} }
+      if (!bt.dev && !pick) throw new Error("USB 라벨기를 먼저 연결해 주세요");
+      if (pick) {
+        const d = await navigator.usb.requestDevice({ filters: [{ vendorId: 0x0483 }, { vendorId: 0x2e3c }, { classCode: 7 }] });
+        if (bt.dev && bt.dev !== d) { try { await bt.dev.close(); } catch (e) {} }
+        bt.dev = d; bt.ep = 0; const g = guessM(d.productName); setCfg({ usbSn: d.serialNumber || "", btName: d.productName || "USB 라벨기", ...(g ? { bm: g } : {}) });
+      }
+      const d = bt.dev; if (!d.opened) await d.open(); if (!d.configuration) await d.selectConfiguration(1);
+      let pickI = null, ep = 0;
+      for (const it of d.configuration.interfaces) for (const a of it.alternates) { const o = (a.endpoints || []).find((x) => x.direction === "out" && x.type === "bulk"); if (o && (!pickI || a.interfaceClass === 7)) { pickI = it; ep = o.endpointNumber; } }
+      if (!pickI) throw new Error("이 기기는 라벨기가 아니에요 — 라벨기를 골라 주세요");
+      if (!pickI.claimed) await d.claimInterface(pickI.interfaceNumber);
+      bt.ep = ep; bt.st = "on";
+    } catch (e) {
+      bt.st = "off";
+      if (e && e.name === "NotFoundError") throw new Error("라벨기를 고르지 않았어요 — 선을 꽂고 라벨기 전원을 켠 뒤 다시 눌러 주세요");
+      if (e && (e.name === "SecurityError" || e.name === "NetworkError" || e.name === "InvalidStateError")) throw new Error("USB 라벨기에 연결하지 못했어요 — 선을 뽑았다 다시 꽂고, 포메모 앱이 켜져 있으면 닫아 주세요");
+      throw e;
+    } finally { refresh(); }
+  }
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function btLink(pick) {
-    if (!canBT()) throw new Error(IOS ? "아이폰은 웹에서 블루투스를 쓸 수 없어요 — 「출력 기기로 보내기」를 써 주세요" : "이 브라우저는 블루투스를 못 써요 — 크롬으로 열어 주세요");
+  async function bleLink(pick) {
+    if (!canBLE()) throw new Error(IOS ? "아이폰은 웹에서 블루투스를 쓸 수 없어요 — 「출력 기기로 보내기」를 써 주세요" : "이 브라우저는 블루투스를 못 써요 — 크롬으로 열어 주세요");
     if (!pick && bt.ch && bt.dev && bt.dev.gatt.connected) return;
     bt.st = "ing"; refresh();
     try {
@@ -4229,6 +4263,7 @@ const LBP = (() => {
     } finally { refresh(); }
   }
   async function btWrite(u8) {
+    if (bt.kind === "usb") { for (let i = 0; i < u8.length; i += 512) { await bt.dev.transferOut(bt.ep, u8.slice(i, i + 512)); await sleep(20); } return; }
     for (let i = 0; i < u8.length; i += 128) {
       const c = u8.slice(i, i + 128);
       if (bt.wr) await bt.ch.writeValue(c);
@@ -4259,7 +4294,12 @@ const LBP = (() => {
     await btLink(false);
     const c = cfg(), m = BTM[c.bm] || BTM.m220, r = await btRaster(j, c, m), dn = Math.max(1, Math.min(8, +c.dens || 6));
     const hdr = new Uint8Array([0x1d, 0x76, 0x30, 0x00, r.wb & 255, r.wb >> 8, r.h & 255, r.h >> 8]);
-    if (m.p === "m110") {
+    if (bt.kind === "usb") { // USB 선은 모든 기종 같은 순서 (포메모 USB)
+      await btWrite(new Uint8Array([0x1b, 0x40])); await sleep(100);
+      await btWrite(new Uint8Array([0x1d, 0x7c, dn, 0x1b, 0x33, 0, 0x1b, 0x4a, 12])); await sleep(50);
+      await btWrite(hdr); await btWrite(r.data); await sleep(100);
+      await btWrite(new Uint8Array([0x1b, 0x4a, 32]));
+    } else if (m.p === "m110") {
       await btWrite(new Uint8Array([0x1b, 0x4e, 0x0d, 5])); await sleep(30);
       await btWrite(new Uint8Array([0x1b, 0x4e, 0x04, Math.round(5 + dn * 1.25)])); await sleep(30);
       await btWrite(new Uint8Array([0x1f, 0x11, 0x0a])); await sleep(30);
@@ -4276,15 +4316,16 @@ const LBP = (() => {
     await sleep(Math.max(1500, r.h * 7)); // 한 장 다 찍고 다음 장 (겹치면 프린터가 헷갈려요)
   }
   const btBox = () => {
-    const c = cfg(), on = bt.st === "on";
-    return `<div class="lp-st ${on ? "on" : "off"}">${on ? `● ${esc(c.btName || "블루투스 라벨기")} 연결됨 — 닉네임을 누르면 바로 찍혀요` : bt.st === "ing" ? "○ 라벨기에 연결하는 중…" : `○ 블루투스 라벨기 연결 안 됨${c.btName ? ` (지난번: ${esc(c.btName)})` : ""} — 「📶 라벨기 연결」을 눌러요`}</div>
-      <div class="lp-bt"><button type="button" class="btn sm ${on ? "" : "primary"} always" data-lpbt="link"><span class="lbl">${on ? "다른 라벨기 고르기" : "📶 라벨기 연결"}</span></button>${!on && bt.dev ? `<button type="button" class="btn sm always" data-lpbt="re"><span class="lbl">다시 연결</span></button>` : ""}
+    const c = cfg(), on = bt.st === "on" && bt.kind === conn();
+    const cn = conn(), seg = canBLE() && canUSB() ? `<div class="lp-way lp-cn"><button type="button" data-lpcn="bt" class="${cn === "bt" ? "on" : ""}"><b>📶 블루투스</b><small>선 없이 (1~2m 안)</small></button><button type="button" data-lpcn="usb" class="${cn === "usb" ? "on" : ""}"><b>🔌 USB 선</b><small>폰·태블릿 C타입에 꽂기</small></button></div>` : "";
+    return `${seg}<div class="lp-st ${on ? "on" : "off"}">${on ? `● ${esc(c.btName || "라벨기")} ${kn()} 연결됨 — 닉네임을 누르면 바로 찍혀요` : bt.st === "ing" ? "○ 라벨기에 연결하는 중…" : `○ ${kn()} 라벨기 연결 안 됨${c.btName ? ` (지난번: ${esc(c.btName)})` : ""} — 「${cn === "usb" ? "🔌" : "📶"} 라벨기 연결」을 눌러요`}</div>
+      <div class="lp-bt"><button type="button" class="btn sm ${on ? "" : "primary"} always" data-lpbt="link"><span class="lbl">${on ? "다른 라벨기 고르기" : `${cn === "usb" ? "🔌" : "📶"} 라벨기 연결`}</span></button>${!on && bt.dev ? `<button type="button" class="btn sm always" data-lpbt="re"><span class="lbl">다시 연결</span></button>` : ""}
       <label>기종 <select class="inp sm" data-lpbm>${Object.entries(BTM).map(([k2, v]) => `<option value="${k2}"${c.bm === k2 ? " selected" : ""}>${esc(v.n)}</option>`).join("")}</select></label>
       <label>진하기 <select class="inp sm" data-lpbd>${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="${n}"${+c.dens === n ? " selected" : ""}>${n}${n === 6 ? " (보통)" : ""}</option>`).join("")}</select></label></div>`;
   };
   const wayBox = (inStation) => {
     const w = way(), dis = canBT() ? "" : " disabled";
-    return `<div class="lp-way"><button type="button" data-lpw="bt" class="${w === "bt" ? "on" : ""}"${dis}><b>📶 블루투스 라벨기</b><small>${inStation ? "이 기기(삼성폰·노트북 크롬)에 블루투스로 — 드라이버 없이" : "이 폰에 바로 연결 (삼성폰·노트북 크롬) — PC 없이"}</small></button><button type="button" data-lpw="send" class="${w === "send" ? "on" : ""}"><b>${inStation ? "🔌 USB 프린터" : "📡 출력 기기로 보내기"}</b><small>${inStation ? "PC에 USB로 꽂고 드라이버 설치 (윈도우 기본 프린터)" : "아이폰·태블릿 — 켜 둔 출력 PC·삼성폰이 찍어요"}</small></button></div>${!canBT() ? `<p class="lp-note">${IOS ? "🍎 <b>아이폰은 애플이 웹 블루투스를 막아 둬서</b> 라벨기에 바로 연결할 수 없어요. 노트북(USB)이나 삼성폰을 「출력 기기」로 켜 두면, 아이폰에서 누른 라벨이 거기서 바로 찍혀요." : "이 브라우저는 블루투스를 못 써요. 삼성폰·PC는 <b>크롬</b>으로 열면 블루투스 라벨기를 바로 쓸 수 있어요."}</p>` : ""}`;
+    return `<div class="lp-way"><button type="button" data-lpw="bt" class="${w === "bt" ? "on" : ""}"${dis}><b>📶 이 기기에 바로 연결</b><small>블루투스 또는 USB 선 — 삼성폰·삼성 태블릿 크롬, PC 없이</small></button><button type="button" data-lpw="send" class="${w === "send" ? "on" : ""}"><b>${inStation ? "🖨 PC 인쇄 (드라이버)" : "📡 출력 기기로 보내기"}</b><small>${inStation ? "윈도우 PC에 드라이버 설치한 프린터로 (인쇄창 방식)" : "아이폰·아이패드 — 켜 둔 삼성폰·태블릿이 대신 찍어요"}</small></button></div>${!canBT() ? `<p class="lp-note">${IOS ? "🍎 <b>아이폰·아이패드는 애플이 웹 블루투스·USB를 막아 둬서</b> 라벨기에 바로 연결할 수 없어요(사파리·크롬 모두). 라벨기를 연결한 <b>삼성폰·삼성 태블릿</b>에서 「이 기기를 출력 PC로」를 켜 두면, 아이폰에서 누른 라벨이 거기서 바로 찍혀요." : "이 브라우저는 블루투스·USB 프린터를 못 써요. 삼성폰·태블릿은 <b>크롬</b>으로 열면 라벨기를 바로 쓸 수 있어요."}</p>` : ""}`;
   };
   const refresh = () => { paint(); const r = $("#lpRoot"); if (r && station) { r.__h = ""; paintStation(); } const m = document.querySelector("#modalRoot .lp-live-box"); if (m) m.innerHTML = panelTop(); };
 
@@ -4346,7 +4387,7 @@ const LBP = (() => {
   }
   function btFail(e) {
     const n = jq.length;
-    toast(`📶 ${(e && e.message) || "블루투스 라벨기 오류"}${n ? ` (기다리는 라벨 ${n}장)` : ""}`, "warn", 9000, { label: bt.dev ? "다시 연결" : "라벨기 연결", fn: () => btLink(!bt.dev).then(() => pump()).catch((x) => toast((x && x.message) || "연결하지 못했어요", "warn", 6000)) });
+    toast(`${bt.kind === "usb" ? "🔌" : "📶"} ${(e && e.message) || "라벨기 오류"}${n ? ` (기다리는 라벨 ${n}장)` : ""}`, "warn", 9000, { label: bt.dev ? "다시 연결" : "라벨기 연결", fn: () => btLink(!bt.dev).then(() => pump()).catch((x) => toast((x && x.message) || "연결하지 못했어요", "warn", 6000)) });
   }
   // 라벨: [가게 이름 띠] · 주문번호·시간 · 고객님 닉네임 · 첫 주문/N번째/VIP · [주문 내용 큰 칸] · (단골 이름·전화·주소) · 감사 인사 · 날짜·입금·금액
   function labelHTML(j, c) {
@@ -4400,7 +4441,7 @@ var bx=q(".bx");if(bx)bx.style.flexGrow="1";var b=document.querySelector(".bx.on
   // ── 화면: 상단 🖨 라벨 버튼 · 주문 줄 🖨 ──
   function paint() {
     document.body.classList.toggle("lp-on", !!key() || way() === "bt");
-    const b = $("#bLbl"); if (b) { const on = station || (live && stations > 0) || (way() === "bt" && bt.st === "on"); b.classList.toggle("lp-live", on); b.title = way() === "bt" ? (bt.st === "on" ? "블루투스 라벨기 연결됨" : "블루투스 라벨기 연결 안 됨 — 눌러서 연결") : !key() ? "라벨기 연결 — 처음이면 눌러서 출력 PC를 정해요" : on ? `라벨 출력 PC 연결됨${stations > 1 ? ` (${stations}대)` : ""}` : "라벨 출력 PC가 꺼져 있어요"; }
+    const b = $("#bLbl"); if (b) { const on = station || (live && stations > 0) || (way() === "bt" && bt.st === "on"); b.classList.toggle("lp-live", on); b.title = way() === "bt" ? (bt.st === "on" ? `${kn()} 라벨기 연결됨` : `${kn()} 라벨기 연결 안 됨 — 눌러서 연결`) : !key() ? "라벨기 연결 — 처음이면 눌러서 출력 PC를 정해요" : on ? `라벨 출력 PC 연결됨${stations > 1 ? ` (${stations}대)` : ""}` : "라벨 출력 PC가 꺼져 있어요"; }
     paintStation(); if (window.CMT && CMT.lights) CMT.lights();
   }
   async function makeStation() {
@@ -4410,7 +4451,7 @@ var bx=q(".bx");if(bx)bx.style.flexGrow="1";var b=document.querySelector(".bx.on
   }
   // 🖨 라벨 창 맨 위: 이 기기 출력 방식(블루투스 / 출력 기기로 보내기) + 연결 상태
   function panelTop() {
-    const st = !key() ? `<div class="lp-st off">아직 출력 PC가 없어요. <b>프린터가 꽂힌 PC</b>(또는 블루투스 라벨기를 연결한 삼성폰)에서 이 창을 열고 「이 기기를 출력 PC로」를 눌러 주세요.</div>` : station || (live && stations) ? `<div class="lp-st on">● 출력 PC 연결됨${stations > 1 ? ` (${stations}대)` : ""} — 닉네임을 누르면 바로 찍혀요</div>` : `<div class="lp-st off">○ 출력 PC가 꺼져 있어요 — 프린터 PC(출력 기기)에서 라벨 출력 화면을 켜 주세요</div>`;
+    const st = !key() ? `<div class="lp-st off">아직 출력 PC가 없어요. <b>프린터가 꽂힌 PC</b>(또는 라벨기를 연결한 삼성폰·태블릿)에서 이 창을 열고 「이 기기를 출력 PC로」를 눌러 주세요.</div>` : station || (live && stations) ? `<div class="lp-st on">● 출력 PC 연결됨${stations > 1 ? ` (${stations}대)` : ""} — 닉네임을 누르면 바로 찍혀요</div>` : `<div class="lp-st off">○ 출력 PC가 꺼져 있어요 — 프린터 PC(출력 기기)에서 라벨 출력 화면을 켜 주세요</div>`;
     return wayBox(false) + (way() === "bt" ? btBox() : st);
   }
   async function openPanel() {
@@ -4431,7 +4472,7 @@ var bx=q(".bx");if(bx)bx.style.flexGrow="1";var b=document.querySelector(".bx.on
   const SHORTCUT = () => `"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --kiosk-printing --user-data-dir="C:\\ohye-printer" --app=${location.origin}${location.pathname}${location.search}#printer`;
   function help() {
     modal({ title: "🖨 라벨기 연결 사용법", okText: "확인", cancelText: "", bodyHTML: `<div class="lp-help">
-      <p><b>📶 블루투스 라벨기 (삼성폰·노트북 크롬)</b><br>이 창 대신 🖨 라벨 → 「📶 블루투스 라벨기」 → 라벨기 이름(예: M220) 고르기 → 끝. PC·드라이버가 필요 없어요. 아이폰은 애플이 막아 둬서 안 되니, 아래처럼 출력 PC(또는 블루투스 삼성폰)를 켜 두고 보내요.</p>
+      <p><b>📶 폰·태블릿에 바로 (삼성폰·삼성 태블릿 크롬)</b><br>🖨 라벨 → 「📶 이 기기에 바로 연결」 → 블루투스 또는 USB 선 → 라벨기(예: M220) 고르기 → 끝. PC·드라이버가 필요 없어요. 아이폰·아이패드는 애플이 막아 둬서, 라벨기를 연결한 삼성폰·태블릿을 출력 기기로 켜 두고 보내요. 아래 1~4는 윈도우 PC 드라이버 방식이에요.</p>
       <p><b>1. 프린터 PC 준비 (처음 한 번)</b><br>라벨 프린터를 PC에 USB로 꽂고, 프린터 회사 드라이버를 설치한 뒤 <b>윈도우 「기본 프린터」</b>로 정해요. 「인쇄 기본 설정」에서 용지 크기를 라벨 크기(예: 40×30mm)로 맞추고, 라벨지를 끼운 뒤 프린터의 <b>용지 맞춤</b> 버튼을 한 번 눌러요.</p>
       <p><b>2. 출력 PC 켜기</b><br>그 PC에서 오더혜에 로그인 → 상단 <b>🖨 라벨</b> → <b>「이 PC를 출력 PC로」</b>. 라벨 출력 화면이 뜨면 크기를 맞추고 <b>테스트 출력</b>을 눌러 봐요.</p>
       <p><b>3. 인쇄창 없이 바로 찍기 (꼭 해 두세요)</b><br>아래 「복사」 → 바탕화면 빈 곳 오른쪽 클릭 → 새로 만들기 → <b>바로 가기</b> → 붙여넣기 → 이름 「오더혜 라벨」. 방송 날엔 <b>이 바로가기로만</b> 열면 인쇄창 없이 바로 찍혀요. 처음 한 번은 그 창에서 다시 로그인해요.</p>
@@ -4454,8 +4495,8 @@ var bx=q(".bx");if(bx)bx.style.flexGrow="1";var b=document.querySelector(".bx.on
   }
   function paintStation() {
     const r = $("#lpRoot"); if (!r || !station) return; const c = cfg(); const ok = live;
-    const html = `<div class="lp-bar"><b><i class="ic ic-print"></i>라벨 출력 ${way() === "bt" ? "기기" : "PC"}</b><span class="lp-dot ${ok ? "on" : ""}">${ok ? "● 연결됨 — 주문이 오면 바로 찍어요" : "○ 연결 중…"}</span>${way() === "bt" ? `<span class="lp-dot ${bt.st === "on" ? "on" : ""}">${bt.st === "on" ? "📶 라벨기●" : "📶 라벨기 꺼짐"}</span>` : ""}<span style="flex:1"></span><button class="btn sm" data-lps="help">사용법</button><button class="btn sm" data-lps="close"><i class="ic ic-back"></i>주문 화면</button></div>
-      <div class="lp-body"><section class="lp-card"><h4>프린터 연결</h4>${wayBox(true)}${way() === "bt" ? btBox() + `<p class="lp-note">이 화면을 켜 두면 다른 폰·PC(아이폰 포함)에서 누른 라벨도 이 기기 블루투스 라벨기로 찍혀요. 화면이 꺼지지 않게 해 둘게요.</p>` : `<p class="lp-note">윈도우 「기본 프린터」로 찍어요. 처음이면 위 「사용법」을 봐 주세요.</p>`}</section>
+    const html = `<div class="lp-bar"><b><i class="ic ic-print"></i>라벨 출력 ${way() === "bt" ? "기기" : "PC"}</b><span class="lp-dot ${ok ? "on" : ""}">${ok ? "● 연결됨 — 주문이 오면 바로 찍어요" : "○ 연결 중…"}</span>${way() === "bt" ? `<span class="lp-dot ${bt.st === "on" ? "on" : ""}">${bt.st === "on" ? "라벨기●" : "라벨기 꺼짐"}</span>` : ""}<span style="flex:1"></span><button class="btn sm" data-lps="help">사용법</button><button class="btn sm" data-lps="close"><i class="ic ic-back"></i>주문 화면</button></div>
+      <div class="lp-body"><section class="lp-card"><h4>프린터 연결</h4>${wayBox(true)}${way() === "bt" ? btBox() + `<p class="lp-note">이 화면을 켜 두면 다른 폰(아이폰 포함)에서 누른 라벨도 이 기기에 연결한 라벨기로 찍혀요. 화면이 꺼지지 않게 해 둘게요.</p>` : `<p class="lp-note">윈도우 「기본 프린터」로 찍어요. 처음이면 위 「사용법」을 봐 주세요.</p>`}</section>
       <section class="lp-card"><h4>라벨 크기</h4>
         <div class="lp-sz">${[[40, 20], [40, 30], [50, 30], [50, 40], [58, 40], [60, 40], [60, 60], [70, 50], [80, 40], [80, 60], [80, 80], [100, 50], [100, 70], [100, 100], [100, 150]].map(([w, h]) => `<button type="button" class="btn sm ${+c.w === w && +c.h === h ? "primary" : ""}" data-lpsz="${w}x${h}">${w}×${h}</button>`).join("")}</div>
         <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><label>가로 <input class="inp sm" type="number" min="20" max="120" data-lpc="w" value="${c.w}" style="width:70px">mm</label><label>세로 <input class="inp sm" type="number" min="15" max="150" data-lpc="h" value="${c.h}" style="width:70px">mm</label><label>글자 <input class="inp sm" type="number" min="60" max="160" step="10" data-lpc="fs" value="${c.fs}" style="width:70px">%</label></div>
@@ -4471,9 +4512,10 @@ var bx=q(".bx");if(bx)bx.style.flexGrow="1";var b=document.querySelector(".bx.on
   const sample = () => ({ id: rid(), kind: "cust", name: "단골고객님", date: toShort(new Date()), items: [{ p: "꽈배기 니트", s: "아이보리", q: 2, a: 58000 }], total: 58000, paid: true, tier: { n: 3, vip: false, vvip: false }, tag: "3번째 주문", no: 17, at: Date.now() });
   // 출력 방식·블루투스 연결 (🖨 라벨 창과 출력 화면 둘 다)
   document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest("[data-lpw],[data-lpbt]"); if (!b || b.disabled) return;
-    if (b.dataset.lpw) { setCfg({ out: b.dataset.lpw === "bt" ? "bt" : "" }); if (b.dataset.lpw === "bt") wakeLock(); refresh(); if (b.dataset.lpw === "bt" && bt.st !== "on") btLink(!bt.dev).then(() => toast("📶 블루투스 라벨기 연결됨")).catch((x) => toast((x && x.message) || "연결하지 못했어요", "warn", 6000)); return; }
-    btLink(b.dataset.lpbt === "link").then(() => { toast("📶 블루투스 라벨기 연결됨"); if (jq.length) pump(); }).catch((x) => toast((x && x.message) || "연결하지 못했어요", "warn", 6000));
+    const b = e.target.closest && e.target.closest("[data-lpw],[data-lpbt],[data-lpcn]"); if (!b || b.disabled) return;
+    if (b.dataset.lpcn) { setCfg({ conn: b.dataset.lpcn }); btReset(); refresh(); btLink(true).then(() => toast(`${kn()} 라벨기 연결됨`)).catch((x) => toast((x && x.message) || "연결하지 못했어요", "warn", 6000)); return; }
+    if (b.dataset.lpw) { setCfg({ out: b.dataset.lpw === "bt" ? "bt" : "" }); if (b.dataset.lpw === "bt") wakeLock(); refresh(); if (b.dataset.lpw === "bt" && bt.st !== "on") btLink(!bt.dev).then(() => toast(`${kn()} 라벨기 연결됨`)).catch((x) => toast((x && x.message) || "연결하지 못했어요", "warn", 6000)); return; }
+    btLink(b.dataset.lpbt === "link").then(() => { toast(`${kn()} 라벨기 연결됨`); if (jq.length) pump(); }).catch((x) => toast((x && x.message) || "연결하지 못했어요", "warn", 6000));
   });
   document.addEventListener("change", (e) => {
     const t = e.target; if (!t.matches || !t.matches("[data-lpbm],[data-lpbd]")) return;
@@ -4506,7 +4548,7 @@ var bx=q(".bx");if(bx)bx.style.flexGrow="1";var b=document.querySelector(".bx.on
     if (isStationHash()) makeStation(); else connect();
     window.addEventListener("hashchange", () => { if (isStationHash() && !station) makeStation(); });
   }
-  return { init, paint: () => { if (ch || key()) connect(); paint(); }, state: () => ({ key: !!key() || way() === "bt", on: station || (live && stations > 0) || (way() === "bt" && bt.st === "on"), n: stations, bt: way() === "bt" }), _bt: { raster: (j, c, m) => btRaster(j, { ...cfg(), ...c }, BTM[m] || BTM.m220), print: (j) => btPrintJob(j), bt, BTM }, tagOf, send, custJob, orderJob, auto: () => cfg().auto, order: (o) => send(orderJob(o)), cust: (n, d) => send(custJob(n, d)), labelHTML };
+  return { init, paint: () => { if (ch || key()) connect(); paint(); }, state: () => ({ key: !!key() || way() === "bt", on: station || (live && stations > 0) || (way() === "bt" && bt.st === "on"), n: stations, bt: way() === "bt" }), _bt: { raster: (j, c, m) => btRaster(j, { ...cfg(), ...c }, BTM[m] || BTM.m220), print: (j) => btPrintJob(j), bt, BTM, reset: btReset }, tagOf, send, custJob, orderJob, auto: () => cfg().auto, order: (o) => send(orderJob(o)), cust: (n, d) => send(custJob(n, d)), labelHTML };
 })();
 window.LBP = LBP;
 

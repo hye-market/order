@@ -4198,14 +4198,17 @@ const LBP = (() => {
   const canBT = () => canBLE() || canUSB();
   const conn = () => { const c = cfg().conn === "usb" ? "usb" : "bt"; return c === "usb" ? (canUSB() ? "usb" : "bt") : canBLE() ? "bt" : "usb"; };
   const way = () => (cfg().out === "bt" && canBT() ? "bt" : "send");
-  const BTM = { m220: { n: "Phomemo M220", wb: 72, al: "r" }, m221: { n: "Phomemo M221", wb: 72, al: "c" }, m260: { n: "Phomemo M260", wb: 72, al: "c" }, m200: { n: "Phomemo M200·M250", wb: 76, al: "c" }, m110: { n: "Phomemo M110·M120", wb: 48, al: "c", p: "m110" }, e80: { n: "다른 80mm 감열 (ESC/POS)", wb: 72, al: "l" }, e58: { n: "다른 58mm 감열 (ESC/POS)", wb: 48, al: "l" } };
+  const BTM = { m220: { n: "Phomemo M220", wb: 72, al: "r" }, m221: { n: "Phomemo M221", wb: 72, al: "c" }, m260: { n: "Phomemo M260", wb: 72, al: "c" }, m200: { n: "Phomemo M200·M250", wb: 76, al: "c" }, m110: { n: "Phomemo M110·M120", wb: 48, al: "c", p: "m110" }, nb: { n: "님봇 B1·B21·B1 Pro (블루투스)", wb: 48, al: "c", nb: true }, e80: { n: "다른 80mm 감열 (ESC/POS)", wb: 72, al: "l" }, e58: { n: "다른 58mm 감열 (ESC/POS)", wb: 48, al: "l" } };
   const SVC = [0xff00, 0xffe0, 0xae30, 0x18f0, "49535343-fe7d-4ae5-8fa9-9fafd205e455", "e7810a71-73ae-499d-8c15-faa9aef0c3f2"];
-  const guessM = (nm) => { nm = String(nm || "").toUpperCase(); return /M221/.test(nm) ? "m221" : /M220/.test(nm) ? "m220" : /M260/.test(nm) ? "m260" : /M200|M250/.test(nm) ? "m200" : /M110|M120/.test(nm) ? "m110" : ""; };
-  const bt = { dev: null, ch: null, wr: false, st: "off", kind: "bt", ep: 0 };
+  const guessM = (nm) => { nm = String(nm || "").toUpperCase(); return /M221/.test(nm) ? "m221" : /M220/.test(nm) ? "m220" : /M260/.test(nm) ? "m260" : /M200|M250/.test(nm) ? "m200" : /M110|M120/.test(nm) ? "m110" : /^(B1|B21|B18|B3S|B203|D11|D110|D101)/.test(nm) ? "nb" : ""; };
+  // 님봇: 공개 도구 niimbluelib(MIT, github.com/MultiMote/niimbluelib) — 처음 쓸 때만 받아요
+  let nbP = null;
+  const loadNB = () => nbP || (nbP = new Promise((res, rej) => { if (window.niimbluelib) return res(window.niimbluelib); const sc = document.createElement("script"); sc.src = "niimbluelib.min.js?v=0.50.0"; sc.onload = () => (window.niimbluelib ? res(window.niimbluelib) : rej(new Error("님봇 도구를 불러오지 못했어요"))); sc.onerror = () => { nbP = null; rej(new Error("님봇 도구를 불러오지 못했어요 — 인터넷을 확인해 주세요")); }; document.head.appendChild(sc); }));
+  const bt = { dev: null, ch: null, wr: false, st: "off", kind: "bt", ep: 0, nb: null };
   const kn = () => (bt.kind === "usb" ? "USB" : "블루투스");
-  function btReset() { const d = bt.dev; Object.assign(bt, { dev: null, ch: null, wr: false, st: "off", ep: 0, kind: conn() }); try { if (d && d.gatt) d.gatt.disconnect(); else if (d && d.close) d.close().catch(() => {}); } catch (e) {} }
+  function btReset() { const d = bt.dev; const nc = bt.nb; Object.assign(bt, { dev: null, ch: null, wr: false, st: "off", ep: 0, kind: conn(), nb: null }); try { if (nc) nc.disconnect().catch(() => {}); else if (d && d.gatt) d.gatt.disconnect(); else if (d && d.close) d.close().catch(() => {}); } catch (e) {} }
   if (canUSB()) navigator.usb.addEventListener("disconnect", (e) => { if (e.device === bt.dev) { bt.ep = 0; bt.st = "off"; refresh(); } });
-  const btLink = (pick) => { if (bt.kind !== conn()) btReset(); return bt.kind === "usb" ? usbLink(pick) : bleLink(pick); };
+  const btLink = (pick) => { if (bt.kind !== conn()) btReset(); if (conn() === "usb" && (BTM[cfg().bm] || {}).nb) return Promise.reject(new Error("님봇은 블루투스로 연결해 주세요 (USB 선은 포메모만)")); return bt.kind === "usb" ? usbLink(pick) : bleLink(pick); };
   // USB 선 (WebUSB): 포메모는 STM 칩(0x0483), 그 밖엔 프린터 종류(7) 기기
   async function usbLink(pick) {
     if (!canUSB()) throw new Error(IOS ? "아이폰·아이패드는 웹에서 USB 프린터를 쓸 수 없어요 — 「출력 기기로 보내기」를 써 주세요" : "이 브라우저는 USB 프린터를 못 써요 — 크롬으로 열어 주세요");
@@ -4235,7 +4238,7 @@ const LBP = (() => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function bleLink(pick) {
     if (!canBLE()) throw new Error(IOS ? "아이폰은 웹에서 블루투스를 쓸 수 없어요 — 「출력 기기로 보내기」를 써 주세요" : "이 브라우저는 블루투스를 못 써요 — 크롬으로 열어 주세요");
-    if (!pick && bt.ch && bt.dev && bt.dev.gatt.connected) return;
+    if (!pick && bt.ch && bt.dev && (bt.nb ? bt.nb.isConnected() : bt.dev.gatt.connected)) return;
     bt.st = "ing"; refresh();
     try {
       if (!bt.dev && !pick && navigator.bluetooth.getDevices) { try { const id = cfg().btId; bt.dev = (await navigator.bluetooth.getDevices()).find((d) => d.id === id) || null; } catch (e) {} }
@@ -4246,7 +4249,14 @@ const LBP = (() => {
         bt.dev = d; bt.ch = null; const g = guessM(d.name); setCfg({ btId: d.id, btName: d.name || "", ...(g ? { bm: g } : {}) });
       }
       const d = bt.dev;
-      if (!d.__lbp) { d.__lbp = 1; d.addEventListener("gattserverdisconnected", () => { if (bt.dev === d) { bt.ch = null; bt.st = "off"; refresh(); } }); }
+      if ((BTM[cfg().bm] || {}).nb || guessM(d.name) === "nb") { // 님봇 = 전용 순서(niimbluelib)
+        if (guessM(d.name) === "nb" && cfg().bm !== "nb") setCfg({ bm: "nb" });
+        const L = await loadNB(); if (bt.nb) { try { await bt.nb.disconnect(); } catch (e) {} }
+        const cl = new L.NiimbotBluetoothClient(); cl.on("disconnect", () => { if (bt.nb === cl) { bt.ch = null; bt.st = "off"; refresh(); } });
+        await cl.connect({ authorizedDevice: d }); bt.nb = cl; bt.ch = "nb"; bt.st = "on"; return;
+      }
+      bt.nb = null;
+      if (!d.__lbp) { d.__lbp = 1; d.addEventListener("gattserverdisconnected", () => { if (bt.dev === d && !bt.nb) { bt.ch = null; bt.st = "off"; refresh(); } }); }
       const srv = await d.gatt.connect(); let ch = null;
       for (const u of SVC) {
         let sv; try { sv = await srv.getPrimaryService(u); } catch (e) { continue; }
@@ -4271,7 +4281,7 @@ const LBP = (() => {
     }
   }
   // 라벨 화면(HTML) → 그림 → 흑백 점. 라벨 폭이 프린터보다 넓으면 폭에 맞춰 줄여요.
-  async function btRaster(j, c, m) {
+  async function btRaster(j, c, m, dpm) {
     const W = +c.w || 40, H = +c.h || 30, f = document.createElement("iframe");
     f.setAttribute("aria-hidden", "true"); f.style.cssText = `position:fixed;left:-9999px;top:0;width:${W}mm;height:${H}mm;border:0;opacity:0;pointer-events:none`;
     document.body.appendChild(f);
@@ -4279,19 +4289,20 @@ const LBP = (() => {
       const d = f.contentDocument; d.open(); d.write(labelHTML(j, c)); d.close();
       if (d.fonts && d.fonts.ready) await d.fonts.ready; await sleep(60);
       const root = d.documentElement.cloneNode(true); root.querySelectorAll("script").forEach((x) => x.remove());
-      const pw = (W * 96) / 25.4, ph = (H * 96) / 25.4, k = Math.min(8, (m.wb * 8) / W), dw = Math.round(W * k), dh = Math.round(H * k);
+      const pw = (W * 96) / 25.4, ph = (H * 96) / 25.4, k = Math.min(dpm || 8, (m.wb * (dpm || 8)) / W), dw = Math.round(W * k), dh = Math.round(H * k);
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${dw}" height="${dh}" viewBox="0 0 ${pw} ${ph}"><foreignObject x="0" y="0" width="${pw}" height="${ph}">${new XMLSerializer().serializeToString(root)}</foreignObject></svg>`;
       const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); await img.decode();
       const cv = document.createElement("canvas"); cv.width = dw; cv.height = dh; const g = cv.getContext("2d");
       g.fillStyle = "#fff"; g.fillRect(0, 0, dw, dh); g.drawImage(img, 0, 0, dw, dh);
       const px = g.getImageData(0, 0, dw, dh).data, rb = Math.ceil(dw / 8), wb = m.wb, off = m.al === "r" ? wb - rb : m.al === "c" ? Math.floor((wb - rb) / 2) : 0, out = new Uint8Array(wb * dh);
       for (let y = 0; y < dh; y++) for (let x = 0; x < dw; x++) { const i = (y * dw + x) * 4; if (px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114 < 150) out[y * wb + off + (x >> 3)] |= 0x80 >> (x & 7); }
-      return { data: out, wb, h: dh, cv };
+      return { data: out, wb, h: dh, cv, px };
     } finally { f.remove(); }
   }
   // 포메모 M 시리즈 = ESC/POS 래스터(GS v 0), M110·M120 = 전용 머리말(속도·진하기·라벨 간격)
   async function btPrintJob(j) {
     await btLink(false);
+    if (bt.nb) return nbPrintJob(j);
     const c = cfg(), m = BTM[c.bm] || BTM.m220, r = await btRaster(j, c, m), dn = Math.max(1, Math.min(8, +c.dens || 6));
     const hdr = new Uint8Array([0x1d, 0x76, 0x30, 0x00, r.wb & 255, r.wb >> 8, r.h & 255, r.h >> 8]);
     if (bt.kind === "usb") { // USB 선은 모든 기종 같은 순서 (포메모 USB)
@@ -4314,6 +4325,15 @@ const LBP = (() => {
     }
     if (!station) toast(`🖨 ${j.name}님 라벨 출력`);
     await sleep(Math.max(1500, r.h * 7)); // 한 장 다 찍고 다음 장 (겹치면 프린터가 헷갈려요)
+  }
+  async function nbPrintJob(j) {
+    const L = await loadNB(), cl = bt.nb, c = cfg(), meta = (cl.getModelMetadata && cl.getModelMetadata()) || { dpi: 203, printDirection: "top", densityMin: 1, densityMax: 5 };
+    const r = await btRaster(j, c, BTM.nb, (meta.dpi || 203) / 25.4), dn = Math.max(1, Math.min(8, +c.dens || 6));
+    const lo = meta.densityMin || 1, hi = meta.densityMax || 5, density = Math.round(lo + ((dn - 1) / 7) * (hi - lo));
+    const enc = L.ImageEncoder.encodeCanvas(r.cv, L.PageColorType.SingleColor, meta.printDirection || "top");
+    const task = cl.protocol.newPrintTask(cl.getPrintTaskType() || "B1", { totalPages: 1, statusPollIntervalMs: 100, statusTimeoutMs: 8000, density });
+    try { await task.printInit(); await task.printPage(enc, 1); if (!station) toast(`🖨 ${j.name}님 라벨 출력`); await task.waitForPageFinished(); await task.waitForFinished(); }
+    finally { try { await task.printEnd(); } catch (e) {} }
   }
   const btBox = () => {
     const c = cfg(), on = bt.st === "on" && bt.kind === conn();

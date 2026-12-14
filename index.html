@@ -706,7 +706,7 @@ table thead th{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacin
 .ai-hero .ai-hi{font-size:18px;font-weight:800}
 .ai-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){.ai-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ai-tiles .sub,.ai-li,.ai-todo{font-variant-numeric:tabular-nums}
-.up{color:var(--success,#1f9d6b);font-weight:700}.dn{color:var(--danger,#d63031);font-weight:700}
+.pf-warn{color:#e17000;font-weight:700}.up{color:var(--success,#1f9d6b);font-weight:700}.dn{color:var(--danger,#d63031);font-weight:700}
 .ai-todo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;flex-wrap:wrap}
 .ai-ins{margin:4px 0 0;padding-left:18px;display:grid;gap:6px;font-size:13.5px;line-height:1.5}
 .ai-2{display:grid;gap:12px}@media(min-width:900px){.ai-2{grid-template-columns:1fr 1fr;align-items:start}}
@@ -2954,7 +2954,7 @@ function openParcelHelp() {
     onMount: (r) => { r.querySelector(".modal").style.maxWidth = "560px"; } });
 }
 const HELP = [
-  { id: "news", tab: "🆕 업데이트", steps: [["12월 14일 · 화면이 깔끔해졌어요 + 🧭 주문 현황판", "밝은 화면이 기본이 되고, 컴퓨터에서는 위쪽 버튼들이 왼쪽 남색 메뉴로 옮겨졌어요(버튼은 그대로). 맨 위에 「오늘의 집계」·「이번 달」 숫자와 「주문 현황」 판이 생겼어요: ① 입금 확인(미입금·입금 완료·카드) → ② 출고 준비(출고 대기) → ③ 출고 방법(택배·위탁·바로출고·보관) 고객 수가 한눈에 보이고, 칸을 누르면 주문 리스트가 그 고객만 보여요(한 번 더 누르면 전체). 고객 줄 버튼들도 테두리를 없애 조용해졌어요. 어두운 화면이 좋으면 메뉴 「화면」(🌙)을 누르면 돼요."], ["12월 15일 · 🧠 고객 맞춤 문구 · 🌙 저녁 마감 알림", "「🧠 맞춤」을 누르면 진짜 AI가 그 고객의 자주 산 상품·사이즈·태그를 보고 안부·감사 문구를 써 줘요(고객관리·비서·고객 카드). 매일 밤 10시 51분에는 「🌙 오더혜 마감」 알림(오늘 매출·미입금·송장 대기·1등 상품)이 휴대폰으로 와요."], ["12월 15일 · 🧠 진짜 AI 연결 · ☀️ 아침 브리핑 알림", "🤖 비서의 「⚙ AI 연결」에서 Anthropic API 키를 넣으면 「💬 물어보기」에서 Claude가 가게 데이터를 보고 답하고 전략을 제안해요(한 달 한도 설정, 넘으면 자동 멈춤). 매일 아침 8시 51분에는 휴대폰으로 「☀️ 오더혜 브리핑」(어제 매출·이번 달 대비·미입금·보관·연락할 단골·오늘의 한마디)이 와요."], ["12월 15일 · 👥 고객관리 · 🤖 AI 경영비서", "위쪽에 「👥 고객」과 「🤖 비서」 버튼이 생겼어요. 고객관리는 지난 주문까지 모두 더한 고객 목록이에요 — 👑VVIP·💎VIP·🟢단골·🌱신규·⚪일반 등급과 💤휴면·⏰다시 올 때를 자동으로 나누고, 메모의 #태그로 모아 보고, 다시 연락할 고객에게 보낼 문구를 복사해요. 고객 이름을 누르면 「고객 카드」에 전체 주문 기록·자주 산 상품·사이즈가 보여요. AI 경영비서는 오늘의 브리핑(오늘·어제·이번 주·이번 달 매출과 할 일), 상품·라방 추천(TOP 10·뜨는 상품·단골템·식은 상품·잘 되는 요일과 시간), 고객 챙기기, 「💬 물어보기」(예: 지난달 밴드 매출 얼마야?)를 해요. 지금은 주문 기록을 자동 분석하는 방식이라 요금이 없어요."], ["12월 11일 · 고객 정산서 카톡 문구는 그날 주문만", "당일 주문 화면에서 「고객 정산서」로 고객을 골라 「카톡용 복사」를 누르면 이제 그날 주문만 담겨요(예전엔 그 달 주문이 모두 나왔어요). 엑셀·달러 정산서도 같아요. 제목 옆에 「📅 날짜 주문만」이 보여요. 여러 날 주문을 한꺼번에 보내려면 「전체 날짜」를 켜고 복사하면 돼요."], ["12월 9일 · 업데이트 소식 24시간 표시", "업데이트가 나오면 24시간 동안 앱을 열 때마다 아래쪽에 「🆕 업데이트」 알림이 뜨고, 위쪽 「사용법」 버튼에 빨간 NEW 표시가 붙어요. 사용법 창도 이 「🆕 업데이트」 탭이 먼저 열려요. ✕를 누르면 이번에만 닫혀요. 24시간이 지나면 알림은 사라지고 이 탭에 기록으로 남아요."], ["12월 9일 · 틱톡 최근 아이디 지우기", "💬 댓글 화면의 틱톡 「최근 아이디」 옆 ✕로 필요 없는 아이디를 지울 수 있어요. 틱톡 주소를 붙여 넣어도 @아이디로 깔끔하게 정리돼서 같은 아이디가 겹치지 않아요."], ["12월 9일 · 🛍 쇼핑몰 주소·QR", "위쪽 🛍 쇼핑몰에서 미니몰(라이브 주문 페이지) 주소와 방송 주소를 QR과 함께 보고, 복사·QR 저장·QR 인쇄를 할 수 있어요. 미니몰 주문은 「오더혜로 가져오기」 한 번이면 주문과 고객 연락처·주소가 들어와요. 미니몰 서버의 손님 주소는 48시간 뒤 자동으로 지워져요."], ["12월 9일 · 틱톡 댓글 | 유튜브 댓글 나눠 보기", "둘 다 연결하면 댓글이 틱톡 칸과 유튜브 칸으로 나뉘어 따로 쌓여요. 목록 위 버튼으로 틱톡만 · 유튜브만 · 섞어 보기도 돼요."], ["12월 9일 · 틱톡·유튜브 동시 라방 댓글", "💬 댓글 화면에 틱톡 칸과 유튜브 칸이 따로 생겼어요. 둘 다 「연결」하면 두 곳 댓글이 한 목록에 섞여 올라오고, 줄마다 틱톡/유튜브 표시가 붙어요. 라벨에도 작게 찍혀요."], ["12월 9일 · 로그인이 빨라졌어요", "로그인하거나 앱을 다시 열면 주문 화면이 더 빨리 떠요. 가게 확인과 주문·고객 불러오기를 한꺼번에 하고, 주문이 많아도 나눠서 동시에 받아요. 폰 신호가 약할 때 「서버 연결 도구를 불러오지 못했어요」가 뜨던 것도 막았어요. 화면·데이터는 그대로예요."], ["12월 9일 · 엑셀 도구는 화면이 뜬 뒤에", "엑셀 도구는 주문 화면이 뜬 다음에 받아요(그만큼 로그인이 빨라요). 앱을 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."], ["12월 9일 · 새 버전 확인이 가벼워졌어요", "새 버전이 나왔는지 볼 때 파일 앞부분만 확인해요. 라방 중 카톡에 다녀올 때마다 쓰던 데이터(약 0.5MB)가 거의 없어졌어요. 새 버전이 나오면 아래쪽에 「새로고침」 알림이 떠요."], ["12월 9일 · 라방 댓글 바로 연결", "댓글 기능을 쓰는 가게는 앱을 열 때 댓글 서버를 미리 깨워 둬요. 「연결」을 누르면 바로 붙어요(예전엔 처음에 30초쯤 걸릴 수 있었어요)."], ["12월 9일 · 입금 차액 고객 칸", "「₩ 입금 차액 고객」 칸이 비어 있어도 다른 칸처럼 「데이터 없음」으로 보여요."], ["12월 9일 · 폰·태블릿 입력칸 확대 막기", "아이폰·아이패드에서 이름·상품·가격 칸을 눌러도 화면이 저절로 커지지 않아요. 두 손가락으로 크게 보기는 그대로 돼요."]] },   /*ohye-news*/
+  { id: "news", tab: "🆕 업데이트", steps: [["12월 15일 · 🤖 AI 비서 「💰 수익·재고」 분석", "🤖 비서에 「💰 수익·재고」 탭이 생겼어요. 원가·카드 수수료·택배·포장비까지 뺀 <b>실제 순이익</b>과 마진, 🏆 많이 남긴 효자 상품, 🔻 팔수록 손해인 상품, 🧊 줄일 상품(정리 최저가), 💲 가격 조정 제안(목표 마진에 맞춘 판매가 · 잘 팔리는 상품 소폭 인상), 📦 재고 부족·품절(지금 수량을 한 번 넣으면 주문만큼 자동으로 줄어요)을 보여 주고, 맨 위 「🎯 비서 결론」에서 무엇을 더 팔고 · 얼마에 팔고 · 무엇을 줄일지 한눈에 알려 줘요. 브리핑 「오늘 할 일」에도 재고 부족·손실 상품이 뜨고, 「💬 물어보기」에서 「손실 상품 있어?」「가격 올릴 상품은?」「재고 부족한 거?」처럼 물어봐도 돼요."], ["12월 14일 · 화면이 깔끔해졌어요 + 🧭 주문 현황판", "밝은 화면이 기본이 되고, 컴퓨터에서는 위쪽 버튼들이 왼쪽 남색 메뉴로 옮겨졌어요(버튼은 그대로). 맨 위에 「오늘의 집계」·「이번 달」 숫자와 「주문 현황」 판이 생겼어요: ① 입금 확인(미입금·입금 완료·카드) → ② 출고 준비(출고 대기) → ③ 출고 방법(택배·위탁·바로출고·보관) 고객 수가 한눈에 보이고, 칸을 누르면 주문 리스트가 그 고객만 보여요(한 번 더 누르면 전체). 고객 줄 버튼들도 테두리를 없애 조용해졌어요. 어두운 화면이 좋으면 메뉴 「화면」(🌙)을 누르면 돼요."], ["12월 15일 · 🧠 고객 맞춤 문구 · 🌙 저녁 마감 알림", "「🧠 맞춤」을 누르면 진짜 AI가 그 고객의 자주 산 상품·사이즈·태그를 보고 안부·감사 문구를 써 줘요(고객관리·비서·고객 카드). 매일 밤 10시 51분에는 「🌙 오더혜 마감」 알림(오늘 매출·미입금·송장 대기·1등 상품)이 휴대폰으로 와요."], ["12월 15일 · 🧠 진짜 AI 연결 · ☀️ 아침 브리핑 알림", "🤖 비서의 「⚙ AI 연결」에서 Anthropic API 키를 넣으면 「💬 물어보기」에서 Claude가 가게 데이터를 보고 답하고 전략을 제안해요(한 달 한도 설정, 넘으면 자동 멈춤). 매일 아침 8시 51분에는 휴대폰으로 「☀️ 오더혜 브리핑」(어제 매출·이번 달 대비·미입금·보관·연락할 단골·오늘의 한마디)이 와요."], ["12월 15일 · 👥 고객관리 · 🤖 AI 경영비서", "위쪽에 「👥 고객」과 「🤖 비서」 버튼이 생겼어요. 고객관리는 지난 주문까지 모두 더한 고객 목록이에요 — 👑VVIP·💎VIP·🟢단골·🌱신규·⚪일반 등급과 💤휴면·⏰다시 올 때를 자동으로 나누고, 메모의 #태그로 모아 보고, 다시 연락할 고객에게 보낼 문구를 복사해요. 고객 이름을 누르면 「고객 카드」에 전체 주문 기록·자주 산 상품·사이즈가 보여요. AI 경영비서는 오늘의 브리핑(오늘·어제·이번 주·이번 달 매출과 할 일), 상품·라방 추천(TOP 10·뜨는 상품·단골템·식은 상품·잘 되는 요일과 시간), 고객 챙기기, 「💬 물어보기」(예: 지난달 밴드 매출 얼마야?)를 해요. 지금은 주문 기록을 자동 분석하는 방식이라 요금이 없어요."], ["12월 11일 · 고객 정산서 카톡 문구는 그날 주문만", "당일 주문 화면에서 「고객 정산서」로 고객을 골라 「카톡용 복사」를 누르면 이제 그날 주문만 담겨요(예전엔 그 달 주문이 모두 나왔어요). 엑셀·달러 정산서도 같아요. 제목 옆에 「📅 날짜 주문만」이 보여요. 여러 날 주문을 한꺼번에 보내려면 「전체 날짜」를 켜고 복사하면 돼요."], ["12월 9일 · 업데이트 소식 24시간 표시", "업데이트가 나오면 24시간 동안 앱을 열 때마다 아래쪽에 「🆕 업데이트」 알림이 뜨고, 위쪽 「사용법」 버튼에 빨간 NEW 표시가 붙어요. 사용법 창도 이 「🆕 업데이트」 탭이 먼저 열려요. ✕를 누르면 이번에만 닫혀요. 24시간이 지나면 알림은 사라지고 이 탭에 기록으로 남아요."], ["12월 9일 · 틱톡 최근 아이디 지우기", "💬 댓글 화면의 틱톡 「최근 아이디」 옆 ✕로 필요 없는 아이디를 지울 수 있어요. 틱톡 주소를 붙여 넣어도 @아이디로 깔끔하게 정리돼서 같은 아이디가 겹치지 않아요."], ["12월 9일 · 🛍 쇼핑몰 주소·QR", "위쪽 🛍 쇼핑몰에서 미니몰(라이브 주문 페이지) 주소와 방송 주소를 QR과 함께 보고, 복사·QR 저장·QR 인쇄를 할 수 있어요. 미니몰 주문은 「오더혜로 가져오기」 한 번이면 주문과 고객 연락처·주소가 들어와요. 미니몰 서버의 손님 주소는 48시간 뒤 자동으로 지워져요."], ["12월 9일 · 틱톡 댓글 | 유튜브 댓글 나눠 보기", "둘 다 연결하면 댓글이 틱톡 칸과 유튜브 칸으로 나뉘어 따로 쌓여요. 목록 위 버튼으로 틱톡만 · 유튜브만 · 섞어 보기도 돼요."], ["12월 9일 · 틱톡·유튜브 동시 라방 댓글", "💬 댓글 화면에 틱톡 칸과 유튜브 칸이 따로 생겼어요. 둘 다 「연결」하면 두 곳 댓글이 한 목록에 섞여 올라오고, 줄마다 틱톡/유튜브 표시가 붙어요. 라벨에도 작게 찍혀요."], ["12월 9일 · 로그인이 빨라졌어요", "로그인하거나 앱을 다시 열면 주문 화면이 더 빨리 떠요. 가게 확인과 주문·고객 불러오기를 한꺼번에 하고, 주문이 많아도 나눠서 동시에 받아요. 폰 신호가 약할 때 「서버 연결 도구를 불러오지 못했어요」가 뜨던 것도 막았어요. 화면·데이터는 그대로예요."], ["12월 9일 · 엑셀 도구는 화면이 뜬 뒤에", "엑셀 도구는 주문 화면이 뜬 다음에 받아요(그만큼 로그인이 빨라요). 앱을 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."], ["12월 9일 · 새 버전 확인이 가벼워졌어요", "새 버전이 나왔는지 볼 때 파일 앞부분만 확인해요. 라방 중 카톡에 다녀올 때마다 쓰던 데이터(약 0.5MB)가 거의 없어졌어요. 새 버전이 나오면 아래쪽에 「새로고침」 알림이 떠요."], ["12월 9일 · 라방 댓글 바로 연결", "댓글 기능을 쓰는 가게는 앱을 열 때 댓글 서버를 미리 깨워 둬요. 「연결」을 누르면 바로 붙어요(예전엔 처음에 30초쯤 걸릴 수 있었어요)."], ["12월 9일 · 입금 차액 고객 칸", "「₩ 입금 차액 고객」 칸이 비어 있어도 다른 칸처럼 「데이터 없음」으로 보여요."], ["12월 9일 · 폰·태블릿 입력칸 확대 막기", "아이폰·아이패드에서 이름·상품·가격 칸을 눌러도 화면이 저절로 커지지 않아요. 두 손가락으로 크게 보기는 그대로 돼요."]] },   /*ohye-news*/
   { id: "crm", tab: "👥 고객관리", steps: [
     ["여는 법", "위쪽 「👥 고객」 버튼(또는 주소 끝에 #고객)을 누르면 고객관리 화면이 열려요. ✕ 닫기나 Esc로 주문 화면에 돌아와요."],
     ["고객 목록", "지난 주문까지 모두 더한 누적 구매·주문한 방송 횟수·마지막 주문(며칠 전·평균 며칠마다)·미입금이 한 줄에 보여요. 위쪽 칩으로 등급·💤휴면·⏰다시 올 때·미입금만 골라 보고, 검색칸에 이름·메모·연락처를 쓰면 바로 걸러져요. 정렬은 최근 주문·누적 금액·방송 횟수·오래 안 온 순·미입금·이름순이에요."],
@@ -2967,10 +2967,12 @@ const HELP = [
   ] },
   { id: "ai", tab: "🤖 AI 비서", steps: [
     ["여는 법", "위쪽 「🤖 비서」 버튼(또는 주소 끝에 #비서)을 눌러요. 주문 기록을 자동으로 계산하는 비서라 요금이 없어요. 진짜 AI 대화(Claude)는 API 키를 준비하면 나중에 연결할 수 있어요."],
-    ["☀️ 오늘의 브리핑", "오늘·어제·이번 주·이번 달 매출(지난주·지난달 같은 기간 대비 ▲▼%), 오늘 할 일(미입금·킵 보관 기한 지남·다시 연락할 단골·보관 상품·원가 미등록)과 바로 가는 버튼, 비서의 한마디(잘 되는 요일·시간, 1등 상품, 새 고객)를 보여 줘요."],
+    ["☀️ 오늘의 브리핑", "오늘·어제·이번 주·이번 달 매출(지난주·지난달 같은 기간 대비 ▲▼%), 오늘 할 일(미입금·킵 보관 기한 지남·다시 연락할 단골·보관 상품·재고 부족·손실 상품·원가 미등록)과 바로 가는 버튼, 비서의 한마디(잘 되는 요일·시간, 1등 상품, 새 고객)를 보여 줘요."],
     ["📦 상품·라방 추천", "다음 라방 추천(잘 되는 요일·시간, 앞에 둘 뜨는 상품, 재입고 알릴 단골템, 정리할 식은 상품), 최근 30일 TOP 10(지난 30일 대비·순이익), 🚀 뜨는 상품, 🔁 단골템, 🧊 식은 상품, 요일별 하루 평균 매출 막대를 보여 줘요."],
+    ["💰 수익·재고", "기간(최근 7일·30일·90일·이번 달·지난달)과 「주문 전체 | 입금·카드 완료만」을 골라요. 위 숫자는 상품 매출 · 원가 · 비용(카드 수수료, 택배·포장비 − 받은 택배비, 할인) · <b>실제 순이익</b>(마진 %)이에요. 「🎯 비서 결론」은 🟢 더 팔 것(많이 남는 상품) · 💲 얼마에(가격 제안 1순위) · 🔻 줄일 것(손해·안 나가는 상품) · 📦 채울 재고를 한 줄씩 알려 줘요. 🏆 효자 상품은 실제로 남긴 돈 순서, 🔻 손실 상품은 원가표 기준 팔수록 손해인 상품, 🧊 줄일 상품은 2주 전엔 팔렸는데 최근 14일 0개인 상품(손해 안 보는 정리 최저가 표시)이에요. 💲 가격 조정 제안은 「목표 마진」(기본 25%, 칸에서 바꾸면 저장)에 맞춘 판매가와 그만큼 더 남는 돈을 보여 주고, 🔥 잘 팔리는 상품은 500~1,000원만 올려 보라고 알려 줘요. 같은 상품을 여러 가격에 판 것도 「↕ 들쭉날쭉」으로 알려 줘요. 원가표에 없는 상품은 순이익 비율로 추정해서 「추정」이라고 붙어요 — 원가를 넣을수록 정확해져요."],
+    ["📦 재고", "「💰 수익·재고」 맨 아래 「📦 재고」에 상품마다 지금 남은 수량을 넣고 「재고 저장」(사장님 계정)을 누르면, 그 뒤에 들어온 주문 수량만큼 자동으로 줄어요. 최근 28일 판매 속도로 하루·방송당 판매량과 며칠분 남았는지 계산해서, 한 번 방송분보다 적거나 7일 안에 떨어질 상품은 🟠부족, 0개는 🔴품절로 표시하고 3주치 「채울 수량」을 알려 줘요. 입고되면 수량을 다시 넣고 저장하면 돼요(칸을 비우고 저장하면 그 상품 재고 관리를 그만해요). 부족·품절은 브리핑 「오늘 할 일」에도 떠요."],
     ["💛 고객 챙기기", "이번 달 고마운 고객·이번 주 처음 온 고객(💛 인사 복사), 다시 올 때 된 단골·돌아와 주면 좋은 VIP(💬 문구 복사), 입금 확인이 필요한 고객을 모아 줘요."],
-    ["💬 물어보기", "「오늘 매출 얼마야?」「지난달 밴드 매출」「11월 베스트 상품」「미입금 누구야?」「VIP 고객 알려줘」「잘 팔리는 요일은?」「이번 달 순이익」처럼 물어보면 바로 계산해서 답해요. 고객 이름을 넣으면 그 고객 카드 요약을 알려 줘요. 기간(오늘·어제·이번 주·지난주·이번 달·지난달·N월·올해·작년·최근 N일)과 채널 이름을 함께 써도 돼요."],
+    ["💬 물어보기", "「오늘 매출 얼마야?」「지난달 밴드 매출」「11월 베스트 상품」「미입금 누구야?」「VIP 고객 알려줘」「잘 팔리는 요일은?」「이번 달 순이익」「많이 남는 상품은?」「손실 상품 있어?」「가격 올릴 상품은?」「재고 부족한 거?」처럼 물어보면 바로 계산해서 답해요. 고객 이름을 넣으면 그 고객 카드 요약을 알려 줘요. 기간(오늘·어제·이번 주·지난주·이번 달·지난달·N월·올해·작년·최근 N일)과 채널 이름을 함께 써도 돼요."],
     ["🧠 진짜 AI 연결", "「⚙ AI 연결」 탭에서 Anthropic API 키를 넣으면 「💬 물어보기」에서 Claude가 가게 데이터(매출·상품·고객 요약)를 보고 사람처럼 답하고 전략을 제안해요. 키는 console.anthropic.com → Billing에서 크레딧 충전 → API Keys → Create Key로 받아요(사장님 계정에서만 넣을 수 있고, 서버에만 저장돼 화면에 다시 안 보여요). 모델은 빠름·저렴(Haiku 5.5, 질문 1번 1~3원)과 더 똑똑(Sonnet 5.5, 20~50원) 중에 고르고, 한 달 한도(기본 5,000원)를 넘으면 자동으로 멈춰요. 물어보기 위쪽에서 「🧠 진짜 AI | ⚙ 자동 계산」을 바꿀 수 있고, 연결이 안 되면 자동 계산으로 대신 답해요. 브리핑의 「🧠 전략 묻기」는 이번 주 전략 3가지와 연락할 고객을 물어봐요."],
     ["🧠 맞춤 문구", "「🧠 맞춤」(고객관리 「다시 연락할 고객」, 비서 「💛 고객 챙기기」, 고객 카드의 「🧠 이 고객 맞춤 문구」)을 누르면 진짜 AI가 그 고객의 자주 산 상품·사이즈·태그·메모를 보고 2~4줄 문구를 써 줘요. 「💤 안부·다시 초대 | 💛 감사 인사 | 🌱 첫 주문 감사」를 고르고, 「원하는 느낌」(예: 더 짧게)을 쓰고 다시 만들 수 있어요. 고쳐 쓴 뒤 「복사하고 닫기」. 할인·재입고처럼 없는 약속은 쓰지 않아요. AI 연결 전에는 기본 문구가 나와요."],
     ["🌙 저녁 마감 알림", "매일 밤 10시 51분에 「🌙 오더혜 마감」 알림이 와요 — 오늘 매출·주문·고객(새 고객), 지난 방송 대비, 오늘 미입금 고객, 송장 기다리는 고객(주소 없음), 오늘 1등 상품, 내일 아침 할 일. 방송이 없던 날은 한 줄만 와요. 시간 변경·끄기는 Claude 앱 예약 작업 「오더혜 저녁 마감」에서 해요."],
@@ -5222,10 +5224,11 @@ function openAI(tab) {
       <button class="btn sm" data-aact="help" title="AI 경영비서 사용법"><i class="ic ic-help"></i><span class="lbl">사용법</span></button>
       <button class="btn sm" data-aact="crm" title="고객관리 열기">👥<span class="lbl">고객</span></button>
       <button class="btn sm primary" data-aact="close" title="주문 화면으로 (Esc)">✕ 닫기</button></div>
-      <div class="fv-tabs" role="tablist"><button data-atab="brief" role="tab">☀️ 오늘의 브리핑</button><button data-atab="prod" role="tab">📦 상품·라방 추천</button><button data-atab="cust" role="tab">💛 고객 챙기기</button><button data-atab="ask" role="tab">💬 물어보기</button><button data-atab="conn" role="tab">⚙ AI 연결</button></div>
+      <div class="fv-tabs" role="tablist"><button data-atab="brief" role="tab">☀️ 오늘의 브리핑</button><button data-atab="prod" role="tab">📦 상품·라방 추천</button><button data-atab="profit" role="tab">💰 수익·재고</button><button data-atab="cust" role="tab">💛 고객 챙기기</button><button data-atab="ask" role="tab">💬 물어보기</button><button data-atab="conn" role="tab">⚙ AI 연결</button></div>
       <div class="fv-body"><div class="fv-in" id="aiBody"></div></div>`;
     document.body.appendChild(root);
     root.addEventListener("click", aiClick);
+    root.addEventListener("change", (e) => { if (e.target.id !== "aipTg") return; const v = Math.round(Number(e.target.value)); if (!(v >= 5 && v <= 80)) { toast("목표 마진은 5~80% 사이로 넣어 주세요", "warn"); aiPaint(); return; } AI.tg = v; if (S.isOwner && v !== Number(S.config.aiMargin)) patchConfig({ aiMargin: v }); aiPaint(); });
     root.addEventListener("keydown", (e) => { if (e.target.id === "aiQ" && e.key === "Enter" && !e.isComposing) { e.preventDefault(); aiAsk(e.target.value); } });
   }
   root.classList.remove("hide"); document.body.style.overflow = "hidden"; aiPaint(); crmLoad(); aixBadge(); aixStatus();
@@ -5271,7 +5274,7 @@ function aiPaint() {
   root.querySelectorAll("[data-atab]").forEach((b) => b.classList.toggle("on", b.dataset.atab === AI.tab));
   const body = $("#aiBody");
   if (AI.tab === "ask") { if (!$("#aiQ")) setHTML(body, aiAskHTML()); else aiChatPaint(); return; }
-  setHTML(body, AI.tab === "brief" ? aiBriefHTML() : AI.tab === "prod" ? aiProdHTML() : AI.tab === "conn" ? aiConnHTML() : aiCustHTML());
+  setHTML(body, AI.tab === "brief" ? aiBriefHTML() : AI.tab === "prod" ? aiProdHTML() : AI.tab === "profit" ? aiProfitHTML() : AI.tab === "conn" ? aiConnHTML() : aiCustHTML());
 }
 const tile = (lab, val, sub) => `<div class="metric"><div class="lab">${lab}</div><div class="val" style="font-size:17px">${val}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
 function aiBriefHTML() {
@@ -5283,9 +5286,11 @@ function aiBriefHTML() {
   if (f.keepLate.length) todo.push([`🔖 킵 보관 기한 지난 고객 <b>${f.keepLate.length}명</b> (${f.keepLate.slice(0, 3).map(([n]) => esc(n)).join(", ")}${f.keepLate.length > 3 ? " 외" : ""})`, "keep", "킵 고객 보기"]);
   if (due.length) todo.push([`⏰ 다시 연락할 단골·VIP <b>${due.length}명</b>`, "contact", "연락할 고객"]);
   if (f.hold) todo.push([`📦 보관 중인 상품 <b>${f.hold}건</b> — 보낼 때가 된 건 「택배」로 바꿔요`, "hold", "보관만 보기"]);
+  { const PA = profitAdvice(profitStats(dshift(-29), dshift(0))); if (PA.low.length) todo.push([`📦 재고 부족·품절 <b>${PA.low.length}개</b> (${PA.low.slice(0, 3).map((x) => esc(x.k)).join(", ")}${PA.low.length > 3 ? " 외" : ""}) — 다음 방송 전에 채워요`, "profit", "재고 보기"]); if (PA.loss.length) todo.push([`🔻 팔수록 손해인 상품 <b>${PA.loss.length}개</b> (${PA.loss.slice(0, 3).map((x) => esc(x.k)).join(", ")}) — 가격을 올리거나 줄여요`, "profit", "수익 분석"]); }
   if (f.noCost.length) todo.push([`🧾 최근 30일 판매 상품 중 원가 미등록 <b>${f.noCost.length}개</b> — 넣으면 순이익이 정확해져요`, "cost", "원가표로"]);
   const ins = [];
   if (f.lmLoaded && f.lmonth > 0) { const v = Math.round(((f.month - f.lmonth) / f.lmonth) * 100); ins.push(v >= 0 ? `이번 달은 지난달 같은 기간보다 <b class="up">${v}% 좋아요</b>. 이 흐름 그대로 가요!` : `이번 달은 지난달 같은 기간보다 <b class="dn">${Math.abs(v)}% 적어요</b>. 단골 연락·뜨는 상품으로 만회해 봐요.`); }
+  { const R = profitStats(dshift(-29), dshift(0)); if (R.T.rev > 0) ins.push(`최근 30일 실제 순이익은 <b>${won(Math.round(R.T.profit))}</b>(마진 ${Math.round(R.T.m)}%)이에요 — 원가·카드 수수료·택배·포장비까지 뺀 금액이에요. <button type="button" class="linkbtn" data-atab="profit">💰 수익·재고 보기</button>`); }
   const ts = timeStats(60); if (ts.bestDow.length) ins.push(`최근 60일 방송 하루 평균 매출이 가장 높은 요일은 <b>${DOW_K[ts.bestDow[0][0]]}요일</b>(${won(Math.round(ts.bestDow[0][1]))})이에요.`);
   if (ts.bestHr) ins.push(`주문이 가장 몰리는 시간은 <b>${ts.bestHr[0]}~${(ts.bestHr[0] + 2) % 24}시</b>예요.`);
   const p30 = prodStats(dshift(-30), dshift(0)), topP = [...p30].sort((a, b) => b[1].q - a[1].q)[0]; if (topP) ins.push(`최근 30일 1등 상품은 <b>${esc(topP[0])}</b> (${topP[1].q}개 · ${topP[1].c.size}명)이에요.`);
@@ -5321,6 +5326,112 @@ function aiProdHTML() {
       <h3 class="ttl" style="font-size:15px;margin-top:12px">🧊 식은 상품 <small class="muted" style="font-weight:400">2주 전엔 팔렸는데 최근 14일 0개</small></h3>${list(cooling, ([k, v]) => `<div class="ai-li"><span>${esc(k)}</span><span>${v.q}개 → 0개</span></div>`)}</div></div>
     <div class="card pad"><h3 class="ttl" style="font-size:15px">📅 요일별 방송 하루 평균 매출 <small class="muted" style="font-weight:400">최근 90일</small></h3><div class="ai-dow">${[1, 2, 3, 4, 5, 6, 0].map((i) => { const mx = Math.max(...ts.avgDow, 1); const v = ts.avgDow[i]; return `<div><div class="bar" style="height:${Math.max(3, Math.round((v / mx) * 80))}px" title="${DOW_K[i]}요일 하루 평균 ${won(Math.round(v))}"></div><small>${DOW_K[i]}</small><small class="muted">${v ? Math.round(v / 10000) + "만" : "-"}</small></div>`; }).join("")}</div></div>`;
 }
+// ---------- 💰 수익·재고 분석 — 실제 순이익 · 효자/손실 상품 · 가격 조정 · 재고 부족 ----------
+// 상품별 실제 순이익 = 매출 − 원가(원가표, 없으면 순이익 비율로 추정) − 카드 수수료 − 택배·포장비 몫 + 받은 택배비 몫 − 할인 몫
+// (같은 날 같은 고객 = 택배 1건. 그 묶음의 택배·포장비·받은 택배비·할인은 상품 금액 비율로 나눠요)
+const aiTarget = () => { const v = Number(AI.tg || S.config.aiMargin); return v > 0 && v < 90 ? v : 25; };
+const ceilP = (v) => (v < 10000 ? Math.ceil(v / 500) * 500 : Math.ceil(v / 1000) * 1000);
+const floorP = (v) => (v < 10000 ? Math.floor(v / 500) * 500 : Math.floor(v / 1000) * 1000);
+function profitStats(a, b, paidOnly) {
+  const rate = isNaN(Number(S.config.profitRate)) ? 20 : Number(S.config.profitRate), fee = (Number(S.config.cardFee) || 0) / 100, perShip = (Number(S.config.shipFee) || 0) + (Number(S.config.packFee) || 0), costs = S.costs || {};
+  const grp = new Map();
+  ordIn(a, b).forEach((o) => { if (paidOnly && !o.isPaid && !o.isCard) return; const g = o.date + "|" + o.customerName; let v = grp.get(g); if (!v) grp.set(g, (v = { it: [], ex: 0 })); if (isExtra(o)) v.ex += amt(o); else v.it.push(o); });
+  const P = new Map(), T = { rev: 0, cogs: 0, fee: 0, ship: 0, shipIn: 0, disc: 0, profit: 0, estRev: 0, ships: 0, q: 0 };
+  grp.forEach((v) => {
+    if (v.ex > 0) T.shipIn += v.ex; else T.disc += -v.ex;
+    if (!v.it.length) { T.profit += v.ex; return; }
+    T.ships++; T.ship += perShip;
+    const gs = v.it.reduce((s, o) => s + Math.max(0, amt(o)), 0), share = v.ex - perShip;
+    v.it.forEach((o) => {
+      const k = String(o.productNumber || "").trim() || "(상품명 없음)", q = Number(o.quantity) || 0, rv = amt(o), w = gs > 0 ? Math.max(0, rv) / gs : 1 / v.it.length;
+      let p = P.get(k); if (!p) P.set(k, (p = { k, q: 0, rev: 0, cogs: 0, fee: 0, ovh: 0, known: k in costs, uc: k in costs ? Number(costs[k]) || 0 : null, pr: new Map(), c: new Set(), d: new Set(), last: "" }));
+      const cg = p.known ? p.uc * q : (rv * (100 - rate)) / 100, fe = o.isCard ? rv * fee : 0;
+      p.q += q; p.rev += rv; p.cogs += cg; p.fee += fe; p.ovh += share * w; p.c.add(o.customerName); p.d.add(o.date); if (o.date > p.last) p.last = o.date;
+      if (o.unitPrice) p.pr.set(Number(o.unitPrice), (p.pr.get(Number(o.unitPrice)) || 0) + q);
+      T.rev += rv; T.cogs += cg; T.fee += fe; T.q += q; if (!p.known) T.estRev += rv;
+    });
+  });
+  P.forEach((p) => { p.profit = p.rev - p.cogs - p.fee + p.ovh; p.m = p.rev > 0 ? (p.profit / p.rev) * 100 : 0; p.avg = p.q ? p.rev / p.q : 0; p.ovhU = p.q ? (p.fee - p.ovh) / p.q : 0; T.profit += p.profit; });
+  T.m = T.rev > 0 ? (T.profit / T.rev) * 100 : 0;
+  return { P, T };
+}
+// 재고: 설정 stock {상품: {q: 넣은 수량, at: 넣은 시각}} − 그 뒤에 들어온 주문 수량
+function stockLeft(k) {
+  const s = (S.config.stock || {})[k]; if (!s) return null;
+  const at = Number(s.at) || 0, atS = at ? toShort(new Date(at)) : "";
+  let sold = 0; S.orders.forEach((o) => { if (isExtra(o) || String(o.productNumber || "").trim() !== k) return; if (o.createdAt ? o.createdAt >= at : o.date > atS) sold += Number(o.quantity) || 0; });
+  return { q: Number(s.q) || 0, at, sold, left: (Number(s.q) || 0) - sold };
+}
+function stockRows() {
+  const r28 = prodStats(dshift(-27), dshift(0)), lives28 = new Set(ordIn(dshift(-27), dshift(0)).filter((o) => !isExtra(o)).map((o) => o.date)).size || 1;
+  const keys = new Set([...Object.keys(S.config.stock || {}), ...prodStats(dshift(-59), dshift(0)).keys()]);
+  return [...keys].map((k) => {
+    const v = r28.get(k), q28 = v ? v.q : 0, perDay = q28 / 28, perLive = q28 / lives28, s = stockLeft(k);
+    const daysLeft = s && perDay > 0 ? Math.max(0, s.left) / perDay : null;
+    const st = !s ? "none" : s.left <= 0 ? "out" : (perLive > 0 && s.left < Math.ceil(perLive)) || (daysLeft != null && daysLeft <= 7) ? "low" : "ok";
+    const need = s ? Math.max(0, Math.ceil(perDay * 21 - Math.max(0, s.left))) : Math.ceil(perLive);
+    return { k, q28, perDay, perLive, s, daysLeft, st, need };
+  });
+}
+// 판매 분석 → 판단 (무엇을 더 팔고 · 얼마에 · 무엇을 줄일지)
+function profitAdvice(R) {
+  const tg = aiTarget(), L = [...R.P.values()].filter((p) => p.q > 0);
+  const loss = L.filter((p) => p.known && p.profit < 0).sort((a, b) => a.profit - b.profit);
+  const star = L.filter((p) => p.profit > 0).sort((a, b) => b.profit - a.profit).slice(0, 8);
+  const qs = L.map((p) => p.q).sort((a, b) => b - a), hotQ = qs[Math.min(qs.length - 1, Math.max(2, Math.floor(qs.length / 5)))] || 1;
+  const price = [];
+  L.forEach((p) => {
+    if (!p.known || !p.avg) return;
+    const feeR = p.rev > 0 ? p.fee / p.rev : 0;
+    if (p.m < tg) { const np = ceilP((p.uc + Math.max(0, p.ovhU - p.avg * feeR)) / Math.max(0.05, 1 - tg / 100 - feeR)); if (np > p.avg) price.push({ p, kind: p.profit < 0 ? "loss" : "low", from: p.avg, to: np, gain: Math.round((np - p.avg) * p.q), be: ceilP((p.uc + Math.max(0, p.ovhU - p.avg * feeR)) / Math.max(0.05, 1 - feeR)), big: np > p.avg * 1.2 }); }
+    else if (p.q >= hotQ && p.q >= 5 && p.d.size >= 2) price.push({ p, kind: "hot", from: p.avg, to: ceilP(p.avg + (p.avg < 10000 ? 500 : 1000)), gain: Math.round((p.avg < 10000 ? 500 : 1000) * p.q) });
+  });
+  price.sort((a, b) => (a.kind === b.kind ? b.gain - a.gain : ["loss", "low", "hot"].indexOf(a.kind) - ["loss", "low", "hot"].indexOf(b.kind)));
+  const mixed = L.filter((p) => p.pr.size > 1).map((p) => { const ks = [...p.pr.keys()]; return { p, lo: Math.min(...ks), hi: Math.max(...ks) }; }).filter((x) => x.lo > 0 && x.hi / x.lo >= 1.15).sort((a, b) => b.p.q - a.p.q).slice(0, 5);
+  const r14 = prodStats(dshift(-13), dshift(0)), p14 = prodStats(dshift(-27), dshift(-14));
+  const stock = stockRows(), stockMap = new Map(stock.map((s) => [s.k, s]));
+  const cut = [...p14].filter(([k, v]) => v.q >= 2 && !r14.has(k)).map(([k, v]) => { const pp = R.P.get(k), s = stockMap.get(k); return { k, q: v.q, left: s && s.s ? s.s.left : null, floor: pp && pp.known ? ceilP(pp.uc + Math.max(0, pp.ovhU)) : null }; }).sort((a, b) => (b.left || 0) - (a.left || 0) || b.q - a.q).slice(0, 6);
+  return { tg, loss, star, price: price.slice(0, 8), mixed, cut, stock, low: stock.filter((s) => s.st === "out" || s.st === "low").sort((a, b) => (a.daysLeft ?? -1) - (b.daysLeft ?? -1) || b.q28 - a.q28) };
+}
+const AIP_PER = [["7", "최근 7일"], ["30", "최근 30일"], ["90", "최근 90일"], ["m0", "이번 달"], ["m1", "지난달"]];
+function aipRange() {
+  const v = AI.pp || "30", now = new Date();
+  if (v === "m0") return [toShort(new Date(now.getFullYear(), now.getMonth(), 1)), dshift(0), "이번 달"];
+  if (v === "m1") return [toShort(new Date(now.getFullYear(), now.getMonth() - 1, 1)), toShort(new Date(now.getFullYear(), now.getMonth(), 0)), "지난달"];
+  return [dshift(-(Number(v) - 1)), dshift(0), `최근 ${v}일`];
+}
+function aiProfitHTML() {
+  const [a, b, lab] = aipRange(), R = profitStats(a, b, !!AI.paidOnly), A = profitAdvice(R), T = R.T, tg = A.tg;
+  const est = T.rev > 0 ? Math.round((T.estRev / T.rev) * 100) : 0, others = T.fee + T.ship - T.shipIn + T.disc;
+  const mtxt = (m) => `<span class="${m < 0 ? "dn" : m < tg ? "pf-warn" : "up"}">${Math.round(m)}%</span>`;
+  const list = (L, f, empty) => (L.length ? L.map(f).join("") : `<div class="muted" style="padding:6px 0">${empty || "지금은 없어요 👍"}</div>`);
+  const est1 = (p) => (p.known ? "" : ` <small class="muted" title="원가표에 없어 순이익 비율로 추정">추정</small>`);
+  // 비서 결론 3줄
+  const sell = A.star.filter((p) => p.m >= tg && !A.cut.some((c) => c.k === p.k)).slice(0, 3), pr0 = A.price.find((x) => !x.big) || A.price[0], cut0 = [...A.loss.slice(0, 2).map((p) => p.k), ...A.cut.slice(0, 2).map((c) => c.k)].slice(0, 3);
+  const verdict = [
+    sell.length ? `🟢 <b>더 팔 것</b> — ${sell.map((p) => `<b>${esc(p.k)}</b>(${won(Math.round(p.profit))} 남음)`).join(", ")}. 방송 앞쪽·재입고 1순위로 두세요.` : "",
+    pr0 ? (pr0.big ? `💲 <b>얼마에</b> — <b>${esc(pr0.p.k)}</b>는 지금 ${won(Math.round(pr0.from))}인데 손해 안 보려면 최소 <b>${won(pr0.be)}</b>, 마진 ${tg}%면 ${won(pr0.to)}이어야 해요. 값을 많이 올려야 해서 매입가 낮추기·묶음 판매·판매 중단을 검토해요.` : `💲 <b>얼마에</b> — <b>${esc(pr0.p.k)}</b> ${won(Math.round(pr0.from))} → <b>${won(pr0.to)}</b>${pr0.kind === "hot" ? " (잘 팔려서 조금 올려도 돼요)" : ` (마진 ${tg}% 맞추기)`} · 같은 수량이면 ${lab} 기준 <b>+${won(pr0.gain)}</b>`) : "",
+    cut0.length ? `🔻 <b>줄일 것</b> — ${cut0.map((k) => `<b>${esc(k)}</b>`).join(", ")}. 손해 보거나 요즘 안 나가요 → 재입고 멈추고 묶음·정리 판매.` : "",
+    A.low.length ? `📦 <b>재고</b> — ${A.low.slice(0, 3).map((s) => `<b>${esc(s.k)}</b> ${s.st === "out" ? "품절" : `${Math.max(0, s.s.left)}개 남음`}`).join(", ")}. 다음 방송 전에 채워요.` : "",
+  ].filter(Boolean);
+  const stockShow = A.stock.filter((s) => s.s || s.q28 > 0).sort((x, y) => ({ out: 0, low: 1, ok: 2, none: 3 }[x.st] - { out: 0, low: 1, ok: 2, none: 3 }[y.st]) || y.q28 - x.q28);
+  const stBadge = (s) => (s.st === "out" ? `<span class="gbadge" style="--gc:#d63031">품절</span>` : s.st === "low" ? `<span class="gbadge" style="--gc:#e17000">부족</span>` : s.st === "ok" ? `<span class="gbadge" style="--gc:#1f9d6b">넉넉</span>` : `<span class="muted" style="font-size:11.5px">재고 미입력</span>`);
+  return `<div class="card pad row between" style="gap:8px;align-items:center"><span class="oseg">${AIP_PER.map(([v, l]) => `<button type="button" class="pmb${(AI.pp || "30") === v ? " on" : ""}" data-aact="pper" data-v="${v}">${l}</button>`).join("")}</span>
+      <span class="oseg"><button type="button" class="pmb${AI.paidOnly ? "" : " on"}" data-aact="ppaid" data-v="0">주문 전체</button><button type="button" class="pmb${AI.paidOnly ? " on" : ""}" data-aact="ppaid" data-v="1">입금·카드 완료만</button></span></div>
+    <div class="metrics ai-tiles">${tile("상품 매출", won(T.rev), `${T.q}개 · 택배 ${T.ships}건`)}${tile("원가", won(Math.round(T.cogs)), est ? `<span class="pf-warn">${est}%는 추정</span>` : "원가표 기준")}${tile("비용", won(Math.round(others)), `카드 ${won(Math.round(T.fee))} · 택배·포장 ${won(T.ship)}${T.shipIn ? ` − 받은 택배비 ${won(T.shipIn)}` : ""}${T.disc ? ` · 할인 ${won(T.disc)}` : ""}`)}${tile("💰 실제 순이익", `<span class="${T.profit < 0 ? "dn" : ""}">${won(Math.round(T.profit))}</span>`, `마진 ${mtxt(T.m)} · 목표 ${tg}%`)}</div>
+    ${est >= 30 ? `<div class="card pad row between" style="gap:8px"><span>🧾 매출의 <b>${est}%</b>가 원가표에 없는 상품이라 순이익이 추정이에요. 원가를 넣으면 손실 상품·가격 제안이 정확해져요.</span><button type="button" class="btn sm" data-ago="cost"><span class="always" style="display:inline">원가표로 →</span></button></div>` : ""}
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">🎯 비서 결론 <small class="muted" style="font-weight:400">${lab} 판매 기준 · 무엇을 팔고, 얼마에, 무엇을 줄일지</small></h3>${verdict.length ? `<ul class="ai-ins">${verdict.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<div class="muted">주문과 원가가 쌓이면 결론을 알려 드려요.</div>`}</div>
+    <div class="ai-2"><div class="card pad"><h3 class="ttl" style="font-size:15px">🏆 효자 상품 <small class="muted" style="font-weight:400">실제로 많이 남긴 순</small></h3>${list(A.star, (p, i) => `<div class="ai-li"><span><b class="muted">${i + 1}</b> ${esc(p.k)}${est1(p)}</span><span>${p.q}개 · 순이익 <b>${won(Math.round(p.profit))}</b> · 마진 ${mtxt(p.m)}</span></div>`, "아직 없어요")}</div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">🔻 손실 상품 <small class="muted" style="font-weight:400">팔수록 손해 (원가표 있는 상품)</small></h3>${list(A.loss, (p) => `<div class="ai-li"><span>${esc(p.k)}</span><span class="muted" style="font-size:12px">평균 ${won(Math.round(p.avg))} · 원가 ${won(p.uc)} · ${p.q}개 → <b class="dn">${won(Math.round(p.profit))}</b></span></div>`, "손해 보는 상품은 없어요 👍")}
+      <h3 class="ttl" style="font-size:15px;margin-top:12px">🧊 줄일 상품 <small class="muted" style="font-weight:400">2주 전엔 팔렸는데 최근 14일 0개</small></h3>${list(A.cut, (c) => `<div class="ai-li"><span>${esc(c.k)}</span><span class="muted" style="font-size:12px">${c.q}개 → 0개${c.left != null ? ` · 재고 ${c.left}개` : ""}${c.floor ? ` · 정리 최저가 <b>${won(c.floor)}</b>` : ""}</span></div>`)}</div></div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">💲 가격 조정 제안 <small class="muted" style="font-weight:400">목표 마진 <input class="inp num" id="aipTg" type="number" min="5" max="80" step="1" value="${tg}" inputmode="numeric" style="width:58px;height:28px;padding:2px 6px;display:inline-block"> % (택배·포장·카드 비용 포함)</small></h3>
+      ${list(A.price, (x) => `<div class="ai-li"><span>${x.kind === "loss" ? "🔻" : x.kind === "low" ? "⚠️" : "🔥"} ${esc(x.p.k)} <small class="muted">${x.kind === "loss" ? "손해" : x.kind === "low" ? `마진 ${Math.round(x.p.m)}%` : "잘 팔림 · 소폭 인상 시험"}</small></span><span>${won(Math.round(x.from))} → <b>${won(x.to)}</b> <small class="muted">${x.big ? `손익분기 ${won(x.be)} · 20% 넘게 올려야 해요 → 매입가 낮추기·묶음·판매 중단 검토` : `같은 수량(${x.p.q}개)이면 ${lab} +${won(x.gain)}`}</small></span></div>`, "원가표가 있는 상품은 모두 목표 마진 이상이에요 👍")}
+      ${A.mixed.length ? `<h3 class="ttl" style="font-size:15px;margin-top:12px">↕ 가격이 들쭉날쭉한 상품 <small class="muted" style="font-weight:400">같은 상품 다른 가격 — 단골이 알아채기 쉬워요</small></h3>${A.mixed.map((x) => `<div class="ai-li"><span>${esc(x.p.k)}</span><span class="muted" style="font-size:12px">${won(x.lo)} ~ ${won(x.hi)} · 평균 ${won(Math.round(x.p.avg))}</span></div>`).join("")}` : ""}
+      <div class="muted" style="font-size:11.5px;margin-top:6px">제안가 = (원가 + 상품 1개당 택배·포장 몫) ÷ (1 − 목표 마진 − 카드 수수료), 500원·1,000원 단위로 올림. 잘 팔리는 상품(🔥)은 500~1,000원만 올려 반응을 보세요.</div></div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">📦 재고 <small class="muted" style="font-weight:400">지금 수량을 넣고 「재고 저장」 → 그 뒤 주문만큼 자동으로 줄어요</small></h3>
+      ${stockShow.length ? `<div class="pf-stock">${stockShow.slice(0, AI.stAll ? 400 : 30).map((s) => `<div class="ai-li"><span>${esc(s.k)} ${stBadge(s)}</span><span class="muted" style="font-size:12px">${s.q28 ? `하루 ${s.perDay < 1 ? s.perDay.toFixed(1) : Math.round(s.perDay)}개 · 방송당 ${Math.round(s.perLive * 10) / 10}개` : "최근 28일 판매 없음"}${s.s && s.daysLeft != null && s.st !== "out" ? ` · 약 ${Math.round(s.daysLeft)}일분` : ""}${(s.st === "out" || s.st === "low") && s.need ? ` · <b>${s.need}개 채우기</b>` : ""} <input class="inp num" data-stk="${esc(s.k)}" type="number" min="0" step="1" inputmode="numeric" placeholder="재고" value="${s.s ? Math.max(0, s.s.left) : ""}" style="width:74px;height:28px;padding:2px 6px"></span></div>`).join("")}</div>
+        <div class="row" style="gap:8px;margin-top:8px">${stockShow.length > 30 && !AI.stAll ? `<button type="button" class="btn sm" data-aact="stAll"><span class="always" style="display:inline">전체 ${stockShow.length}개 보기</span></button>` : ""}<span style="flex:1"></span><button type="button" class="btn primary sm" data-aact="stSave" ${S.isOwner ? "" : "disabled title=\"사장님 계정만 저장할 수 있어요\""}><span class="always" style="display:inline">재고 저장</span></button></div>` : `<div class="muted" style="padding:6px 0">최근 판매한 상품이 생기면 여기에서 재고를 관리할 수 있어요.</div>`}</div>`;
+}
 function aiCustHTML() {
   const rows = crmRows().filter((r) => !r.avoid && r.days > 0), cfg = crmCfg();
   const m0 = toShort(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
@@ -5340,7 +5451,7 @@ function aiCustHTML() {
     <div class="row" style="justify-content:center"><button class="btn" data-aact="crmContact"><span class="always" style="display:inline">👥 고객관리 「다시 연락할 고객」 전체 보기 →</span></button></div>`;
 }
 // 💬 물어보기 — 규칙으로 알아듣는 질문 (진짜 AI 대화는 API 키 준비되면 연결)
-const AI_EX = ["오늘 매출 얼마야?", "이번 달 매출", "지난달 밴드 매출", "이번 주 베스트 상품", "미입금 누구야?", "VIP 고객 알려줘", "휴면 고객 몇 명?", "가장 잘 팔리는 요일은?", "이번 달 순이익"];
+const AI_EX = ["오늘 매출 얼마야?", "이번 달 매출", "지난달 밴드 매출", "이번 주 베스트 상품", "미입금 누구야?", "VIP 고객 알려줘", "이번 달 순이익", "많이 남는 상품은?", "손실 상품 있어?", "가격 올릴 상품은?", "재고 부족한 거?", "가장 잘 팔리는 요일은?"];
 function aiAskHTML() {
   const on = aixOn(), ai = on && AI.useAI !== false;
   return `<div class="card pad ai-chatwrap">${on ? `<div class="row" style="gap:8px;align-items:center"><span class="oseg"><button type="button" class="pmb${ai ? " on" : ""}" data-aact="mode" data-v="ai">🧠 진짜 AI</button><button type="button" class="pmb${ai ? "" : " on"}" data-aact="mode" data-v="rule">⚙ 자동 계산 (무료)</button></span><span class="muted" style="font-size:11.5px">${ai ? "Claude가 가게 데이터를 보고 답해요" : "주문 기록을 계산해서 바로 답해요"}</span></div>` : ""}<div class="ai-chat" id="aiChat"></div>
@@ -5389,10 +5500,18 @@ function aiAnswer(raw) {
     return `<b>${esc(r.n)}</b> ${gradeBadge(r)} ${stateBadges(r)}<br>누적 구매 <b>${won(r.total)}</b> · 방송 ${r.days}번 · 상품 ${r.items}개<br>처음 ${esc(r.first || "-")} · 마지막 ${esc(r.last || "-")} (${agoTxt(r.since)})${r.gap ? ` · 평균 ${Math.round(r.gap)}일마다` : ""}${r.unpaid > 0 ? `<br>미입금 <b class="c-danger">${won(r.unpaid)}</b>` : ""}${tp.length ? `<br>자주 산 상품: ${tp.map(([k, q]) => `${esc(k)} ${q}개`).join(", ")}` : ""}${r.tags.length ? `<br>태그: ${r.tags.map((t) => `#${esc(t)}`).join(" ")}` : ""}<br><button type="button" class="btn sm" data-acust="${esc(r.n)}" style="margin-top:6px"><span class="always" style="display:inline">👤 고객 카드 열기</span></button>`;
   }
   if (/미입금|입금\s*안|안\s*낸|돈\s*안/.test(s)) { const f = aiFacts(); return f.unpaid.length ? `미입금 고객 <b>${f.unpaid.length}명</b> · 합계 <b class="c-danger">${won(f.unpaidSum)}</b> (불러온 주문 기준)<br>${f.unpaid.slice(0, 10).map(([n, v]) => `· ${esc(n)} ${won(v.t)} <span class="muted">${esc(v.d)}부터</span>`).join("<br>")}${f.unpaid.length > 10 ? `<br>… 외 ${f.unpaid.length - 10}명` : ""}` : "미입금 고객이 없어요 👍"; }
+  if (/손실|손해|적자|마이너스|가격|인상|값\s*(을|좀)?\s*(올|내)|얼마에\s*팔|재고|품절|채워|효자|많이\s*남|돈\s*되|줄일|줄여/.test(s)) {
+    const per = p || { a: dshift(-29), b: dshift(0), lab: "최근 30일" }, R = profitStats(per.a, per.b), A = profitAdvice(R), tg = A.tg;
+    const more = `<br><button type="button" class="btn sm" data-atab="profit" style="margin-top:6px"><span class="always" style="display:inline">💰 수익·재고 자세히 →</span></button>`;
+    if (/재고|품절|채워/.test(s)) return A.low.length ? `재고 부족·품절 <b>${A.low.length}개</b><br>${A.low.slice(0, 10).map((x) => `· ${esc(x.k)} ${x.st === "out" ? `<b class="dn">품절</b>` : `${Math.max(0, x.s.left)}개 남음${x.daysLeft != null ? ` (약 ${Math.round(x.daysLeft)}일분)` : ""}`} → <b>${x.need}개</b> 채우기 추천`).join("<br>")}${more}` : `${Object.keys(S.config.stock || {}).length ? "부족한 재고는 없어요 👍" : "아직 재고를 넣지 않았어요. 💰 수익·재고 탭 아래 「📦 재고」에 지금 수량을 넣으면 주문만큼 자동으로 줄고 부족하면 알려 드려요."}${more}`;
+    if (/가격|인상|값|얼마에/.test(s)) return A.price.length || A.cut.length ? `${per.lab} 판매 기준 가격 제안 (목표 마진 ${tg}%)<br>${A.price.slice(0, 6).map((x) => `· ${esc(x.p.k)} ${won(Math.round(x.from))} → <b>${won(x.to)}</b> ${x.kind === "hot" ? "(잘 팔림 · 소폭 인상)" : x.kind === "loss" ? "(지금은 손해)" : `(마진 ${Math.round(x.p.m)}%)`}${x.big ? ` · 손익분기 ${won(x.be)}, 많이 올려야 해서 매입가 낮추기·판매 중단 검토` : ` · 같은 수량이면 +${won(x.gain)}`}`).join("<br>")}${A.cut.filter((c) => c.floor).length ? `<br>정리 판매 최저가: ${A.cut.filter((c) => c.floor).slice(0, 3).map((c) => `${esc(c.k)} ${won(c.floor)}`).join(", ")}` : ""}${more}` : `가격을 바꿀 상품은 없어요 — 원가표가 있는 상품은 모두 목표 마진 ${tg}% 이상이에요.${more}`;
+    if (/효자|많이\s*남|돈\s*되/.test(s)) return A.star.length ? `${per.lab} 많이 남긴 상품<br>${A.star.slice(0, 8).map((x, i) => `${i + 1}. ${esc(x.k)} — 순이익 <b>${won(Math.round(x.profit))}</b> · 마진 ${Math.round(x.m)}% · ${x.q}개${x.known ? "" : " (추정)"}`).join("<br>")}${more}` : `${per.lab}에는 판매 기록이 없어요.`;
+    return A.loss.length || A.cut.length ? `${A.loss.length ? `${per.lab} 팔수록 손해인 상품 <b>${A.loss.length}개</b><br>${A.loss.slice(0, 8).map((x) => `· ${esc(x.k)} 평균 ${won(Math.round(x.avg))} · 원가 ${won(x.uc)} → <b class="dn">${won(Math.round(x.profit))}</b>`).join("<br>")}` : "손해 보는 상품은 없어요 👍"}${A.cut.length ? `<br>요즘 안 나가서 줄일 상품: ${A.cut.slice(0, 4).map((c) => esc(c.k)).join(", ")}` : ""}${more}` : `손해 보는 상품도, 줄일 상품도 없어요 👍${R.T.estRev ? "<br><span class=\"muted\" style=\"font-size:12px\">원가표에 없는 상품은 손실을 알 수 없어요 — 원가를 넣어 주세요</span>" : ""}${more}`;
+  }
   if (/순이익|마진|이익|원가/.test(s)) {
     const L = ordIn(P.a, P.b, ch).filter((o) => o.isPaid || o.isCard), rate = isNaN(Number(S.config.profitRate)) ? 20 : Number(S.config.profitRate); let m = 0, hit = 0, n = 0;
     L.forEach((x) => { const k = String(x.productNumber || "").trim(); if (isExtra(x)) { m += amt(x); return; } n++; if (k in (S.costs || {})) { m += amt(x) - S.costs[k] * (Number(x.quantity) || 0); hit++; } else m += (amt(x) * rate) / 100; });
-    return `${P.lab}${ch ? ` ${esc(ch)}` : ""} 입금된 매출 ${won(sumO(L))} 기준 예상 순이익은 <b>${won(Math.round(m))}</b>이에요.<br><span class="muted" style="font-size:12px">원가표가 있는 상품 ${hit}/${n}건은 원가로, 나머지는 순이익 비율 ${rate}%로 계산 · 카드 수수료·택배비는 빠져 있어요</span>`;
+    return `${P.lab}${ch ? ` ${esc(ch)}` : ""} 입금된 매출 ${won(sumO(L))} 기준 예상 순이익은 <b>${won(Math.round(m))}</b>이에요.<br><span class="muted" style="font-size:12px">원가표가 있는 상품 ${hit}/${n}건은 원가로, 나머지는 순이익 비율 ${rate}%로 계산</span>${(() => { const R = profitStats(P.a, P.b, true); if (ch || !R.T.rev) return ""; return `<br>카드 수수료·택배·포장비(받은 택배비·할인 반영)까지 뺀 <b>실제 순이익은 ${won(Math.round(R.T.profit))}</b> (마진 ${Math.round(R.T.m)}%)이에요. <button type="button" class="linkbtn" data-atab="profit">💰 수익·재고</button>`; })()}`;
   }
   if (/요일|시간|언제\s*(방송|라방)|몇\s*시/.test(s)) { const ts = timeStats(90); return ts.bestDow.length ? `최근 90일 방송 하루 평균 매출 순위: ${ts.bestDow.slice(0, 3).map(([i, v], k) => `${k + 1}위 <b>${DOW_K[i]}요일</b> ${won(Math.round(v))}`).join(" · ")}${ts.bestHr ? `<br>주문이 가장 몰리는 시간은 <b>${ts.bestHr[0]}~${(ts.bestHr[0] + 2) % 24}시</b>예요.` : ""}` : "아직 분석할 주문이 부족해요."; }
   if (/베스트|잘\s*팔|인기|top|많이\s*팔|1등|순위/i.test(s)) { const ps = prodStats(P.a, P.b); const t = [...ps].sort((a, b) => b[1].q - a[1].q).slice(0, 10); return t.length ? `${P.lab} 잘 팔린 상품 TOP ${t.length}<br>${t.map(([k, v], i) => `${i + 1}. ${esc(k)} — <b>${v.q}개</b> · ${won(v.t)} · ${v.c.size}명`).join("<br>")}` : `${P.lab}에는 판매 기록이 없어요.`; }
@@ -5430,6 +5549,7 @@ async function aiClick(e) {
   const go = b.dataset.ago;
   if (go) {
     if (go === "contact") { closeAI(); openCRM("contact"); return; }
+    if (go === "profit") { AI.tab = "profit"; aiPaint(); return; }
     closeAI();
     if (go === "unpaid" || go === "hold" || go === "keep") { S.payFilter = go === "keep" ? "keep" : go; const pf = $("#payFilter"); if (pf) pf.value = S.payFilter; S.showAll = true; S.tableLimit = 0; render(); setTimeout(() => { const t = $("#tableCard"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120); }
     else if (go === "cost") setTimeout(() => { const c = $("#costPanel"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
@@ -5441,6 +5561,16 @@ async function aiClick(e) {
   else if (a === "crmContact") { closeAI(); openCRM("contact"); }
   else if (a === "help") openHelp("ai");
   else if (a === "send") aiAsk(($("#aiQ") || {}).value);
+  else if (a === "pper") { AI.pp = b.dataset.v; aiPaint(); }
+  else if (a === "ppaid") { AI.paidOnly = b.dataset.v === "1"; aiPaint(); }
+  else if (a === "stAll") { AI.stAll = true; aiPaint(); }
+  else if (a === "stSave") {
+    if (!S.isOwner) return toast("재고는 사장님 계정만 저장할 수 있어요", "warn");
+    const cur = { ...(S.config.stock || {}) }; let n = 0;
+    $("#aiBody").querySelectorAll("[data-stk]").forEach((i) => { const k = i.dataset.stk, v = i.value.trim(), old = stockLeft(k); if (v === "") { if (old) { delete cur[k]; n++; } return; } const q = Math.max(0, Math.round(Number(v))); if (isNaN(q)) return; if (!old || q !== Math.max(0, old.left)) { cur[k] = { q, at: Date.now() }; n++; } });
+    if (!n) return toast("바뀐 재고가 없어요");
+    await patchConfig({ stock: cur }); toast(`📦 재고 ${n}개를 저장했어요 — 이제 주문이 들어오면 자동으로 줄어요`); aiPaint();
+  }
   else if (a === "mode") { AI.useAI = b.dataset.v === "ai"; setHTML($("#aiBody"), aiAskHTML()); aiChatPaint(); }
   else if (a === "brainstorm") { AI.tab = "ask"; AI.useAI = true; setHTML($("#aiBody"), aiAskHTML()); aiPaint(); aiAsk("오늘 브리핑과 가게 데이터를 보고, 이번 주 매출을 올릴 전략 3가지와 오늘 바로 연락할 고객을 알려줘"); }
   else if (a === "axTest") { AI.tab = "ask"; AI.useAI = true; setHTML($("#aiBody"), aiAskHTML()); aiPaint(); aiAsk("이번 달 매출이 어떤지 한 줄로 알려줘"); }
@@ -5494,6 +5624,13 @@ function aiContext(q) {
     고객_누적상위30: rows.filter((r) => r.days > 0).sort((a, b) => b.total - a.total).slice(0, 30).map(cust),
     다시연락할고객: rows.filter((r) => (r.due || r.sleepy) && !r.avoid && r.days > 0).sort((a, b) => b.total - a.total).slice(0, 15).map(cust),
     질문에나온고객: named.length ? named : undefined,
+    ...(() => { const R = profitStats(dshift(-29), dshift(0)), A = profitAdvice(R), r0 = (v) => Math.round(v);
+      return { 수익분석_최근30일: { 설명: "실제순이익=매출−원가(원가표 없으면 순이익비율로 추정)−카드수수료−택배·포장비+받은택배비−할인, 상품별 몫은 같은 날 같은 고객 묶음 안 금액 비율", 상품매출: R.T.rev, 원가: r0(R.T.cogs), 카드수수료: r0(R.T.fee), 택배포장비: R.T.ship, 받은택배비: R.T.shipIn, 할인: R.T.disc, 실제순이익: r0(R.T.profit), 마진퍼센트: r0(R.T.m), 추정매출비중퍼센트: R.T.rev ? r0((R.T.estRev / R.T.rev) * 100) : 0, 목표마진퍼센트: A.tg },
+        상품별순이익_최근30일: [...R.P.values()].sort((a, b) => b.profit - a.profit).slice(0, 25).map((p) => ({ 상품: p.k, 수량: p.q, 평균판매가: r0(p.avg), 원가: p.known ? p.uc : "미등록(추정)", 순이익: r0(p.profit), 마진: r0(p.m) })),
+        손실상품: A.loss.slice(0, 10).map((p) => ({ 상품: p.k, 평균판매가: r0(p.avg), 원가: p.uc, 수량: p.q, 순이익: r0(p.profit) })),
+        가격조정제안: A.price.map((x) => ({ 상품: x.p.k, 이유: x.kind === "loss" ? "손해" : x.kind === "low" ? "마진 낮음" : "잘 팔림·소폭 인상", 지금평균: r0(x.from), 제안가: x.to, 기간추가이익: x.gain })),
+        줄일상품_최근14일0개: A.cut.map((c) => ({ 상품: c.k, 그전14일수량: c.q, 재고: c.left, 정리최저가: c.floor })),
+        재고부족: A.low.slice(0, 15).map((x) => ({ 상품: x.k, 상태: x.st === "out" ? "품절" : "부족", 남은수량: x.s ? Math.max(0, x.s.left) : null, 하루판매: Math.round(x.perDay * 10) / 10, 채울수량: x.need })) }; })(),
   });
 }
 async function aiAskReal(t) {
@@ -5584,7 +5721,7 @@ async function openAIMsg(name, kind) {
 
 // ohye-news-bar — 새 업데이트가 있으면 24시간 동안 주문 화면이 뜰 때마다 알려 줘요 (scripts/news.py)
 (function () {
-  const ID = "2612153", K = "ohye-news", DAY = 86400000;
+  const ID = "2612160", K = "ohye-news", DAY = 86400000;
   // 이 기기가 이 업데이트를 처음 본 때부터 24시간
   let at = 0; try { const v = JSON.parse(localStorage.getItem(K + "-at") || "null"); if (v && v.id === ID && v.at > 0) at = v.at; else { at = Date.now(); localStorage.setItem(K + "-at", JSON.stringify({ id: ID, at })); } } catch (e) {}
   const live = () => at > 0 && Date.now() - at < DAY;
@@ -5602,7 +5739,7 @@ async function openAIMsg(name, kind) {
     const b = document.createElement("div"); b.id = "ohNews";
     b.style.cssText = "position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:290;display:flex;align-items:center;gap:8px;max-width:94vw;box-sizing:border-box;padding:9px 10px 9px 14px;border-radius:14px;background:#2b2236;color:#fff;font:600 13px/1.35 Pretendard,system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.28)";
     b.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><button type="button" data-n="go" style="flex:none;border:0;border-radius:9px;padding:6px 10px;background:#e9789a;color:#fff;font-weight:800;cursor:pointer">자세히</button><button type="button" data-n="x" aria-label="닫기" style="flex:none;border:0;background:none;color:#cfc6dc;font-size:16px;cursor:pointer">✕</button>`;
-    b.firstChild.textContent = "🆕 업데이트 · 12월 14일 · 화면이 깔끔해졌어요 + 🧭 주문 현황판";
+    b.firstChild.textContent = "🆕 업데이트 · 12월 15일 · 🤖 AI 비서 「💰 수익·재고」 분석";
     b.addEventListener("click", (e) => { const x = e.target.closest("[data-n]"); if (!x) return; close(); if (x.dataset.n === "go") openHelp("news"); });
     document.body.appendChild(b);
   }, 1000);

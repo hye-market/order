@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script data-nozoom>(function(n,m){if(m&&/iPhone|iPad|iPod|Macintosh/.test(n.userAgent)&&(n.maxTouchPoints>1||!/Macintosh/.test(n.userAgent)))m.setAttribute("content",m.getAttribute("content").replace(/,\s*maximum-scale=[\d.]+/g,"")+",maximum-scale=1")})(navigator,document.querySelector('meta[name="viewport"]'))</script>
 <meta name="google" content="notranslate">
-<meta name="app-build" content="2612150128">
+<meta name="app-build" content="2612150140">
 <title>오더혜 PRO</title>
 <script>try{if(/^#(parcel|택배)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("pc-only");document.title="오더혜 택배센터 PRO";}if(/^#(printer|라벨)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("lp-only");document.title="오더혜 라벨 출력";}}catch(e){}</script>
 <meta name="theme-color" content="#11151b">
@@ -717,6 +717,7 @@ table thead th{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacin
 .ai-chat .msg{display:flex}.ai-chat .msg>div{max-width:82%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.55}
 .ai-chat .bot>div{background:var(--card2);border-top-left-radius:4px}.ai-chat .me{justify-content:flex-end}.ai-chat .me>div{background:var(--primary);color:#fff;border-top-right-radius:4px}
 .ai-ex{display:flex;flex-wrap:wrap;gap:5px}
+.ai-cost{margin-top:6px;font-size:10.5px;opacity:.65}.ai-meter{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin:10px 0 4px}.ai-meter>div{height:100%;background:var(--primary)}
 @media(max-width:640px){.crm-t th:nth-child(3),.crm-t td:nth-child(3){display:none}.fv-bar .lbl{display:none}}
 </style>
 </head>
@@ -2794,7 +2795,7 @@ function openParcelHelp() {
     onMount: (r) => { r.querySelector(".modal").style.maxWidth = "560px"; } });
 }
 const HELP = [
-  { id: "news", tab: "🆕 업데이트", steps: [["12월 15일 · 👥 고객관리 · 🤖 AI 경영비서", "위쪽에 「👥 고객」과 「🤖 비서」 버튼이 생겼어요. 고객관리는 지난 주문까지 모두 더한 고객 목록이에요 — 👑VVIP·💎VIP·🟢단골·🌱신규·⚪일반 등급과 💤휴면·⏰다시 올 때를 자동으로 나누고, 메모의 #태그로 모아 보고, 다시 연락할 고객에게 보낼 문구를 복사해요. 고객 이름을 누르면 「고객 카드」에 전체 주문 기록·자주 산 상품·사이즈가 보여요. AI 경영비서는 오늘의 브리핑(오늘·어제·이번 주·이번 달 매출과 할 일), 상품·라방 추천(TOP 10·뜨는 상품·단골템·식은 상품·잘 되는 요일과 시간), 고객 챙기기, 「💬 물어보기」(예: 지난달 밴드 매출 얼마야?)를 해요. 지금은 주문 기록을 자동 분석하는 방식이라 요금이 없어요."], ["12월 11일 · 고객 정산서 카톡 문구는 그날 주문만", "당일 주문 화면에서 「고객 정산서」로 고객을 골라 「카톡용 복사」를 누르면 이제 그날 주문만 담겨요(예전엔 그 달 주문이 모두 나왔어요). 엑셀·달러 정산서도 같아요. 제목 옆에 「📅 날짜 주문만」이 보여요. 여러 날 주문을 한꺼번에 보내려면 「전체 날짜」를 켜고 복사하면 돼요."], ["12월 9일 · 업데이트 소식 24시간 표시", "업데이트가 나오면 24시간 동안 앱을 열 때마다 아래쪽에 「🆕 업데이트」 알림이 뜨고, 위쪽 「사용법」 버튼에 빨간 NEW 표시가 붙어요. 사용법 창도 이 「🆕 업데이트」 탭이 먼저 열려요. ✕를 누르면 이번에만 닫혀요. 24시간이 지나면 알림은 사라지고 이 탭에 기록으로 남아요."], ["12월 9일 · 틱톡 최근 아이디 지우기", "💬 댓글 화면의 틱톡 「최근 아이디」 옆 ✕로 필요 없는 아이디를 지울 수 있어요. 틱톡 주소를 붙여 넣어도 @아이디로 깔끔하게 정리돼서 같은 아이디가 겹치지 않아요."], ["12월 9일 · 🛍 쇼핑몰 주소·QR", "위쪽 🛍 쇼핑몰에서 미니몰(라이브 주문 페이지) 주소와 방송 주소를 QR과 함께 보고, 복사·QR 저장·QR 인쇄를 할 수 있어요. 미니몰 주문은 「오더혜로 가져오기」 한 번이면 주문과 고객 연락처·주소가 들어와요. 미니몰 서버의 손님 주소는 48시간 뒤 자동으로 지워져요."], ["12월 9일 · 틱톡 댓글 | 유튜브 댓글 나눠 보기", "둘 다 연결하면 댓글이 틱톡 칸과 유튜브 칸으로 나뉘어 따로 쌓여요. 목록 위 버튼으로 틱톡만 · 유튜브만 · 섞어 보기도 돼요."], ["12월 9일 · 틱톡·유튜브 동시 라방 댓글", "💬 댓글 화면에 틱톡 칸과 유튜브 칸이 따로 생겼어요. 둘 다 「연결」하면 두 곳 댓글이 한 목록에 섞여 올라오고, 줄마다 틱톡/유튜브 표시가 붙어요. 라벨에도 작게 찍혀요."], ["12월 9일 · 로그인이 빨라졌어요", "로그인하거나 앱을 다시 열면 주문 화면이 더 빨리 떠요. 가게 확인과 주문·고객 불러오기를 한꺼번에 하고, 주문이 많아도 나눠서 동시에 받아요. 폰 신호가 약할 때 「서버 연결 도구를 불러오지 못했어요」가 뜨던 것도 막았어요. 화면·데이터는 그대로예요."], ["12월 9일 · 엑셀 도구는 화면이 뜬 뒤에", "엑셀 도구는 주문 화면이 뜬 다음에 받아요(그만큼 로그인이 빨라요). 앱을 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."], ["12월 9일 · 새 버전 확인이 가벼워졌어요", "새 버전이 나왔는지 볼 때 파일 앞부분만 확인해요. 라방 중 카톡에 다녀올 때마다 쓰던 데이터(약 0.5MB)가 거의 없어졌어요. 새 버전이 나오면 아래쪽에 「새로고침」 알림이 떠요."], ["12월 9일 · 라방 댓글 바로 연결", "댓글 기능을 쓰는 가게는 앱을 열 때 댓글 서버를 미리 깨워 둬요. 「연결」을 누르면 바로 붙어요(예전엔 처음에 30초쯤 걸릴 수 있었어요)."], ["12월 9일 · 입금 차액 고객 칸", "「₩ 입금 차액 고객」 칸이 비어 있어도 다른 칸처럼 「데이터 없음」으로 보여요."], ["12월 9일 · 폰·태블릿 입력칸 확대 막기", "아이폰·아이패드에서 이름·상품·가격 칸을 눌러도 화면이 저절로 커지지 않아요. 두 손가락으로 크게 보기는 그대로 돼요."]] },   /*ohye-news*/
+  { id: "news", tab: "🆕 업데이트", steps: [["12월 15일 · 🧠 진짜 AI 연결 · ☀️ 아침 브리핑 알림", "🤖 비서의 「⚙ AI 연결」에서 Anthropic API 키를 넣으면 「💬 물어보기」에서 Claude가 가게 데이터를 보고 답하고 전략을 제안해요(한 달 한도 설정, 넘으면 자동 멈춤). 매일 아침 8시 51분에는 휴대폰으로 「☀️ 오더혜 브리핑」(어제 매출·이번 달 대비·미입금·보관·연락할 단골·오늘의 한마디)이 와요."], ["12월 15일 · 👥 고객관리 · 🤖 AI 경영비서", "위쪽에 「👥 고객」과 「🤖 비서」 버튼이 생겼어요. 고객관리는 지난 주문까지 모두 더한 고객 목록이에요 — 👑VVIP·💎VIP·🟢단골·🌱신규·⚪일반 등급과 💤휴면·⏰다시 올 때를 자동으로 나누고, 메모의 #태그로 모아 보고, 다시 연락할 고객에게 보낼 문구를 복사해요. 고객 이름을 누르면 「고객 카드」에 전체 주문 기록·자주 산 상품·사이즈가 보여요. AI 경영비서는 오늘의 브리핑(오늘·어제·이번 주·이번 달 매출과 할 일), 상품·라방 추천(TOP 10·뜨는 상품·단골템·식은 상품·잘 되는 요일과 시간), 고객 챙기기, 「💬 물어보기」(예: 지난달 밴드 매출 얼마야?)를 해요. 지금은 주문 기록을 자동 분석하는 방식이라 요금이 없어요."], ["12월 11일 · 고객 정산서 카톡 문구는 그날 주문만", "당일 주문 화면에서 「고객 정산서」로 고객을 골라 「카톡용 복사」를 누르면 이제 그날 주문만 담겨요(예전엔 그 달 주문이 모두 나왔어요). 엑셀·달러 정산서도 같아요. 제목 옆에 「📅 날짜 주문만」이 보여요. 여러 날 주문을 한꺼번에 보내려면 「전체 날짜」를 켜고 복사하면 돼요."], ["12월 9일 · 업데이트 소식 24시간 표시", "업데이트가 나오면 24시간 동안 앱을 열 때마다 아래쪽에 「🆕 업데이트」 알림이 뜨고, 위쪽 「사용법」 버튼에 빨간 NEW 표시가 붙어요. 사용법 창도 이 「🆕 업데이트」 탭이 먼저 열려요. ✕를 누르면 이번에만 닫혀요. 24시간이 지나면 알림은 사라지고 이 탭에 기록으로 남아요."], ["12월 9일 · 틱톡 최근 아이디 지우기", "💬 댓글 화면의 틱톡 「최근 아이디」 옆 ✕로 필요 없는 아이디를 지울 수 있어요. 틱톡 주소를 붙여 넣어도 @아이디로 깔끔하게 정리돼서 같은 아이디가 겹치지 않아요."], ["12월 9일 · 🛍 쇼핑몰 주소·QR", "위쪽 🛍 쇼핑몰에서 미니몰(라이브 주문 페이지) 주소와 방송 주소를 QR과 함께 보고, 복사·QR 저장·QR 인쇄를 할 수 있어요. 미니몰 주문은 「오더혜로 가져오기」 한 번이면 주문과 고객 연락처·주소가 들어와요. 미니몰 서버의 손님 주소는 48시간 뒤 자동으로 지워져요."], ["12월 9일 · 틱톡 댓글 | 유튜브 댓글 나눠 보기", "둘 다 연결하면 댓글이 틱톡 칸과 유튜브 칸으로 나뉘어 따로 쌓여요. 목록 위 버튼으로 틱톡만 · 유튜브만 · 섞어 보기도 돼요."], ["12월 9일 · 틱톡·유튜브 동시 라방 댓글", "💬 댓글 화면에 틱톡 칸과 유튜브 칸이 따로 생겼어요. 둘 다 「연결」하면 두 곳 댓글이 한 목록에 섞여 올라오고, 줄마다 틱톡/유튜브 표시가 붙어요. 라벨에도 작게 찍혀요."], ["12월 9일 · 로그인이 빨라졌어요", "로그인하거나 앱을 다시 열면 주문 화면이 더 빨리 떠요. 가게 확인과 주문·고객 불러오기를 한꺼번에 하고, 주문이 많아도 나눠서 동시에 받아요. 폰 신호가 약할 때 「서버 연결 도구를 불러오지 못했어요」가 뜨던 것도 막았어요. 화면·데이터는 그대로예요."], ["12월 9일 · 엑셀 도구는 화면이 뜬 뒤에", "엑셀 도구는 주문 화면이 뜬 다음에 받아요(그만큼 로그인이 빨라요). 앱을 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."], ["12월 9일 · 새 버전 확인이 가벼워졌어요", "새 버전이 나왔는지 볼 때 파일 앞부분만 확인해요. 라방 중 카톡에 다녀올 때마다 쓰던 데이터(약 0.5MB)가 거의 없어졌어요. 새 버전이 나오면 아래쪽에 「새로고침」 알림이 떠요."], ["12월 9일 · 라방 댓글 바로 연결", "댓글 기능을 쓰는 가게는 앱을 열 때 댓글 서버를 미리 깨워 둬요. 「연결」을 누르면 바로 붙어요(예전엔 처음에 30초쯤 걸릴 수 있었어요)."], ["12월 9일 · 입금 차액 고객 칸", "「₩ 입금 차액 고객」 칸이 비어 있어도 다른 칸처럼 「데이터 없음」으로 보여요."], ["12월 9일 · 폰·태블릿 입력칸 확대 막기", "아이폰·아이패드에서 이름·상품·가격 칸을 눌러도 화면이 저절로 커지지 않아요. 두 손가락으로 크게 보기는 그대로 돼요."]] },   /*ohye-news*/
   { id: "crm", tab: "👥 고객관리", steps: [
     ["여는 법", "위쪽 「👥 고객」 버튼(또는 주소 끝에 #고객)을 누르면 고객관리 화면이 열려요. ✕ 닫기나 Esc로 주문 화면에 돌아와요."],
     ["고객 목록", "지난 주문까지 모두 더한 누적 구매·주문한 방송 횟수·마지막 주문(며칠 전·평균 며칠마다)·미입금이 한 줄에 보여요. 위쪽 칩으로 등급·💤휴면·⏰다시 올 때·미입금만 골라 보고, 검색칸에 이름·메모·연락처를 쓰면 바로 걸러져요. 정렬은 최근 주문·누적 금액·방송 횟수·오래 안 온 순·미입금·이름순이에요."],
@@ -2811,6 +2812,8 @@ const HELP = [
     ["📦 상품·라방 추천", "다음 라방 추천(잘 되는 요일·시간, 앞에 둘 뜨는 상품, 재입고 알릴 단골템, 정리할 식은 상품), 최근 30일 TOP 10(지난 30일 대비·순이익), 🚀 뜨는 상품, 🔁 단골템, 🧊 식은 상품, 요일별 하루 평균 매출 막대를 보여 줘요."],
     ["💛 고객 챙기기", "이번 달 고마운 고객·이번 주 처음 온 고객(💛 인사 복사), 다시 올 때 된 단골·돌아와 주면 좋은 VIP(💬 문구 복사), 입금 확인이 필요한 고객을 모아 줘요."],
     ["💬 물어보기", "「오늘 매출 얼마야?」「지난달 밴드 매출」「11월 베스트 상품」「미입금 누구야?」「VIP 고객 알려줘」「잘 팔리는 요일은?」「이번 달 순이익」처럼 물어보면 바로 계산해서 답해요. 고객 이름을 넣으면 그 고객 카드 요약을 알려 줘요. 기간(오늘·어제·이번 주·지난주·이번 달·지난달·N월·올해·작년·최근 N일)과 채널 이름을 함께 써도 돼요."],
+    ["🧠 진짜 AI 연결", "「⚙ AI 연결」 탭에서 Anthropic API 키를 넣으면 「💬 물어보기」에서 Claude가 가게 데이터(매출·상품·고객 요약)를 보고 사람처럼 답하고 전략을 제안해요. 키는 console.anthropic.com → Billing에서 크레딧 충전 → API Keys → Create Key로 받아요(사장님 계정에서만 넣을 수 있고, 서버에만 저장돼 화면에 다시 안 보여요). 모델은 빠름·저렴(Haiku 5.5, 질문 1번 1~3원)과 더 똑똑(Sonnet 5.5, 20~50원) 중에 고르고, 한 달 한도(기본 5,000원)를 넘으면 자동으로 멈춰요. 물어보기 위쪽에서 「🧠 진짜 AI | ⚙ 자동 계산」을 바꿀 수 있고, 연결이 안 되면 자동 계산으로 대신 답해요. 브리핑의 「🧠 전략 묻기」는 이번 주 전략 3가지와 연락할 고객을 물어봐요."],
+    ["☀️ 아침 알림", "매일 아침 8시 51분에 휴대폰으로 「☀️ 오더혜 브리핑」 알림이 와요 — 어제 매출, 이번 달 누적(지난달 같은 기간 대비), 미입금·보관 상품, 연락해 볼 단골, 오늘의 한마디. 알림을 누르면 이 비서 화면으로 들어와요. 알림 시간 변경·끄기는 Claude 앱의 예약 작업 「오더혜 아침 브리핑」에서 해요."],
     ["숫자 기준", "브리핑·추천은 불러온 주문(최근 3개월) 기준이고, 매출 질문의 지난 달·연 합계는 서버의 월 합계로 계산해요. 고객 누적·방송 횟수는 지난 주문까지 모두 더해요."],
   ] },
   { id: "before", tab: "라방 전", steps: [
@@ -5055,13 +5058,13 @@ function openAI(tab) {
       <button class="btn sm" data-aact="help" title="AI 경영비서 사용법"><i class="ic ic-help"></i><span class="lbl">사용법</span></button>
       <button class="btn sm" data-aact="crm" title="고객관리 열기">👥<span class="lbl">고객</span></button>
       <button class="btn sm primary" data-aact="close" title="주문 화면으로 (Esc)">✕ 닫기</button></div>
-      <div class="fv-tabs" role="tablist"><button data-atab="brief" role="tab">☀️ 오늘의 브리핑</button><button data-atab="prod" role="tab">📦 상품·라방 추천</button><button data-atab="cust" role="tab">💛 고객 챙기기</button><button data-atab="ask" role="tab">💬 물어보기</button></div>
+      <div class="fv-tabs" role="tablist"><button data-atab="brief" role="tab">☀️ 오늘의 브리핑</button><button data-atab="prod" role="tab">📦 상품·라방 추천</button><button data-atab="cust" role="tab">💛 고객 챙기기</button><button data-atab="ask" role="tab">💬 물어보기</button><button data-atab="conn" role="tab">⚙ AI 연결</button></div>
       <div class="fv-body"><div class="fv-in" id="aiBody"></div></div>`;
     document.body.appendChild(root);
     root.addEventListener("click", aiClick);
     root.addEventListener("keydown", (e) => { if (e.target.id === "aiQ" && e.key === "Enter" && !e.isComposing) { e.preventDefault(); aiAsk(e.target.value); } });
   }
-  root.classList.remove("hide"); document.body.style.overflow = "hidden"; aiPaint(); crmLoad();
+  root.classList.remove("hide"); document.body.style.overflow = "hidden"; aiPaint(); crmLoad(); aixBadge(); aixStatus();
   if (AI.tab === "ask") setTimeout(() => { const i = $("#aiQ"); if (i) i.focus(); }, 60);
 }
 function closeAI() { const r = $("#aiRoot"); if (r) r.classList.add("hide"); if (!$("#crmRoot") || $("#crmRoot").classList.contains("hide")) document.body.style.overflow = ""; if (/^#(비서|ai)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
@@ -5104,7 +5107,7 @@ function aiPaint() {
   root.querySelectorAll("[data-atab]").forEach((b) => b.classList.toggle("on", b.dataset.atab === AI.tab));
   const body = $("#aiBody");
   if (AI.tab === "ask") { if (!$("#aiQ")) setHTML(body, aiAskHTML()); else aiChatPaint(); return; }
-  setHTML(body, AI.tab === "brief" ? aiBriefHTML() : AI.tab === "prod" ? aiProdHTML() : aiCustHTML());
+  setHTML(body, AI.tab === "brief" ? aiBriefHTML() : AI.tab === "prod" ? aiProdHTML() : AI.tab === "conn" ? aiConnHTML() : aiCustHTML());
 }
 const tile = (lab, val, sub) => `<div class="metric"><div class="lab">${lab}</div><div class="val" style="font-size:17px">${val}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
 function aiBriefHTML() {
@@ -5126,6 +5129,7 @@ function aiBriefHTML() {
   return `<div class="card pad ai-hero"><div class="ai-hi">☀️ ${hi} 브리핑</div><div class="muted" style="font-size:12.5px">${f.lastLive ? `마지막 방송 ${esc(f.lastLive)}` : "아직 주문 기록이 없어요"} · 숫자는 불러온 주문 기준이에요</div></div>
     <div class="metrics ai-tiles">${tile("오늘", won(f.today), "")}${tile("어제", won(f.yday), "")}${tile("이번 주", won(f.week), `지난주 같은 요일까지 ${won(f.lweek)} ${pctTxt(f.week, f.lweek)}`)}${tile("이번 달", won(f.month), f.lmLoaded ? `지난달 같은 날까지 ${won(f.lmonth)} ${pctTxt(f.month, f.lmonth)}` : "")}</div>
     <div class="card pad"><h3 class="ttl" style="font-size:15px">✅ 오늘 할 일</h3>${todo.length ? todo.map(([t, go, l]) => `<div class="ai-todo"><span>${t}</span><button type="button" class="btn sm" data-ago="${go}"><span class="always" style="display:inline">${l} →</span></button></div>`).join("") : `<div class="muted" style="padding:6px 0">급한 일은 없어요. 다음 라방 준비만 하면 돼요 👍</div>`}</div>
+    ${aixOn() ? `<div class="card pad row between" style="gap:8px"><span>🧠 진짜 AI에게 이번 주 전략을 물어볼까요?</span><button class="btn primary sm" data-aact="brainstorm"><span class="always" style="display:inline">🧠 전략 묻기</span></button></div>` : ""}
     <div class="card pad"><h3 class="ttl" style="font-size:15px">💡 비서의 한마디</h3>${ins.length ? `<ul class="ai-ins">${ins.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<div class="muted">주문이 쌓이면 분석을 알려 드려요.</div>`}</div>`;
 }
 function aiProdHTML() {
@@ -5174,10 +5178,11 @@ function aiCustHTML() {
 // 💬 물어보기 — 규칙으로 알아듣는 질문 (진짜 AI 대화는 API 키 준비되면 연결)
 const AI_EX = ["오늘 매출 얼마야?", "이번 달 매출", "지난달 밴드 매출", "이번 주 베스트 상품", "미입금 누구야?", "VIP 고객 알려줘", "휴면 고객 몇 명?", "가장 잘 팔리는 요일은?", "이번 달 순이익"];
 function aiAskHTML() {
-  return `<div class="card pad ai-chatwrap"><div class="ai-chat" id="aiChat"></div>
+  const on = aixOn(), ai = on && AI.useAI !== false;
+  return `<div class="card pad ai-chatwrap">${on ? `<div class="row" style="gap:8px;align-items:center"><span class="oseg"><button type="button" class="pmb${ai ? " on" : ""}" data-aact="mode" data-v="ai">🧠 진짜 AI</button><button type="button" class="pmb${ai ? "" : " on"}" data-aact="mode" data-v="rule">⚙ 자동 계산 (무료)</button></span><span class="muted" style="font-size:11.5px">${ai ? "Claude가 가게 데이터를 보고 답해요" : "주문 기록을 계산해서 바로 답해요"}</span></div>` : ""}<div class="ai-chat" id="aiChat"></div>
     <div class="ai-ex">${AI_EX.map((x) => `<button type="button" class="tchip" data-aex="${esc(x)}">${esc(x)}</button>`).join("")}</div>
     <div class="row" style="gap:8px;flex-wrap:nowrap"><input class="inp" id="aiQ" placeholder="예) 지난달 인스타 매출 얼마야? / 뚜찌뿌꾸 고객 알려줘" autocomplete="off" enterkeyhint="send"><button class="btn primary" data-aact="send"><span class="always" style="display:inline">보내기</span></button></div>
-    <div class="muted" style="font-size:11px;margin-top:6px">지금은 주문 기록을 계산해서 답하는 자동 비서예요(요금 없음). 진짜 AI 대화는 API 키를 준비하면 연결할 수 있어요.</div></div>`;
+    <div class="muted" style="font-size:11px;margin-top:6px">${on ? "🧠 진짜 AI는 질문마다 몇 원씩 쓰고, 한 달 한도를 넘으면 자동 계산으로 답해요." : `지금은 주문 기록을 계산해서 답하는 자동 비서예요(요금 없음). <button type="button" class="linkbtn" data-atab="conn">⚙ AI 연결</button>에서 진짜 AI(Claude)를 붙일 수 있어요.`}</div></div>`;
 }
 function aiChatPaint() {
   const el = $("#aiChat"); if (!el) return;
@@ -5246,7 +5251,8 @@ function aiAnswer(raw) {
 }
 function aiAsk(text) {
   const t = String(text || "").trim(); if (!t) return; const i = $("#aiQ"); if (i) i.value = "";
-  AI.chat.push({ me: true, h: esc(t) }); let a; try { a = aiAnswer(t); } catch (e) { console.error(e); a = "계산하다가 문제가 생겼어요. 다시 물어봐 주세요."; }
+  if (aixOn() && AI.useAI !== false) { aiAskReal(t); return; }
+  AI.chat.push({ me: true, h: esc(t), c: t }); let a; try { a = aiAnswer(t); } catch (e) { console.error(e); a = "계산하다가 문제가 생겼어요. 다시 물어봐 주세요."; }
   AI.chat.push({ me: false, h: a }); if (AI.chat.length > 60) AI.chat.splice(1, AI.chat.length - 60); aiChatPaint();
 }
 async function aiClick(e) {
@@ -5270,6 +5276,99 @@ async function aiClick(e) {
   else if (a === "crmContact") { closeAI(); openCRM("contact"); }
   else if (a === "help") openHelp("ai");
   else if (a === "send") aiAsk(($("#aiQ") || {}).value);
+  else if (a === "mode") { AI.useAI = b.dataset.v === "ai"; setHTML($("#aiBody"), aiAskHTML()); aiChatPaint(); }
+  else if (a === "brainstorm") { AI.tab = "ask"; AI.useAI = true; setHTML($("#aiBody"), aiAskHTML()); aiPaint(); aiAsk("오늘 브리핑과 가게 데이터를 보고, 이번 주 매출을 올릴 전략 3가지와 오늘 바로 연락할 고객을 알려줘"); }
+  else if (a === "axTest") { AI.tab = "ask"; AI.useAI = true; setHTML($("#aiBody"), aiAskHTML()); aiPaint(); aiAsk("이번 달 매출이 어떤지 한 줄로 알려줘"); }
+  else if (a === "axDel") { if (!(await modal({ title: "진짜 AI 연결 끊기", message: "서버에 저장된 API 키를 지워요. 자동 계산 비서는 그대로 써요.", okText: "연결 끊기", danger: true }))) return; const r = await aixCall({ action: "delKey" }); if (r.ok) { AIX.st = { ...r, at: Date.now() }; toast("진짜 AI 연결을 끊었어요"); } else toast(r.msg || "실패했어요", "err"); aiPaint(); aixBadge(); }
+  else if (a === "axSave") {
+    const key = ($("#axKey") || {}).value ? $("#axKey").value.trim() : "", model = $("#axModel").value, limit = Math.round(Number($("#axLimit").value) || 5000);
+    if (!key && !aixOn()) return toast("Anthropic API 키를 붙여 넣어 주세요", "warn");
+    b.disabled = true; const r = await aixCall({ action: "setKey", key, model, limit }); b.disabled = false;
+    if (r.ok) { AIX.st = { ...r, at: Date.now() }; toast(key ? "🧠 진짜 AI를 연결했어요 — 💬 물어보기에서 써 보세요" : "설정을 저장했어요"); } else toast(r.msg || "연결하지 못했어요", "err");
+    aiPaint(); aixBadge();
+  }
+}
+// ---------- 🧠 진짜 AI(Claude) 연결 — 서버 함수 ai-secretary (키는 서버에만) ----------
+const AIX = { st: null, loading: false, mode: "", busy: false };
+async function aixCall(body) {
+  const { data, error } = await sb.functions.invoke("ai-secretary", { body });
+  if (error) { let m = error.message || "연결 오류"; try { const j = await error.context.json(); if (j && j.msg) return j; } catch (e) {} return { ok: false, code: "net", msg: /Failed to send|fetch|network/i.test(m) ? "AI 서버에 연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요" : m }; }
+  return data || { ok: false, code: "empty", msg: "응답이 없어요" };
+}
+async function aixStatus(force) {
+  if (AIX.loading || (!force && AIX.st && Date.now() - AIX.st.at < 60000)) return AIX.st;
+  AIX.loading = true;
+  try { const r = await aixCall({ action: "status" }); AIX.st = { ...r, at: Date.now() }; } catch (e) { AIX.st = { ok: false, code: "net", msg: String(e.message || e), at: Date.now() }; }
+  AIX.loading = false; aixBadge(); if (AI.tab === "conn") aiPaint(); return AIX.st;
+}
+const aixOn = () => !!(AIX.st && AIX.st.ok && AIX.st.hasKey && AIX.st.status !== "invalid");
+function aixBadge() {
+  const el = $("#aiRoot .fv-sub"); if (!el) return;
+  el.innerHTML = aixOn() ? `🧠 진짜 AI 연결됨 · 이번 달 ${won(AIX.st.used || 0)} / ${won(AIX.st.limit || 0)}` : "주문 기록을 자동 분석해요 · 요금 없음";
+}
+// AI에게 줄 가게 데이터 요약 (JSON, 너무 길지 않게)
+function aiContext(q) {
+  const f = aiFacts(), rows = crmRows(), cfg = crmCfg(), now = new Date();
+  const m = chMonthData(), months = [...m.keys()].sort().slice(-14).map((k) => ({ 월: "20" + k, 합계: Object.values(m.get(k)).reduce((a, b) => a + b, 0), 채널: m.get(k) }));
+  const P = (a, b, n) => [...prodStats(a, b)].sort((x, y) => y[1].q - x[1].q).slice(0, n).map(([k, v]) => ({ 상품: k, 수량: v.q, 매출: v.t, 고객수: v.c.size, 원가: (S.costs || {})[k] ?? null }));
+  const ts = timeStats(90);
+  const gc = (g) => rows.filter((r) => r.grade === g).length;
+  const cust = (r) => ({ 이름: r.n, 등급: GRADE[r.grade][1], 누적: r.total, 방송: r.days, 마지막: r.last, 지난일수: r.since, 평균주기: r.gap ? Math.round(r.gap) : null, 미입금: r.unpaid || 0, 휴면: r.sleepy || undefined, 다시올때: r.due || undefined, 태그: r.tags.length ? r.tags : undefined });
+  const named = rows.filter((r) => r.n.length >= 2 && String(q || "").includes(r.n)).slice(0, 3).map((r) => ({ ...cust(r), 메모: r.memo || undefined, 최근주문: S.orders.filter((o) => o.customerName === r.n && !isExtra(o)).sort((a, b) => cmp(b.date, a.date)).slice(0, 15).map((o) => `${o.date} ${o.productNumber}${o.size ? " " + o.size : ""} x${o.quantity} ${amt(o)}원${o.isPaid ? "" : o.isCard ? " 카드" : " 미입금"}`) }));
+  return JSON.stringify({
+    가게: storeNm(), 오늘: `${toFull(now)} (${DOW_K[now.getDay()]})`, 채널목록: chList(), 불러온주문시작: S.cutoff || "전체",
+    매출요약: { 오늘: f.today, 어제: f.yday, 이번주: f.week, 지난주같은기간: f.lweek, 이번달: f.month, 지난달같은기간: f.lmLoaded ? f.lmonth : null, 마지막방송: f.lastLive },
+    월별매출_채널별: months,
+    미입금: { 고객수: f.unpaid.length, 합계: f.unpaidSum, 목록: f.unpaid.slice(0, 15).map(([n, v]) => ({ 이름: n, 금액: v.t, 부터: v.d })) },
+    킵보관기한지남: f.keepLate.map(([n, d]) => ({ 이름: n, 기한: d })), 보관상품수: f.hold, 원가미등록상품: f.noCost.slice(0, 20),
+    순이익비율_원가없을때: isNaN(Number(S.config.profitRate)) ? 20 : Number(S.config.profitRate),
+    상품_최근30일TOP: P(dshift(-30), dshift(0), 15), 상품_그전30일TOP: P(dshift(-60), dshift(-31), 10), 상품_최근7일TOP: P(dshift(-7), dshift(0), 8),
+    요일별_하루평균매출_90일: Object.fromEntries([1, 2, 3, 4, 5, 6, 0].map((i) => [DOW_K[i], Math.round(ts.avgDow[i])])), 주문몰리는시간: ts.bestHr ? `${ts.bestHr[0]}~${(ts.bestHr[0] + 2) % 24}시` : null,
+    고객등급기준: { VVIP: Number(S.config.vvipLine || 1000000), VIP: Number(S.config.vipLine || 500000), 단골_방송횟수: cfg.regular, 신규_일: cfg.newDays, 휴면_일: cfg.sleep },
+    고객등급수: { VVIP: gc("vvip"), VIP: gc("vip"), 단골: gc("regular"), 신규: gc("new"), 일반: gc("normal"), 휴면: rows.filter((r) => r.sleepy).length, 다시올때: rows.filter((r) => r.due).length },
+    고객_누적상위30: rows.filter((r) => r.days > 0).sort((a, b) => b.total - a.total).slice(0, 30).map(cust),
+    다시연락할고객: rows.filter((r) => (r.due || r.sleepy) && !r.avoid && r.days > 0).sort((a, b) => b.total - a.total).slice(0, 15).map(cust),
+    질문에나온고객: named.length ? named : undefined,
+  });
+}
+async function aiAskReal(t) {
+  if (AIX.busy) return; AIX.busy = true;
+  AI.chat.push({ me: true, h: esc(t), c: t }); const wait = { me: false, h: `<span class="muted">🧠 생각하는 중…</span>`, pending: true }; AI.chat.push(wait); aiChatPaint();
+  let r; try { r = await aixCall({ action: "ask", q: t, ctx: aiContext(t), history: AI.chat.filter((m) => m.c && !m.pending).slice(-7, -1).map((m) => ({ me: m.me, c: m.c })) }); } catch (e) { r = { ok: false, msg: String(e.message || e) }; }
+  AI.chat.splice(AI.chat.indexOf(wait), 1);
+  if (r && r.ok) {
+    if (r.used != null) AIX.st = { ...(AIX.st || {}), ...r, at: Date.now() };
+    const html = esc(r.text || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+    AI.chat.push({ me: false, h: `${html}<div class="ai-cost">🧠 Claude · 약 ${r.krw < 1 ? "1원 미만" : Math.round(r.krw) + "원"} · 이번 달 ${won(r.used || 0)}/${won(r.limit || 0)}</div>`, c: r.text || "" });
+  } else {
+    let fb = ""; try { fb = aiAnswer(t); } catch (e) {}
+    AI.chat.push({ me: false, h: `<span class="c-danger">🧠 ${esc((r && r.msg) || "AI 연결 오류")}</span>${fb ? `<br><span class="muted" style="font-size:12px">⚙ 자동 계산으로 대신 답해요:</span><br>${fb}` : ""}` });
+    if (r && (r.code === "invalid" || r.code === "nokey")) aixStatus(true);
+  }
+  if (AI.chat.length > 60) AI.chat.splice(1, AI.chat.length - 60);
+  AIX.busy = false; aiChatPaint(); aixBadge(); const i = $("#aiQ"); if (i) i.focus();
+}
+function aiConnHTML() {
+  const st = AIX.st, own = !!S.isOwner;
+  if (!st) { aixStatus(); return `<div class="card pad muted">연결 상태를 확인하는 중…</div>`; }
+  if (!st.ok && st.code === "denied") return `<div class="card pad">${esc(st.msg)}</div>`;
+  const models = st.models || { "claude-haiku-5-5": "빠름·저렴 (Haiku 5.5)", "claude-sonnet-5-5": "더 똑똑 (Sonnet 5.5)" };
+  const pct = st.limit ? Math.min(100, Math.round(((st.used || 0) / st.limit) * 100)) : 0;
+  return `<div class="card pad"><h3 class="ttl" style="font-size:15px">🧠 진짜 AI(Claude) 연결 ${aixOn() ? `<span class="gbadge" style="--gc:#1f9d6b">● 연결됨</span>` : st.status === "invalid" ? `<span class="gbadge" style="--gc:#d63031">키 확인 필요</span>` : `<span class="gbadge" style="--gc:#8a8f98">연결 안 됨</span>`}</h3>
+      <div class="muted" style="font-size:12.5px;line-height:1.6">연결하면 「💬 물어보기」에서 Claude가 가게 데이터(매출·상품·고객 요약)를 보고 사람처럼 답하고 조언해요. 키는 서버에만 저장되고 화면에는 다시 보이지 않아요. 한 달 한도를 넘으면 자동으로 멈추고 자동 계산 비서로 답해요.</div>
+      ${st.ok ? `<div class="ai-meter"><div style="width:${pct}%"></div></div><div class="muted" style="font-size:12px">이번 달(${esc(st.month || "")}) 사용 약 <b>${won(st.used || 0)}</b> / 한도 ${won(st.limit || 0)} · 질문 ${st.calls || 0}번 · 모델 ${esc(models[st.model] || st.model)}</div>` : `<div class="c-danger" style="font-size:12.5px">${esc(st.msg || "상태를 불러오지 못했어요")}</div>`}</div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">${aixOn() ? "설정 바꾸기" : "연결하기"}</h3>
+      ${own ? "" : `<div class="c-danger" style="font-size:12.5px;margin-bottom:6px">사장님(관리자) 계정에서만 바꿀 수 있어요.</div>`}
+      <div class="field"><label for="axKey">Anthropic API 키 ${aixOn() ? `<small class="muted">(바꿀 때만 넣어요)</small>` : ""}</label><input class="inp" id="axKey" type="password" autocomplete="off" placeholder="sk-ant-로 시작하는 키" ${own ? "" : "disabled"}></div>
+      <div class="crm-grid" style="margin-top:8px"><div class="field"><label for="axModel">AI 모델</label><select class="inp" id="axModel" ${own ? "" : "disabled"}>${Object.entries(models).map(([k, l]) => `<option value="${k}" ${st.model === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
+        <div class="field"><label for="axLimit">한 달 사용 한도</label><div class="affix"><input class="inp num" id="axLimit" type="number" min="500" step="500" value="${st.limit || 5000}" inputmode="numeric" ${own ? "" : "disabled"}><span>원</span></div></div></div>
+      <div class="muted" style="font-size:11.5px;margin-top:6px">대략: 빠름·저렴(Haiku 5.5)은 질문 1번에 1~3원, 더 똑똑(Sonnet 5.5)은 20~50원 정도예요(데이터 양에 따라 달라요). 실제 요금은 Anthropic 계정에서 빠져요.</div>
+      <div class="row" style="gap:8px;margin-top:10px"><button class="btn primary" data-aact="axSave" ${own ? "" : "disabled"}><span class="always" style="display:inline">${aixOn() ? "저장" : "연결하기"}</span></button>${aixOn() ? `<button class="btn" data-aact="axTest"><span class="always" style="display:inline">시험 질문</span></button><button class="btn" data-aact="axDel" ${own ? "" : "disabled"}><span class="always" style="display:inline">연결 끊기</span></button>` : ""}</div></div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">🔑 API 키 받는 법 (처음 한 번)</h3><ol class="ai-ins" style="padding-left:20px">
+      <li>컴퓨터에서 <b>console.anthropic.com</b>에 들어가 가입·로그인해요 (Claude 앱 계정과 따로예요).</li>
+      <li>왼쪽 <b>Billing(결제)</b>에서 카드를 등록하고 크레딧을 충전해요. 5달러(약 7천 원)면 빠름·저렴 모델로 수천 번 물어볼 수 있어요. 자동 충전은 꺼 두면 안전해요.</li>
+      <li><b>API Keys</b> → <b>Create Key</b> → 이름에 "오더혜" → 만들어진 <b>sk-ant-…</b> 키를 복사해요 (한 번만 보여요).</li>
+      <li>이 화면 「Anthropic API 키」 칸에 붙여 넣고 「연결하기」를 누르면 끝이에요. 키는 카톡·채팅에 붙여 넣지 마세요.</li></ol></div>`;
 }
 // 버튼 · 주소(#고객 #비서) · Esc
 (function crmAiBind() {
@@ -5284,7 +5383,7 @@ async function aiClick(e) {
 
 // ohye-news-bar — 새 업데이트가 있으면 24시간 동안 주문 화면이 뜰 때마다 알려 줘요 (scripts/news.py)
 (function () {
-  const ID = "2612151", K = "ohye-news", DAY = 86400000;
+  const ID = "2612152", K = "ohye-news", DAY = 86400000;
   // 이 기기가 이 업데이트를 처음 본 때부터 24시간
   let at = 0; try { const v = JSON.parse(localStorage.getItem(K + "-at") || "null"); if (v && v.id === ID && v.at > 0) at = v.at; else { at = Date.now(); localStorage.setItem(K + "-at", JSON.stringify({ id: ID, at })); } } catch (e) {}
   const live = () => at > 0 && Date.now() - at < DAY;
@@ -5302,7 +5401,7 @@ async function aiClick(e) {
     const b = document.createElement("div"); b.id = "ohNews";
     b.style.cssText = "position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:290;display:flex;align-items:center;gap:8px;max-width:94vw;box-sizing:border-box;padding:9px 10px 9px 14px;border-radius:14px;background:#2b2236;color:#fff;font:600 13px/1.35 Pretendard,system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.28)";
     b.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><button type="button" data-n="go" style="flex:none;border:0;border-radius:9px;padding:6px 10px;background:#e9789a;color:#fff;font-weight:800;cursor:pointer">자세히</button><button type="button" data-n="x" aria-label="닫기" style="flex:none;border:0;background:none;color:#cfc6dc;font-size:16px;cursor:pointer">✕</button>`;
-    b.firstChild.textContent = "🆕 업데이트 · 12월 15일 · 👥 고객관리 · 🤖 AI 경영비서";
+    b.firstChild.textContent = "🆕 업데이트 · 12월 15일 · 🧠 진짜 AI 연결 · ☀️ 아침 브리핑 알림";
     b.addEventListener("click", (e) => { const x = e.target.closest("[data-n]"); if (!x) return; close(); if (x.dataset.n === "go") openHelp("news"); });
     document.body.appendChild(b);
   }, 1000);

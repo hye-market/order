@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script data-nozoom>(function(n,m){if(m&&/iPhone|iPad|iPod|Macintosh/.test(n.userAgent)&&(n.maxTouchPoints>1||!/Macintosh/.test(n.userAgent)))m.setAttribute("content",m.getAttribute("content").replace(/,\s*maximum-scale=[\d.]+/g,"")+",maximum-scale=1")})(navigator,document.querySelector('meta[name="viewport"]'))</script>
 <meta name="google" content="notranslate">
-<meta name="app-build" content="2612150140">
+<meta name="app-build" content="2612150143">
 <title>오더혜 PRO</title>
 <script>try{if(/^#(parcel|택배)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("pc-only");document.title="오더혜 택배센터 PRO";}if(/^#(printer|라벨)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("lp-only");document.title="오더혜 라벨 출력";}}catch(e){}</script>
 <meta name="theme-color" content="#11151b">
@@ -5096,7 +5096,7 @@ function prodStats(a, b) {
 function timeStats(days) {
   const L = ordIn(dshift(-days), dshift(0)).filter((o) => !isExtra(o));
   const byDow = Array(7).fill(0), byHr = Array(24).fill(0), liveDays = Array(7).fill(0), seen = new Set();
-  L.forEach((o) => { const d = new Date(shortToFull(o.date) + "T00:00:00"); byDow[d.getDay()] += amt(o); if (!seen.has(o.date)) { seen.add(o.date); liveDays[d.getDay()]++; } if (o.createdAt) byHr[new Date(o.createdAt).getHours()] += amt(o); });
+  L.forEach((o) => { const d = new Date(shortToFull(o.date) + "T00:00:00"); byDow[d.getDay()] += amt(o); if (!seen.has(o.date)) { seen.add(o.date); liveDays[d.getDay()]++; } if (o.createdAt) { const cd = new Date(o.createdAt); if (toShort(cd) === o.date) byHr[cd.getHours()] += amt(o); } /* 방송 날 실제로 입력된 주문만 (옮겨 온 주문 시간은 빼요) */ });
   const avgDow = byDow.map((v, i) => (liveDays[i] ? v / liveDays[i] : 0));
   const bestDow = avgDow.map((v, i) => [i, v]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]);
   let bestHr = null; for (let h = 0; h < 24; h++) { const v = byHr[h] + byHr[(h + 1) % 24]; if (v > 0 && (!bestHr || v > bestHr[1])) bestHr = [h, v]; }

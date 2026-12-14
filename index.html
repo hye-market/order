@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script data-nozoom>(function(n,m){if(m&&/iPhone|iPad|iPod|Macintosh/.test(n.userAgent)&&(n.maxTouchPoints>1||!/Macintosh/.test(n.userAgent)))m.setAttribute("content",m.getAttribute("content").replace(/,\s*maximum-scale=[\d.]+/g,"")+",maximum-scale=1")})(navigator,document.querySelector('meta[name="viewport"]'))</script>
 <meta name="google" content="notranslate">
-<meta name="app-build" content="2612092136">
+<meta name="app-build" content="2612150128">
 <title>오더혜 PRO</title>
 <script>try{if(/^#(parcel|택배)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("pc-only");document.title="오더혜 택배센터 PRO";}if(/^#(printer|라벨)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("lp-only");document.title="오더혜 라벨 출력";}}catch(e){}</script>
 <meta name="theme-color" content="#11151b">
@@ -672,6 +672,52 @@ table thead th{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacin
 .difst{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--bg2,rgba(127,127,127,.12));color:var(--muted);white-space:nowrap;vertical-align:middle}.difst.ok{color:#16a34a;background:rgba(22,163,74,.1)}.difst.re{color:#d97706;background:rgba(217,119,6,.14)}.difst small{font-weight:400}
 .fslist{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:46vh;overflow:auto}.fsrow{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border);border-radius:10px}.fsrow .l{flex:1;min-width:0;display:flex;flex-direction:column}.fsrow .l small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stab{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+
+/* 👥 고객관리 · 🤖 AI 경영비서 (전체 화면) */
+.fv{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}
+.fv-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 14px;background:var(--card);border-bottom:1px solid var(--border)}
+.fv-ttl{font-size:16px}.fv-sub{font-size:12px}
+.fv-tabs{display:flex;gap:4px;padding:8px 14px 0;background:var(--card);border-bottom:1px solid var(--border);overflow-x:auto}
+.fv-tabs button{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.fv-tabs button.on{color:var(--text);border-bottom-color:var(--primary)}
+.fv-body{flex:1;overflow:auto;padding:14px 14px 60px;-webkit-overflow-scrolling:touch}
+.fv-in{max-width:1180px;margin:0 auto;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.fv-in>*{min-width:0}
+.crm-top{display:grid;gap:10px}
+.crm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cchip,.tchip{font:inherit;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;white-space:nowrap}
+.cchip b{font-variant-numeric:tabular-nums;margin-left:2px}.cchip.on,.tchip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.tchip{font-size:12px;padding:3px 9px;font-weight:500}.tchip small{opacity:.7}
+.crm-tools{gap:8px;flex-wrap:nowrap}.crm-tools #crmQ{flex:1;min-width:0}.crm-tools select{width:auto}
+.crm-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.crm-t td{vertical-align:top}.crm-t .r{text-align:right}.crm-t td.amt{font-variant-numeric:tabular-nums;font-weight:600}
+.crm-nm{font-weight:700;font-size:14px}
+.crm-sub{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;font-size:11.5px}
+.gbadge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;color:var(--gc);background:color-mix(in srgb,var(--gc) 14%,transparent);white-space:nowrap;vertical-align:1px}
+.sbadge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--card2);white-space:nowrap}
+.sbadge.sl{color:#7a6ff0}.sbadge.du{color:#d9822b}.sbadge.up{color:var(--danger,#d63031)}.sbadge.av{color:var(--danger,#d63031)}.sbadge.kp{color:#127a66}
+.tg{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,transparent)}
+.crm-sec summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;list-style:none}.crm-sec summary::-webkit-details-marker{display:none}
+.crm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.crm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.cucard{border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 12px;margin:-2px 0 12px;display:grid;gap:7px;background:color-mix(in srgb,var(--primary) 4%,var(--card))}
+.cu-line{font-size:12.5px;line-height:1.55}.cu-tags,.cu-top{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tagin{height:28px;font-size:12.5px;width:190px}
+.cu-hist summary{cursor:pointer;font-size:12.5px;font-weight:600}.cu-hlist{max-height:220px;overflow:auto;font-size:12px;line-height:1.7;margin-top:6px;font-variant-numeric:tabular-nums}
+.ai-hero .ai-hi{font-size:18px;font-weight:800}
+.ai-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){.ai-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ai-tiles .sub,.ai-li,.ai-todo{font-variant-numeric:tabular-nums}
+.up{color:var(--success,#1f9d6b);font-weight:700}.dn{color:var(--danger,#d63031);font-weight:700}
+.ai-todo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;flex-wrap:wrap}
+.ai-ins{margin:4px 0 0;padding-left:18px;display:grid;gap:6px;font-size:13.5px;line-height:1.5}
+.ai-2{display:grid;gap:12px}@media(min-width:900px){.ai-2{grid-template-columns:1fr 1fr;align-items:start}}
+.ai-li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;flex-wrap:wrap}
+.ai-dow{display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:8px}.ai-dow>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px}.ai-dow .bar{width:100%;max-width:46px;border-radius:6px 6px 2px 2px;background:var(--primary)}
+.ai-chatwrap{display:grid;gap:10px}
+.ai-chat{min-height:280px;max-height:58vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.ai-chat .msg{display:flex}.ai-chat .msg>div{max-width:82%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.55}
+.ai-chat .bot>div{background:var(--card2);border-top-left-radius:4px}.ai-chat .me{justify-content:flex-end}.ai-chat .me>div{background:var(--primary);color:#fff;border-top-right-radius:4px}
+.ai-ex{display:flex;flex-wrap:wrap;gap:5px}
+@media(max-width:640px){.crm-t th:nth-child(3),.crm-t td:nth-child(3){display:none}.fv-bar .lbl{display:none}}
 </style>
 </head>
 <body class="notranslate" translate="no">
@@ -715,6 +761,8 @@ table thead th{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacin
       <button class="btn hide" id="bCmt" title="라방 댓글 — 틱톡·유튜브 댓글이 자동으로 떠요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-4.8a8 8 0 1 1 15.6-3.7z"/></svg><span class="lbl always" style="display:inline">댓글</span></button>
       <button class="btn hide" id="bMall" title="쇼핑몰 주소·QR · 미니몰 주문 가져오기"><span class="always" style="display:inline">🛍</span><span class="lbl">쇼핑몰</span></button>
       <button class="btn hide" id="bLbl" title="라벨 출력"><i class="ic ic-print" style="margin:0"></i><span class="lbl">라벨</span></button>
+      <button class="btn" id="bCrm" title="고객관리 — 등급·전체 기록·태그·다시 연락할 고객"><span class="always" style="display:inline">👥</span><span class="lbl">고객</span></button>
+      <button class="btn" id="bAi" title="AI 경영비서 — 오늘의 브리핑·상품 추천·고객 챙기기·물어보기"><span class="always" style="display:inline">🤖</span><span class="lbl">비서</span></button>
       <button class="btn hide" id="bParcel" title="택배센터"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="lbl always" style="display:inline">택배</span></button>
       <button class="btn" id="bTheme" title="밝게/어둡게"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
       <button class="btn desk-only" id="bLogout" title="로그아웃"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="lbl">로그아웃</span></button>
@@ -2562,7 +2610,7 @@ async function openCustomer(name) {
     ${S.customers[name] ? `<button type="button" class="btn sm" id="cuDel" style="margin-top:10px"><span class="always" style="display:inline">고객 정보 지우기</span></button>` : ""}`;
   let del = false;
   const res = await modal({ title: `👤 ${name}`, bodyHTML: body, okText: "저장",
-    onMount: (r) => { r.querySelector(".modal").style.maxWidth = "520px"; const d = r.querySelector("#cuDel");  const rn = r.querySelector("#cuRetN"); r.querySelector("#cuRetP").addEventListener("click", () => { rn.textContent = Math.min(99, (+rn.textContent || 0) + 1); }); r.querySelector("#cuRetM").addEventListener("click", () => { rn.textContent = Math.max(0, (+rn.textContent || 0) - 1); }); if (d) d.addEventListener("click", () => { if (confirmInline(d, "한 번 더 누르면 지워져요")) { del = true; r.querySelector("#mOk").click(); } }); },
+    onMount: (r) => { r.querySelector(".modal").style.maxWidth = "560px"; fillCustCard(r, name); const d = r.querySelector("#cuDel");  const rn = r.querySelector("#cuRetN"); r.querySelector("#cuRetP").addEventListener("click", () => { rn.textContent = Math.min(99, (+rn.textContent || 0) + 1); }); r.querySelector("#cuRetM").addEventListener("click", () => { rn.textContent = Math.max(0, (+rn.textContent || 0) - 1); }); if (d) d.addEventListener("click", () => { if (confirmInline(d, "한 번 더 누르면 지워져요")) { del = true; r.querySelector("#mOk").click(); } }); },
     validate: () => (del ? { del: true } : { phone: $("#cuPhone").value.trim(), address: $("#cuAddr").value.trim(), memo: $("#cuMemo").value.trim(), vip: $("#cuVip").checked, keep: $("#cuKeep").checked, group: $("#cuGroup").checked, avoid: $("#cuAvoid").checked, caution: $("#cuCaution").checked, ret: +($("#cuRetN") || {}).textContent || 0, ship: (document.querySelector('input[name="cuShip"]:checked') || {}).value || "auto" }) });
   if (!res) return;
   try {
@@ -2746,7 +2794,25 @@ function openParcelHelp() {
     onMount: (r) => { r.querySelector(".modal").style.maxWidth = "560px"; } });
 }
 const HELP = [
-  { id: "news", tab: "🆕 업데이트", steps: [["12월 11일 · 고객 정산서 카톡 문구는 그날 주문만", "당일 주문 화면에서 「고객 정산서」로 고객을 골라 「카톡용 복사」를 누르면 이제 그날 주문만 담겨요(예전엔 그 달 주문이 모두 나왔어요). 엑셀·달러 정산서도 같아요. 제목 옆에 「📅 날짜 주문만」이 보여요. 여러 날 주문을 한꺼번에 보내려면 「전체 날짜」를 켜고 복사하면 돼요."], ["12월 9일 · 업데이트 소식 24시간 표시", "업데이트가 나오면 24시간 동안 앱을 열 때마다 아래쪽에 「🆕 업데이트」 알림이 뜨고, 위쪽 「사용법」 버튼에 빨간 NEW 표시가 붙어요. 사용법 창도 이 「🆕 업데이트」 탭이 먼저 열려요. ✕를 누르면 이번에만 닫혀요. 24시간이 지나면 알림은 사라지고 이 탭에 기록으로 남아요."], ["12월 9일 · 틱톡 최근 아이디 지우기", "💬 댓글 화면의 틱톡 「최근 아이디」 옆 ✕로 필요 없는 아이디를 지울 수 있어요. 틱톡 주소를 붙여 넣어도 @아이디로 깔끔하게 정리돼서 같은 아이디가 겹치지 않아요."], ["12월 9일 · 🛍 쇼핑몰 주소·QR", "위쪽 🛍 쇼핑몰에서 미니몰(라이브 주문 페이지) 주소와 방송 주소를 QR과 함께 보고, 복사·QR 저장·QR 인쇄를 할 수 있어요. 미니몰 주문은 「오더혜로 가져오기」 한 번이면 주문과 고객 연락처·주소가 들어와요. 미니몰 서버의 손님 주소는 48시간 뒤 자동으로 지워져요."], ["12월 9일 · 틱톡 댓글 | 유튜브 댓글 나눠 보기", "둘 다 연결하면 댓글이 틱톡 칸과 유튜브 칸으로 나뉘어 따로 쌓여요. 목록 위 버튼으로 틱톡만 · 유튜브만 · 섞어 보기도 돼요."], ["12월 9일 · 틱톡·유튜브 동시 라방 댓글", "💬 댓글 화면에 틱톡 칸과 유튜브 칸이 따로 생겼어요. 둘 다 「연결」하면 두 곳 댓글이 한 목록에 섞여 올라오고, 줄마다 틱톡/유튜브 표시가 붙어요. 라벨에도 작게 찍혀요."], ["12월 9일 · 로그인이 빨라졌어요", "로그인하거나 앱을 다시 열면 주문 화면이 더 빨리 떠요. 가게 확인과 주문·고객 불러오기를 한꺼번에 하고, 주문이 많아도 나눠서 동시에 받아요. 폰 신호가 약할 때 「서버 연결 도구를 불러오지 못했어요」가 뜨던 것도 막았어요. 화면·데이터는 그대로예요."], ["12월 9일 · 엑셀 도구는 화면이 뜬 뒤에", "엑셀 도구는 주문 화면이 뜬 다음에 받아요(그만큼 로그인이 빨라요). 앱을 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."], ["12월 9일 · 새 버전 확인이 가벼워졌어요", "새 버전이 나왔는지 볼 때 파일 앞부분만 확인해요. 라방 중 카톡에 다녀올 때마다 쓰던 데이터(약 0.5MB)가 거의 없어졌어요. 새 버전이 나오면 아래쪽에 「새로고침」 알림이 떠요."], ["12월 9일 · 라방 댓글 바로 연결", "댓글 기능을 쓰는 가게는 앱을 열 때 댓글 서버를 미리 깨워 둬요. 「연결」을 누르면 바로 붙어요(예전엔 처음에 30초쯤 걸릴 수 있었어요)."], ["12월 9일 · 입금 차액 고객 칸", "「₩ 입금 차액 고객」 칸이 비어 있어도 다른 칸처럼 「데이터 없음」으로 보여요."], ["12월 9일 · 폰·태블릿 입력칸 확대 막기", "아이폰·아이패드에서 이름·상품·가격 칸을 눌러도 화면이 저절로 커지지 않아요. 두 손가락으로 크게 보기는 그대로 돼요."]] },   /*ohye-news*/
+  { id: "news", tab: "🆕 업데이트", steps: [["12월 15일 · 👥 고객관리 · 🤖 AI 경영비서", "위쪽에 「👥 고객」과 「🤖 비서」 버튼이 생겼어요. 고객관리는 지난 주문까지 모두 더한 고객 목록이에요 — 👑VVIP·💎VIP·🟢단골·🌱신규·⚪일반 등급과 💤휴면·⏰다시 올 때를 자동으로 나누고, 메모의 #태그로 모아 보고, 다시 연락할 고객에게 보낼 문구를 복사해요. 고객 이름을 누르면 「고객 카드」에 전체 주문 기록·자주 산 상품·사이즈가 보여요. AI 경영비서는 오늘의 브리핑(오늘·어제·이번 주·이번 달 매출과 할 일), 상품·라방 추천(TOP 10·뜨는 상품·단골템·식은 상품·잘 되는 요일과 시간), 고객 챙기기, 「💬 물어보기」(예: 지난달 밴드 매출 얼마야?)를 해요. 지금은 주문 기록을 자동 분석하는 방식이라 요금이 없어요."], ["12월 11일 · 고객 정산서 카톡 문구는 그날 주문만", "당일 주문 화면에서 「고객 정산서」로 고객을 골라 「카톡용 복사」를 누르면 이제 그날 주문만 담겨요(예전엔 그 달 주문이 모두 나왔어요). 엑셀·달러 정산서도 같아요. 제목 옆에 「📅 날짜 주문만」이 보여요. 여러 날 주문을 한꺼번에 보내려면 「전체 날짜」를 켜고 복사하면 돼요."], ["12월 9일 · 업데이트 소식 24시간 표시", "업데이트가 나오면 24시간 동안 앱을 열 때마다 아래쪽에 「🆕 업데이트」 알림이 뜨고, 위쪽 「사용법」 버튼에 빨간 NEW 표시가 붙어요. 사용법 창도 이 「🆕 업데이트」 탭이 먼저 열려요. ✕를 누르면 이번에만 닫혀요. 24시간이 지나면 알림은 사라지고 이 탭에 기록으로 남아요."], ["12월 9일 · 틱톡 최근 아이디 지우기", "💬 댓글 화면의 틱톡 「최근 아이디」 옆 ✕로 필요 없는 아이디를 지울 수 있어요. 틱톡 주소를 붙여 넣어도 @아이디로 깔끔하게 정리돼서 같은 아이디가 겹치지 않아요."], ["12월 9일 · 🛍 쇼핑몰 주소·QR", "위쪽 🛍 쇼핑몰에서 미니몰(라이브 주문 페이지) 주소와 방송 주소를 QR과 함께 보고, 복사·QR 저장·QR 인쇄를 할 수 있어요. 미니몰 주문은 「오더혜로 가져오기」 한 번이면 주문과 고객 연락처·주소가 들어와요. 미니몰 서버의 손님 주소는 48시간 뒤 자동으로 지워져요."], ["12월 9일 · 틱톡 댓글 | 유튜브 댓글 나눠 보기", "둘 다 연결하면 댓글이 틱톡 칸과 유튜브 칸으로 나뉘어 따로 쌓여요. 목록 위 버튼으로 틱톡만 · 유튜브만 · 섞어 보기도 돼요."], ["12월 9일 · 틱톡·유튜브 동시 라방 댓글", "💬 댓글 화면에 틱톡 칸과 유튜브 칸이 따로 생겼어요. 둘 다 「연결」하면 두 곳 댓글이 한 목록에 섞여 올라오고, 줄마다 틱톡/유튜브 표시가 붙어요. 라벨에도 작게 찍혀요."], ["12월 9일 · 로그인이 빨라졌어요", "로그인하거나 앱을 다시 열면 주문 화면이 더 빨리 떠요. 가게 확인과 주문·고객 불러오기를 한꺼번에 하고, 주문이 많아도 나눠서 동시에 받아요. 폰 신호가 약할 때 「서버 연결 도구를 불러오지 못했어요」가 뜨던 것도 막았어요. 화면·데이터는 그대로예요."], ["12월 9일 · 엑셀 도구는 화면이 뜬 뒤에", "엑셀 도구는 주문 화면이 뜬 다음에 받아요(그만큼 로그인이 빨라요). 앱을 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."], ["12월 9일 · 새 버전 확인이 가벼워졌어요", "새 버전이 나왔는지 볼 때 파일 앞부분만 확인해요. 라방 중 카톡에 다녀올 때마다 쓰던 데이터(약 0.5MB)가 거의 없어졌어요. 새 버전이 나오면 아래쪽에 「새로고침」 알림이 떠요."], ["12월 9일 · 라방 댓글 바로 연결", "댓글 기능을 쓰는 가게는 앱을 열 때 댓글 서버를 미리 깨워 둬요. 「연결」을 누르면 바로 붙어요(예전엔 처음에 30초쯤 걸릴 수 있었어요)."], ["12월 9일 · 입금 차액 고객 칸", "「₩ 입금 차액 고객」 칸이 비어 있어도 다른 칸처럼 「데이터 없음」으로 보여요."], ["12월 9일 · 폰·태블릿 입력칸 확대 막기", "아이폰·아이패드에서 이름·상품·가격 칸을 눌러도 화면이 저절로 커지지 않아요. 두 손가락으로 크게 보기는 그대로 돼요."]] },   /*ohye-news*/
+  { id: "crm", tab: "👥 고객관리", steps: [
+    ["여는 법", "위쪽 「👥 고객」 버튼(또는 주소 끝에 #고객)을 누르면 고객관리 화면이 열려요. ✕ 닫기나 Esc로 주문 화면에 돌아와요."],
+    ["고객 목록", "지난 주문까지 모두 더한 누적 구매·주문한 방송 횟수·마지막 주문(며칠 전·평균 며칠마다)·미입금이 한 줄에 보여요. 위쪽 칩으로 등급·💤휴면·⏰다시 올 때·미입금만 골라 보고, 검색칸에 이름·메모·연락처를 쓰면 바로 걸러져요. 정렬은 최근 주문·누적 금액·방송 횟수·오래 안 온 순·미입금·이름순이에요."],
+    ["등급", "👑VVIP·💎VIP는 누적 구매 금액, 🟢단골은 주문한 방송 횟수(기본 3번), 🌱신규는 첫 주문 뒤 기간(기본 30일), 💤휴면은 마지막 주문 뒤 기간(기본 45일)으로 자동으로 나눠요. ⏰다시 올 때는 2번 이상 산 고객이 평소 주기의 1.5배가 지나도 안 오면 붙어요. 기준은 「등급 기준·문구」 탭에서 바꿔요(VIP 금액은 라벨·댓글 배지와 같은 기준)."],
+    ["태그", "고객 메모에 #66사이즈 #아들5살처럼 #을 붙여 쓰면 태그가 돼요. 목록 위 태그 칩을 누르면 그 태그 고객만 보여요. 고객 카드의 「＋ 태그」로도 넣을 수 있어요(저장을 눌러야 남아요)."],
+    ["고객 카드", "고객 이름을 누르면 원래 고객 정보 창 위쪽에 「고객 카드」가 붙어요 — 등급·상태, 방송 횟수·상품 수·처음/마지막 주문·평균 주기, 자주 고른 사이즈, 자주 산 상품, 「📜 전체 주문 기록」(지난 주문 포함, 최근 400건)."],
+    ["다시 연락할 고객", "⏰ 다시 올 때 된 단골, 💤 휴면 VIP·단골, 💤 휴면 일반 고객을 누적 금액 순으로 보여 줘요. 「💬 문구 복사」로 카톡·DM에 붙여 넣고 「✓ 연락함」을 누르면 14일 동안 목록에서 빠져요(되돌리기 가능). 「이 목록 문구 한꺼번에 복사」는 고객마다 ▶ 이름 줄로 나눠 복사해요. 거파 고객은 빠져요."],
+    ["문구 바꾸기", "「등급 기준·문구」 탭에서 다시 연락 문구와 감사 인사 문구를 고쳐요. {이름} {가게} {일수} {마지막} {누적}이 고객마다 바뀌어 들어가요."],
+    ["엑셀", "위쪽 「엑셀」로 고객 전체(등급·상태·누적·방송 횟수·처음/마지막 주문·평균 주기·미입금·태그·연락처·메모)를 받아요."],
+  ] },
+  { id: "ai", tab: "🤖 AI 비서", steps: [
+    ["여는 법", "위쪽 「🤖 비서」 버튼(또는 주소 끝에 #비서)을 눌러요. 주문 기록을 자동으로 계산하는 비서라 요금이 없어요. 진짜 AI 대화(Claude)는 API 키를 준비하면 나중에 연결할 수 있어요."],
+    ["☀️ 오늘의 브리핑", "오늘·어제·이번 주·이번 달 매출(지난주·지난달 같은 기간 대비 ▲▼%), 오늘 할 일(미입금·킵 보관 기한 지남·다시 연락할 단골·보관 상품·원가 미등록)과 바로 가는 버튼, 비서의 한마디(잘 되는 요일·시간, 1등 상품, 새 고객)를 보여 줘요."],
+    ["📦 상품·라방 추천", "다음 라방 추천(잘 되는 요일·시간, 앞에 둘 뜨는 상품, 재입고 알릴 단골템, 정리할 식은 상품), 최근 30일 TOP 10(지난 30일 대비·순이익), 🚀 뜨는 상품, 🔁 단골템, 🧊 식은 상품, 요일별 하루 평균 매출 막대를 보여 줘요."],
+    ["💛 고객 챙기기", "이번 달 고마운 고객·이번 주 처음 온 고객(💛 인사 복사), 다시 올 때 된 단골·돌아와 주면 좋은 VIP(💬 문구 복사), 입금 확인이 필요한 고객을 모아 줘요."],
+    ["💬 물어보기", "「오늘 매출 얼마야?」「지난달 밴드 매출」「11월 베스트 상품」「미입금 누구야?」「VIP 고객 알려줘」「잘 팔리는 요일은?」「이번 달 순이익」처럼 물어보면 바로 계산해서 답해요. 고객 이름을 넣으면 그 고객 카드 요약을 알려 줘요. 기간(오늘·어제·이번 주·지난주·이번 달·지난달·N월·올해·작년·최근 N일)과 채널 이름을 함께 써도 돼요."],
+    ["숫자 기준", "브리핑·추천은 불러온 주문(최근 3개월) 기준이고, 매출 질문의 지난 달·연 합계는 서버의 월 합계로 계산해요. 고객 누적·방송 횟수는 지난 주문까지 모두 더해요."],
+  ] },
   { id: "before", tab: "라방 전", steps: [
     ["앱 열기", "컴퓨터·태블릿·폰 중 쓸 기기에서 이 앱을 열고 아이디·비밀번호로 로그인해요. 위쪽에 「● 실시간 동기화」가 보이면 모든 기기가 같은 주문을 봐요. 로그인하면 가게 확인과 주문·고객 불러오기를 한꺼번에 해서 바로 열려요(주문이 많거나 폰 신호가 약해도 빨라요). 엑셀 도구는 주문 화면이 뜬 뒤에 받아요 — 막 열자마자 엑셀 버튼을 누르면 「준비하고 있어요」가 뜰 수 있는데 2~3초 뒤 다시 누르면 돼요."],
     ["날짜 확인", "「주문 입력」 옆 날짜가 오늘인지 봐요. 달력에서 굵은 날짜는 주문이 있는 날이에요."],
@@ -4759,9 +4825,466 @@ async function boot() {
   const { data } = await sb.auth.getSession();
   if (data && data.session) startApp(data.session); else showLogin();
 }
+// ===== 👥 고객관리 · 🤖 AI 경영비서 (혜마켓 오더혜 PRO) =====
+// 고객 전체 기록은 서버 함수 customer_stats()로 (불러오지 않은 지난 주문까지), 메모의 #태그를 태그로 써요.
+const DEFAULT_CRM_MSG = "{이름}님 안녕하세요, {가게}예요 😊\n마지막으로 들러 주신 지 {일수}일이 됐네요. 요즘 새로 들어온 상품이 많아요!\n이번 라방에도 놀러 오세요. 늘 고맙습니다 💛";
+const DEFAULT_THX_MSG = "{이름}님, 이번 달도 {가게}와 함께해 주셔서 정말 고마워요 💛\n다음 라방에서도 반갑게 만나요!";
+const CRM = { tab: "list", q: "", f: "all", sort: "recent", tag: "", stats: null, ok: null, loading: false, at: 0, limit: 150 };
+const crmCfg = () => ({ regular: Number(S.config.crmRegular) || 3, newDays: Number(S.config.crmNewDays) || 30, sleep: Number(S.config.crmSleep) || 45, msg: S.config.crmMsg || DEFAULT_CRM_MSG, thx: S.config.crmThx || DEFAULT_THX_MSG });
+const memoTags = (memo) => [...new Set((String(memo || "").match(/#[^\s#,.!?]+/g) || []).map((t) => t.slice(1)))];
+const storeNm = () => (S.config.storeName || "").trim() || "저희 가게";
+const daysBetween = (a, b) => { if (!a || !b) return 0; return Math.round((new Date(shortToFull(b) + "T00:00:00") - new Date(shortToFull(a) + "T00:00:00")) / 864e5); };
+const fillMsg = (tpl, r) => String(tpl || "").replace(/\{이름\}/g, r.n).replace(/\{가게\}/g, storeNm()).replace(/\{일수\}/g, r.since != null ? r.since : "").replace(/\{마지막\}/g, r.last || "").replace(/\{누적\}/g, won(r.total || 0));
+async function crmLoad(force) {
+  if (CRM.loading) return; if (!force && CRM.stats && Date.now() - CRM.at < 60000) return;
+  CRM.loading = true;
+  try { const rows = await q(sb.rpc("customer_stats")); CRM.stats = new Map((rows || []).map((r) => [r.name, { days: +r.days || 0, items: +r.items || 0, total: +r.total || 0, first: r.first_date || "", last: r.last_date || "", unpaid: +r.unpaid || 0, orders: +r.orders || 0 }])); CRM.ok = true; }
+  catch (e) { console.warn("customer_stats", e); CRM.stats = null; CRM.ok = false; }
+  CRM.loading = false; CRM.at = Date.now(); crmPaint(); aiPaint();
+}
+// 불러온 주문으로 계산 (서버 함수가 없을 때·방금 들어온 주문 반영용)
+function crmLocal() {
+  const m = new Map();
+  for (const o of S.orders) { const n = o.customerName; if (!n) continue; let r = m.get(n); if (!r) { r = { ds: new Set(), items: 0, total: 0, first: "", last: "", unpaid: 0, orders: 0 }; m.set(n, r); }
+    r.total += amt(o); if (!o.isPaid && !o.isCard) r.unpaid += amt(o);
+    if (!isExtra(o) && o.date) { r.ds.add(o.date); r.items += Number(o.quantity) || 0; r.orders++; if (!r.first || o.date < r.first) r.first = o.date; if (o.date > r.last) r.last = o.date; } }
+  m.forEach((r) => { r.days = r.ds.size; delete r.ds; }); return m;
+}
+function crmRows() {
+  const loc = crmLocal(), cfg = crmCfg(), names = new Set([...loc.keys(), ...Object.keys(S.customers || {})]);
+  if (CRM.stats) CRM.stats.forEach((v, n) => names.add(n));
+  (S.custArchive || []).forEach((a) => names.add(a.customerName));
+  const arch = new Map((S.custArchive || []).map((a) => [a.customerName, Number(a.total) || 0]));
+  const contacted = S.config.crmContacted || {}, today = toShort(new Date());
+  const out = [];
+  names.forEach((n) => {
+    if (!n) return;
+    const sv = CRM.stats && CRM.stats.get(n), lv = loc.get(n);
+    // 서버 기록이 기본, 방금 들어온 주문(서버 기록 뒤)은 불러온 주문으로 보정
+    const b = sv ? { ...sv } : lv ? { ...lv } : { days: 0, items: 0, total: 0, first: "", last: "", unpaid: 0, orders: 0 };
+    if (sv && lv) { if (lv.last > b.last) b.last = lv.last; if (lv.days > b.days && !CRM.ok) b.days = lv.days; b.unpaid = lv.unpaid; }
+    else if (!sv && !CRM.ok) b.total += (S.olderTotals || {})[n] || 0;
+    b.total += arch.get(n) || 0;
+    const info = (S.customers || {})[n] || {}, t = tierMark({ tot: b.total }, n);
+    const since = b.last ? daysSince(b.last) : null, firstAgo = b.first ? daysSince(b.first) : null;
+    const grade = t.vvip ? "vvip" : t.vip ? "vip" : b.days >= cfg.regular ? "regular" : b.days >= 1 && firstAgo != null && firstAgo <= cfg.newDays ? "new" : b.days >= 1 ? "normal" : "info";
+    const sleepy = b.days >= 1 && since != null && since > cfg.sleep;
+    const gap = b.days >= 2 ? daysBetween(b.first, b.last) / (b.days - 1) : null;
+    const due = !sleepy && gap != null && gap > 0 && since >= Math.max(7, Math.round(gap * 1.5));
+    const cAt = contacted[n] || ""; const cRecent = cAt && daysSince(cAt) <= 14;
+    out.push({ n, ...b, since, firstAgo, grade, sleepy, gap, due, avoid: isAvoid(n), caution: isCaution(n), keep: (S.config.keepNames || []).includes(n), tags: memoTags(info.memo), memo: info.memo || "", phone: info.phone || "", cAt, cRecent, today });
+  });
+  return out;
+}
+const GRADE = { vvip: ["👑", "VVIP", "#b8860b"], vip: ["💎", "VIP", "#5b7cfa"], regular: ["🟢", "단골", "#1f9d6b"], new: ["🌱", "신규", "#2bb3c0"], normal: ["⚪", "일반", "#8a8f98"], info: ["📇", "정보만", "#8a8f98"] };
+const gradeBadge = (r) => { const g = GRADE[r.grade]; return `<span class="gbadge" style="--gc:${g[2]}">${g[0]} ${g[1]}</span>`; };
+const stateBadges = (r) => [r.sleepy ? `<span class="sbadge sl" title="${crmCfg().sleep}일 넘게 주문이 없어요">💤 휴면</span>` : "", r.due ? `<span class="sbadge du" title="평소 ${Math.round(r.gap)}일마다 오시는데 ${r.since}일째예요">⏰ 다시 올 때</span>` : "", r.unpaid > 0 ? `<span class="sbadge up">미입금 ${won(r.unpaid)}</span>` : "", r.avoid ? `<span class="sbadge av">🚫 거파</span>` : "", r.keep ? `<span class="sbadge kp">🔖 킵</span>` : ""].join("");
+const agoTxt = (d) => (d == null ? "" : d <= 0 ? "오늘" : d === 1 ? "어제" : `${d}일 전`);
+
+// ---------- 👥 고객관리 화면 ----------
+function openCRM(tab) {
+  if (tab) CRM.tab = tab;
+  let root = $("#crmRoot");
+  if (!root) {
+    root = document.createElement("div"); root.id = "crmRoot"; root.className = "fv hide";
+    root.innerHTML = `<div class="fv-bar"><b class="fv-ttl">👥 고객관리</b><span class="muted fv-sub" id="crmSub"></span><span style="flex:1"></span>
+      <button class="btn sm" data-cact="excel" title="고객 목록 엑셀로 받기"><i class="ic ic-down"></i><span class="lbl">엑셀</span></button>
+      <button class="btn sm" data-cact="help" title="고객관리 사용법"><i class="ic ic-help"></i><span class="lbl">사용법</span></button>
+      <button class="btn sm" data-cact="ai" title="AI 경영비서 열기">🤖<span class="lbl">비서</span></button>
+      <button class="btn sm primary" data-cact="close" title="주문 화면으로 (Esc)">✕ 닫기</button></div>
+      <div class="fv-tabs" role="tablist"><button data-ctab="list" role="tab">고객 목록</button><button data-ctab="contact" role="tab">다시 연락할 고객</button><button data-ctab="rules" role="tab">등급 기준·문구</button></div>
+      <div class="fv-body"><div class="fv-in" id="crmBody"></div></div>`;
+    document.body.appendChild(root);
+    root.addEventListener("click", crmClick); root.addEventListener("input", crmInput); root.addEventListener("change", crmInput);
+  }
+  root.classList.remove("hide"); document.body.style.overflow = "hidden"; crmPaint(); crmLoad();
+}
+function closeCRM() { const r = $("#crmRoot"); if (r) r.classList.add("hide"); if (!$("#aiRoot") || $("#aiRoot").classList.contains("hide")) document.body.style.overflow = ""; if (/^#(고객|crm)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
+function crmPaint() {
+  const root = $("#crmRoot"); if (!root || root.classList.contains("hide")) return;
+  root.querySelectorAll("[data-ctab]").forEach((b) => b.classList.toggle("on", b.dataset.ctab === CRM.tab));
+  const rows = crmRows(), body = $("#crmBody");
+  $("#crmSub").textContent = `${rows.filter((r) => r.days > 0).length}명${CRM.loading ? " · 기록 불러오는 중…" : CRM.ok === false ? " · 불러온 주문 기준" : " · 전체 기간 기록"}`;
+  const keepQ = document.activeElement && document.activeElement.id === "crmQ" ? [document.activeElement.selectionStart] : null;
+  if (CRM.tab === "list") setHTML(body, crmListHTML(rows));
+  else if (CRM.tab === "contact") setHTML(body, crmContactHTML(rows));
+  else setHTML(body, crmRulesHTML());
+  if (keepQ) { const i = $("#crmQ"); if (i) { i.focus(); try { i.setSelectionRange(keepQ[0], keepQ[0]); } catch (e) {} } }
+}
+function crmListHTML(rows) {
+  const cnt = (f) => rows.filter(f).length, buyers = rows.filter((r) => r.days > 0);
+  const F = [["all", "전체", buyers.length], ["vvip", "👑 VVIP", cnt((r) => r.grade === "vvip")], ["vip", "💎 VIP", cnt((r) => r.grade === "vip")], ["regular", "🟢 단골", cnt((r) => r.grade === "regular")], ["new", "🌱 신규", cnt((r) => r.grade === "new")], ["normal", "⚪ 일반", cnt((r) => r.grade === "normal")], ["sleep", "💤 휴면", cnt((r) => r.sleepy)], ["due", "⏰ 다시 올 때", cnt((r) => r.due)], ["unpaid", "미입금", cnt((r) => r.unpaid > 0)], ["info", "📇 정보만", cnt((r) => r.grade === "info")]];
+  const tagCount = new Map(); rows.forEach((r) => r.tags.forEach((t) => tagCount.set(t, (tagCount.get(t) || 0) + 1)));
+  const tags = [...tagCount].sort((a, b) => b[1] - a[1]).slice(0, 16);
+  let L = rows.filter((r) => (CRM.f === "all" ? r.days > 0 : CRM.f === "sleep" ? r.sleepy : CRM.f === "due" ? r.due : CRM.f === "unpaid" ? r.unpaid > 0 : r.grade === CRM.f));
+  if (CRM.tag) L = L.filter((r) => r.tags.includes(CRM.tag));
+  const qq = CRM.q.trim().toLowerCase(); if (qq) L = rows.filter((r) => (r.n + " " + r.memo + " " + r.phone).toLowerCase().includes(qq) && (!CRM.tag || r.tags.includes(CRM.tag)));
+  const S_ = { recent: (a, b) => cmp(b.last, a.last) || b.total - a.total, total: (a, b) => b.total - a.total, days: (a, b) => b.days - a.days || b.total - a.total, old: (a, b) => cmp(a.last || "99", b.last || "99"), name: (a, b) => cmp(a.n, b.n), unpaid: (a, b) => b.unpaid - a.unpaid };
+  L.sort(S_[CRM.sort] || S_.recent);
+  const sum = L.reduce((s, r) => s + r.total, 0);
+  const head = `<div class="card pad crm-top"><div class="crm-chips">${F.map(([k, l, n]) => `<button type="button" class="cchip${CRM.f === k ? " on" : ""}" data-cf="${k}">${l} <b>${n}</b></button>`).join("")}</div>
+    <div class="row crm-tools"><input class="inp" id="crmQ" placeholder="🔍 이름·메모·연락처·#태그 찾기" value="${esc(CRM.q)}" autocomplete="off">
+    <select class="inp" id="crmSort" title="정렬">${[["recent", "최근 주문순"], ["total", "누적 금액순"], ["days", "방송 많이 온 순"], ["old", "오래 안 온 순"], ["unpaid", "미입금 많은 순"], ["name", "이름순"]].map(([v, l]) => `<option value="${v}" ${CRM.sort === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    ${tags.length ? `<div class="crm-tags"><span class="muted" style="font-size:11.5px">태그</span>${tags.map(([t, n]) => `<button type="button" class="tchip${CRM.tag === t ? " on" : ""}" data-ctag="${esc(t)}">#${esc(t)} <small>${n}</small></button>`).join("")}${CRM.tag ? `<button type="button" class="tchip" data-ctag="">✕ 태그 풀기</button>` : ""}</div>` : `<div class="muted" style="font-size:11.5px">💡 고객 메모에 <b>#66사이즈 #아들5살</b>처럼 쓰면 태그로 모아 볼 수 있어요.</div>`}</div>`;
+  const list = L.slice(0, CRM.limit).map((r) => `<tr><td><button type="button" class="linkbtn crm-nm" data-cust="${esc(r.n)}">${esc(r.n)}</button> ${gradeBadge(r)}<div class="crm-sub">${stateBadges(r)}${r.tags.map((t) => `<span class="tg">#${esc(t)}</span>`).join("")}</div></td>
+    <td class="r amt">${won(r.total)}</td><td class="r">${r.days ? `${r.days}회` : "-"}<div class="crm-sub muted">${r.items ? `${r.items}개` : ""}</div></td><td>${r.last ? `${esc(r.last)}<div class="crm-sub muted">${agoTxt(r.since)}${r.gap ? ` · 평균 ${Math.round(r.gap)}일마다` : ""}</div>` : "-"}</td>
+    <td class="r">${r.unpaid > 0 ? `<b class="c-danger">${won(r.unpaid)}</b>` : `<span class="muted">-</span>`}</td>
+    <td class="r"><button type="button" class="btn sm" data-cmsg="${esc(r.n)}" title="안부·재방문 안내 문구 복사"><span class="always" style="display:inline">💬 문구</span></button></td></tr>`).join("");
+  return head + `<div class="card"><div class="row between" style="padding:10px 14px 0"><b>${F.find((x) => x[0] === CRM.f)[1]}${CRM.tag ? ` · #${esc(CRM.tag)}` : ""}${qq ? ` · “${esc(CRM.q)}”` : ""} ${L.length}명</b><span class="muted" style="font-size:12px">누적 합계 ${won(sum)}</span></div>
+    <div class="tablewrap"><table class="crm-t"><thead><tr><th>고객</th><th class="r">누적 구매</th><th class="r">방송</th><th>마지막 주문</th><th class="r">미입금</th><th class="r">연락</th></tr></thead><tbody>${list || `<tr><td colspan="6" class="muted" style="text-align:center;padding:24px">해당하는 고객이 없어요</td></tr>`}</tbody></table></div>
+    ${L.length > CRM.limit ? `<div style="text-align:center;padding:10px"><button class="btn sm" data-cact="more">더 보기 (${L.length - CRM.limit}명 더)</button></div>` : ""}</div>`;
+}
+function crmContactHTML(rows) {
+  const cfg = crmCfg(), ok = (r) => !r.avoid && !r.cRecent && r.days > 0;
+  const due = rows.filter((r) => r.due && ok(r)).sort((a, b) => b.total - a.total);
+  const sleepTop = rows.filter((r) => r.sleepy && ok(r) && ["vvip", "vip", "regular"].includes(r.grade)).sort((a, b) => b.total - a.total);
+  const sleepEtc = rows.filter((r) => r.sleepy && ok(r) && !["vvip", "vip", "regular"].includes(r.grade)).sort((a, b) => b.total - a.total);
+  const done = rows.filter((r) => r.cRecent).sort((a, b) => cmp(b.cAt, a.cAt));
+  const sec = (ttl, sub, L, open = true) => `<details class="card pad crm-sec" ${open ? "open" : ""}><summary><b>${ttl}</b> <span class="muted">${L.length}명 · ${sub}</span>${L.length ? `<button type="button" class="btn sm" data-call="${esc(L.map((r) => r.n).join("\u0001"))}" style="margin-left:auto"><span class="always" style="display:inline">📋 이 목록 문구 한꺼번에 복사</span></button>` : ""}</summary>
+    ${L.length ? L.slice(0, 80).map((r) => `<div class="crm-row"><div><button type="button" class="linkbtn crm-nm" data-cust="${esc(r.n)}">${esc(r.n)}</button> ${gradeBadge(r)} <span class="muted" style="font-size:12px">마지막 ${esc(r.last)} (${agoTxt(r.since)})${r.gap ? ` · 평균 ${Math.round(r.gap)}일마다` : ""} · 누적 ${won(r.total)}</span>${r.phone ? ` <span class="muted" style="font-size:12px">· ☎ ${esc(r.phone)}</span>` : ""}</div>
+      <div class="row" style="gap:6px;flex-wrap:nowrap"><button type="button" class="btn sm" data-cmsg="${esc(r.n)}"><span class="always" style="display:inline">💬 문구 복사</span></button><button type="button" class="btn sm" data-cdone="${esc(r.n)}" title="연락했다고 표시 — 14일 동안 이 목록에서 빠져요"><span class="always" style="display:inline">✓ 연락함</span></button></div></div>`).join("") : `<div class="muted" style="padding:10px 0">지금은 없어요 👍</div>`}</details>`;
+  return `<div class="card pad"><div class="muted" style="font-size:12.5px;line-height:1.6">평소 주기보다 오래 안 오신 단골과, ${cfg.sleep}일 넘게 주문이 없는 휴면 고객이에요. 「💬 문구 복사」로 카톡·DM에 붙여 넣고 「✓ 연락함」을 누르면 14일 동안 목록에서 빠져요. 거파 고객은 빼요. 문구는 「등급 기준·문구」 탭에서 바꿔요.</div></div>`
+    + sec("⏰ 다시 올 때 된 단골", "평소 주기의 1.5배가 지났어요", due) + sec("💤 휴면 VIP·단골", `${cfg.sleep}일 넘게 주문 없음`, sleepTop) + sec("💤 휴면 일반 고객", `${cfg.sleep}일 넘게 주문 없음`, sleepEtc, false)
+    + (done.length ? `<details class="card pad crm-sec"><summary><b>✓ 최근 연락한 고객</b> <span class="muted">${done.length}명 · 14일 지나면 다시 목록에 나와요</span></summary>${done.map((r) => `<div class="crm-row"><span>${esc(r.n)} <span class="muted" style="font-size:12px">${esc(r.cAt)} 연락</span></span><button type="button" class="btn sm" data-cundo="${esc(r.n)}"><span class="always" style="display:inline">되돌리기</span></button></div>`).join("")}</details>` : "");
+}
+function crmRulesHTML() {
+  const c = S.config, cfg = crmCfg(), ro = S.canWrite === false ? "disabled" : "";
+  const n = (id, lab, v, unit) => `<div class="field"><label for="${id}">${lab}</label><div class="affix"><input class="inp num" id="${id}" type="number" min="0" value="${v}" inputmode="numeric" ${ro}><span>${unit}</span></div></div>`;
+  return `<div class="card pad"><h3 class="ttl" style="font-size:15px">등급 기준</h3><div class="muted" style="font-size:12px;margin:-2px 0 10px">누적 구매는 지난 주문까지 모두 더해요. VIP 금액은 라벨·댓글 배지의 등급과 같은 기준이에요.</div>
+    <div class="crm-grid">${n("crVvip", "👑 VVIP — 누적 구매", Number(c.vvipLine || 1000000), "원 이상")}${n("crVip", "💎 VIP — 누적 구매", Number(c.vipLine || 500000), "원 이상")}${n("crReg", "🟢 단골 — 주문한 방송", cfg.regular, "번 이상")}${n("crNew", "🌱 신규 — 첫 주문 뒤", cfg.newDays, "일 이내")}${n("crSleep", "💤 휴면 — 마지막 주문 뒤", cfg.sleep, "일 넘게")}</div>
+    <div class="muted" style="font-size:11.5px;margin-top:6px">⏰ 다시 올 때: 2번 이상 산 고객이 평소 주문 간격의 1.5배(최소 7일)가 지나도 안 오면 표시돼요.</div></div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">💬 다시 연락 문구</h3><div class="muted" style="font-size:11.5px;margin:-2px 0 6px">바뀌는 칸: {이름} {가게} {일수} {마지막} {누적}</div><textarea class="inp" id="crMsg" rows="4" style="width:100%" ${ro}>${esc(cfg.msg)}</textarea>
+    <h3 class="ttl" style="font-size:15px;margin-top:12px">💛 감사 인사 문구 <small class="muted" style="font-weight:400">(AI 비서 「고객 챙기기」의 이번 달 고마운 고객)</small></h3><textarea class="inp" id="crThx" rows="3" style="width:100%" ${ro}>${esc(cfg.thx)}</textarea>
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn primary" data-cact="saveRules" ${ro}><span class="always" style="display:inline">저장</span></button><button class="btn" data-cact="resetMsg" ${ro}><span class="always" style="display:inline">문구 기본값으로</span></button></div></div>`;
+}
+async function crmCopy(names) {
+  const rows = new Map(crmRows().map((r) => [r.n, r])), cfg = crmCfg();
+  const L = names.map((n) => rows.get(n)).filter(Boolean); if (!L.length) return;
+  const txt = L.length === 1 ? fillMsg(cfg.msg, L[0]) : L.map((r) => `▶ ${r.n}${r.phone ? ` (${r.phone})` : ""}\n${fillMsg(cfg.msg, r)}`).join("\n\n");
+  if (await copyText(txt)) toast(L.length === 1 ? `💬 ${L[0].n}님 문구를 복사했어요` : `💬 ${L.length}명 문구를 한꺼번에 복사했어요 (고객마다 ▶ 이름 줄로 나뉘어요)`);
+}
+async function crmMark(n, on) {
+  if (S.canWrite === false) return toast("보기 전용 계정이에요", "warn");
+  const m = { ...(S.config.crmContacted || {}) }; if (on) m[n] = toShort(new Date()); else delete m[n];
+  for (const k of Object.keys(m)) if (daysSince(m[k]) > 60) delete m[k]; // 오래된 표시는 정리
+  await patchConfig({ crmContacted: m }); toast(on ? `✓ ${n}님 연락함 — 14일 동안 목록에서 빠져요` : `${n}님을 다시 목록에 넣었어요`); crmPaint();
+}
+async function crmClick(e) {
+  const b = e.target.closest("[data-cact],[data-ctab],[data-cf],[data-ctag],[data-cust],[data-cmsg],[data-call],[data-cdone],[data-cundo]"); if (!b) return;
+  if (b.dataset.ctab) { CRM.tab = b.dataset.ctab; CRM.limit = 150; crmPaint(); return; }
+  if (b.dataset.cf) { CRM.f = b.dataset.cf; CRM.q = ""; CRM.limit = 150; crmPaint(); return; }
+  if (b.dataset.ctag != null && b.hasAttribute("data-ctag")) { CRM.tag = CRM.tag === b.dataset.ctag ? "" : b.dataset.ctag; crmPaint(); return; }
+  if (b.dataset.cust) { e.preventDefault(); await openCustomer(b.dataset.cust); crmPaint(); return; }
+  if (b.dataset.cmsg) { crmCopy([b.dataset.cmsg]); return; }
+  if (b.dataset.call) { crmCopy(b.dataset.call.split("\u0001")); return; }
+  if (b.dataset.cdone) { crmMark(b.dataset.cdone, true); return; }
+  if (b.dataset.cundo) { crmMark(b.dataset.cundo, false); return; }
+  const a = b.dataset.cact;
+  if (a === "close") closeCRM();
+  else if (a === "ai") { closeCRM(); openAI(); }
+  else if (a === "help") openHelp("crm");
+  else if (a === "more") { CRM.limit += 300; crmPaint(); }
+  else if (a === "excel") crmExcel();
+  else if (a === "resetMsg") { $("#crMsg").value = DEFAULT_CRM_MSG; $("#crThx").value = DEFAULT_THX_MSG; toast("기본 문구를 넣었어요 — 「저장」을 눌러야 바뀌어요"); }
+  else if (a === "saveRules") {
+    if (S.canWrite === false) return toast("보기 전용 계정이에요", "warn");
+    const v = (id, d) => { const x = Math.round(Number($(id).value)); return x > 0 ? x : d; };
+    const vvip = v("#crVvip", 1000000), vipL = v("#crVip", 500000);
+    if (vvip < vipL) return toast("VVIP 금액은 VIP 금액보다 커야 해요", "warn");
+    const msg = $("#crMsg").value.trim(), thx = $("#crThx").value.trim();
+    await patchConfig({ vvipLine: vvip, vipLine: vipL, crmRegular: v("#crReg", 3), crmNewDays: v("#crNew", 30), crmSleep: v("#crSleep", 45), crmMsg: msg && msg !== DEFAULT_CRM_MSG ? msg : "", crmThx: thx && thx !== DEFAULT_THX_MSG ? thx : "" });
+    toast("등급 기준과 문구를 저장했어요"); crmPaint();
+  }
+}
+function crmInput(e) {
+  if (e.target.id === "crmQ") { CRM.q = e.target.value; clearTimeout(crmInput.t); crmInput.t = setTimeout(crmPaint, 160); }
+  else if (e.target.id === "crmSort" && e.type === "change") { CRM.sort = e.target.value; crmPaint(); }
+}
+function crmExcel() {
+  if (!window.XLSX) { if (window.ohXLSX) ohXLSX(); toast("엑셀 도구를 준비하고 있어요. 2~3초 뒤 다시 눌러 주세요", "warn"); return; }
+  const rows = crmRows().filter((r) => r.days > 0 || r.phone || r.memo).sort((a, b) => b.total - a.total).map((r, i) => ({ 순번: i + 1, 고객명: r.n, 등급: GRADE[r.grade][1], 상태: [r.sleepy ? "휴면" : "", r.due ? "다시 올 때" : "", r.avoid ? "거파" : "", r.keep ? "킵" : ""].filter(Boolean).join(", "), 누적구매: r.total, 주문한방송: r.days, 상품수: r.items, 첫주문: r.first, 마지막주문: r.last, 지난일수: r.since == null ? "" : r.since, 평균주기일: r.gap ? Math.round(r.gap) : "", 미입금: r.unpaid, 태그: r.tags.join(" "), 연락처: r.phone, 메모: r.memo }));
+  const wb = XLSX.utils.book_new(), ws = XLSX.utils.json_to_sheet(rows); XLSX.utils.book_append_sheet(wb, ws, "고객관리");
+  XLSX.writeFile(wb, `고객관리_${toFull(new Date())}.xlsx`); toast(`📥 고객 ${rows.length}명을 엑셀로 받았어요`);
+}
+// 👤 고객 정보 창에 「고객 카드」(등급·전체 기록·자주 산 상품·태그) 붙이기
+async function fillCustCard(r, name) {
+  const box = document.createElement("div"); box.className = "cucard"; box.innerHTML = `<div class="muted" style="font-size:12px">📇 고객 카드 불러오는 중…</div>`;
+  const anchor = r.querySelector(".metrics"); if (!anchor) return; anchor.insertAdjacentElement("afterend", box);
+  const memoEl = r.querySelector("#cuMemo");
+  const drawTags = () => { const tg = memoTags(memoEl ? memoEl.value : ""); const el = box.querySelector(".cu-tags"); if (el) el.innerHTML = tg.map((t) => `<span class="tg">#${esc(t)}</span>`).join("") + `<button type="button" class="tchip" data-addtag>＋ 태그</button>`; };
+  if (!CRM.stats && CRM.ok !== false) crmLoad(); // 기다리지 않고 (끝나면 목록이 다시 그려져요)
+  const local = S.orders.filter((o) => o.customerName === name).sort((a, b) => cmp(b.date, a.date)).map((o) => ({ date: o.date, product_number: o.productNumber, size: o.size, quantity: o.quantity, unit_price: o.unitPrice, is_paid: o.isPaid, is_card: o.isCard, channel: o.channel }));
+  const draw = (hist, srv) => {
+  const row = crmRows().find((x) => x.n === name);
+  const items = hist.filter((h) => h.product_number !== SHIP_NAME && Number(h.unit_price) >= 0);
+  const pc = new Map(); items.forEach((h) => { const k = String(h.product_number || "").trim(); if (!k) return; const v = pc.get(k) || { q: 0, t: 0, d: new Set() }; v.q += Number(h.quantity) || 0; v.t += (Number(h.quantity) || 0) * (Number(h.unit_price) || 0); v.d.add(h.date); pc.set(k, v); });
+  const top = [...pc].sort((a, b) => b[1].q - a[1].q || b[1].t - a[1].t).slice(0, 6);
+  const sizes = new Map(); items.forEach((h) => { const s = String(h.size || "").trim(); if (s) sizes.set(s, (sizes.get(s) || 0) + (Number(h.quantity) || 0)); });
+  const sz = [...sizes].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s]) => s);
+  const chs = new Map(); hist.forEach((h) => { const c = h.channel || chList()[0]; chs.set(c, (chs.get(c) || 0) + 1); });
+  const r0 = row || { grade: "info", days: 0, items: 0, first: "", last: "", since: null, gap: null };
+  box.innerHTML = `<div class="row" style="gap:6px;flex-wrap:wrap;align-items:center">${gradeBadge(r0)}${stateBadges(r0)}</div>
+    <div class="cu-line">${r0.days ? `방송 <b>${r0.days}번</b> · 상품 <b>${r0.items}개</b> · 처음 ${esc(r0.first)} · 마지막 ${esc(r0.last)} (${agoTxt(r0.since)})${r0.gap ? ` · 평균 <b>${Math.round(r0.gap)}일</b>마다` : ""}` : "아직 주문 기록이 없어요"}${sz.length ? ` · 자주 고른 사이즈 <b>${sz.map(esc).join(", ")}</b>` : ""}${chs.size > 1 ? ` · 채널 ${[...chs].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${esc(c)} ${n}`).join(", ")}` : ""}</div>
+    <div class="cu-tags"></div>
+    ${top.length ? `<div class="cu-top"><span class="muted" style="font-size:11.5px">자주 산 상품</span> ${top.map(([k, v]) => `<span class="tchip" title="${v.d.size}번의 방송에서 ${v.q}개 · ${won(v.t)}">${esc(k)} <small>${v.q}</small></span>`).join("")}</div>` : ""}
+    ${hist.length ? `<details class="cu-hist"><summary>📜 전체 주문 기록 ${hist.length >= 400 ? "최근 400건" : `${hist.length}건`} ${srv ? "(지난 주문 포함)" : "(불러온 주문 · 지난 기록 불러오는 중…)"}</summary><div class="cu-hlist">${hist.map((h) => `<div><span class="muted">${esc(h.date)}</span> ${esc(h.product_number || "")}${h.size ? ` <span class="muted">${esc(h.size)}</span>` : ""} × ${Number(h.quantity) || 0} <b>${won((Number(h.quantity) || 0) * (Number(h.unit_price) || 0))}</b> ${h.is_paid ? `<span class="c-success">입금</span>` : h.is_card ? `<span class="c-primary">카드</span>` : `<span class="c-danger">미입금</span>`}</div>`).join("")}</div></details>` : ""}`;
+  drawTags(); };
+  draw(local, false);
+  const late = (ms) => new Promise((_, no) => setTimeout(() => no(new Error("timeout")), ms));
+  try { const h = (await Promise.race([late(8000), q(sb.from("orders").select("date,product_number,size,quantity,unit_price,is_paid,is_card,channel").eq("shop_id", SHOP).eq("customer_name", name).order("date", { ascending: false }).limit(400))])) || []; if (box.isConnected) draw(h, true); }
+  catch (er) { const d = box.querySelector(".cu-hist summary"); if (d) d.textContent = d.textContent.replace("· 지난 기록 불러오는 중…", "· 지난 기록은 못 불러왔어요"); }
+  if (memoEl) memoEl.addEventListener("input", drawTags);
+  box.addEventListener("click", (ev) => {
+    if (!ev.target.closest("[data-addtag]")) return;
+    const wrap = box.querySelector(".cu-tags"); if (wrap.querySelector("input")) return;
+    const inp = document.createElement("input"); inp.className = "inp tagin"; inp.placeholder = "태그 (예: 66사이즈) → Enter"; wrap.appendChild(inp); inp.focus();
+    const add = () => { const t = inp.value.trim().replace(/^#/, "").replace(/[\s#,]+/g, ""); if (t && memoEl && !memoTags(memoEl.value).includes(t)) { memoEl.value = (memoEl.value.trim() + " #" + t).trim(); } drawTags(); if (t) toast(`#${t} 태그를 넣었어요 — 「저장」을 눌러야 남아요`); };
+    inp.addEventListener("keydown", (k) => { if (k.key === "Enter") { k.preventDefault(); add(); } else if (k.key === "Escape") { k.stopPropagation(); drawTags(); } });
+    inp.addEventListener("blur", () => setTimeout(() => { if (inp.isConnected) { if (inp.value.trim()) add(); else drawTags(); } }, 120));
+  });
+}
+
+// ---------- 🤖 AI 경영비서 ----------
+const AI = { tab: "brief", chat: [] };
+function openAI(tab) {
+  if (tab) AI.tab = tab;
+  let root = $("#aiRoot");
+  if (!root) {
+    root = document.createElement("div"); root.id = "aiRoot"; root.className = "fv hide";
+    root.innerHTML = `<div class="fv-bar"><b class="fv-ttl">🤖 AI 경영비서</b><span class="muted fv-sub">주문 기록을 자동 분석해요 · 요금 없음</span><span style="flex:1"></span>
+      <button class="btn sm" data-aact="help" title="AI 경영비서 사용법"><i class="ic ic-help"></i><span class="lbl">사용법</span></button>
+      <button class="btn sm" data-aact="crm" title="고객관리 열기">👥<span class="lbl">고객</span></button>
+      <button class="btn sm primary" data-aact="close" title="주문 화면으로 (Esc)">✕ 닫기</button></div>
+      <div class="fv-tabs" role="tablist"><button data-atab="brief" role="tab">☀️ 오늘의 브리핑</button><button data-atab="prod" role="tab">📦 상품·라방 추천</button><button data-atab="cust" role="tab">💛 고객 챙기기</button><button data-atab="ask" role="tab">💬 물어보기</button></div>
+      <div class="fv-body"><div class="fv-in" id="aiBody"></div></div>`;
+    document.body.appendChild(root);
+    root.addEventListener("click", aiClick);
+    root.addEventListener("keydown", (e) => { if (e.target.id === "aiQ" && e.key === "Enter" && !e.isComposing) { e.preventDefault(); aiAsk(e.target.value); } });
+  }
+  root.classList.remove("hide"); document.body.style.overflow = "hidden"; aiPaint(); crmLoad();
+  if (AI.tab === "ask") setTimeout(() => { const i = $("#aiQ"); if (i) i.focus(); }, 60);
+}
+function closeAI() { const r = $("#aiRoot"); if (r) r.classList.add("hide"); if (!$("#crmRoot") || $("#crmRoot").classList.contains("hide")) document.body.style.overflow = ""; if (/^#(비서|ai)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
+// 기간 매출 (불러온 주문 + 그 이전은 월 합계)
+const dshift = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return toShort(d); };
+const ordIn = (a, b, ch) => S.orders.filter((o) => o.date >= a && o.date <= b && (!ch || chOf(o) === ch));
+const sumO = (L) => L.reduce((s, o) => s + amt(o), 0);
+const pctTxt = (a, b) => { if (!(b > 0)) return ""; const v = Math.round(((a - b) / b) * 100); return v >= 0 ? `<span class="up">▲${v}%</span>` : `<span class="dn">▼${Math.abs(v)}%</span>`; };
+const DOW_K = ["일", "월", "화", "수", "목", "금", "토"];
+function aiFacts() {
+  const t = dshift(0), y = dshift(-1), now = new Date();
+  const dow = (now.getDay() + 6) % 7; // 월=0
+  const wk0 = dshift(-dow), lwk0 = dshift(-dow - 7), lwk1 = dshift(-7);
+  const m0 = toShort(new Date(now.getFullYear(), now.getMonth(), 1)), lm0 = toShort(new Date(now.getFullYear(), now.getMonth() - 1, 1)), lm1 = toShort(new Date(now.getFullYear(), now.getMonth() - 1, Math.min(now.getDate(), new Date(now.getFullYear(), now.getMonth(), 0).getDate())));
+  const f = { t, y, today: sumO(ordIn(t, t)), yday: sumO(ordIn(y, y)), week: sumO(ordIn(wk0, t)), lweek: sumO(ordIn(lwk0, lwk1)), month: sumO(ordIn(m0, t)), lmonth: sumO(ordIn(lm0, lm1)), lmLoaded: !S.cutoff || S.allLoaded || lm0 >= S.cutoff };
+  const un = new Map(); S.orders.forEach((o) => { if (!o.isPaid && !o.isCard && o.customerName) { const v = un.get(o.customerName) || { t: 0, d: o.date }; v.t += amt(o); if (o.date < v.d) v.d = o.date; un.set(o.customerName, v); } });
+  f.unpaid = [...un].filter(([, v]) => v.t > 0).sort((a, b) => cmp(a[1].d, b[1].d)); f.unpaidSum = f.unpaid.reduce((s, [, v]) => s + v.t, 0);
+  f.lastLive = [...new Set(S.orders.map((o) => o.date))].filter((d) => d <= t).sort().pop() || "";
+  const tdy = toFull(now); f.keepLate = [];
+  const kn = new Set([...(S.config.keepNames || [])]); kn.forEach((n) => { const held = S.orders.filter((o) => o.customerName === n && heldOf(o)); if (!held.length) return; const first = held.reduce((m, o) => (!m || o.date < m ? o.date : m), ""); const due = keepDates({ n, first }).due; if (due && due < tdy) f.keepLate.push([n, due]); });
+  f.hold = S.orders.filter((o) => !isExtra(o) && shipOf(o) === 3).length;
+  const sold30 = new Set(ordIn(dshift(-30), t).filter((o) => !isExtra(o)).map((o) => String(o.productNumber || "").trim()).filter(Boolean));
+  f.noCost = [...sold30].filter((p) => !(p in (S.costs || {})));
+  return f;
+}
+function prodStats(a, b) {
+  const m = new Map(); ordIn(a, b).forEach((o) => { if (isExtra(o)) return; const k = String(o.productNumber || "").trim(); if (!k) return; const v = m.get(k) || { q: 0, t: 0, c: new Set(), d: new Set() }; v.q += Number(o.quantity) || 0; v.t += amt(o); v.c.add(o.customerName); v.d.add(o.date); m.set(k, v); }); return m;
+}
+function timeStats(days) {
+  const L = ordIn(dshift(-days), dshift(0)).filter((o) => !isExtra(o));
+  const byDow = Array(7).fill(0), byHr = Array(24).fill(0), liveDays = Array(7).fill(0), seen = new Set();
+  L.forEach((o) => { const d = new Date(shortToFull(o.date) + "T00:00:00"); byDow[d.getDay()] += amt(o); if (!seen.has(o.date)) { seen.add(o.date); liveDays[d.getDay()]++; } if (o.createdAt) byHr[new Date(o.createdAt).getHours()] += amt(o); });
+  const avgDow = byDow.map((v, i) => (liveDays[i] ? v / liveDays[i] : 0));
+  const bestDow = avgDow.map((v, i) => [i, v]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  let bestHr = null; for (let h = 0; h < 24; h++) { const v = byHr[h] + byHr[(h + 1) % 24]; if (v > 0 && (!bestHr || v > bestHr[1])) bestHr = [h, v]; }
+  return { bestDow, bestHr, n: L.length, avgDow };
+}
+function aiPaint() {
+  const root = $("#aiRoot"); if (!root || root.classList.contains("hide")) return;
+  root.querySelectorAll("[data-atab]").forEach((b) => b.classList.toggle("on", b.dataset.atab === AI.tab));
+  const body = $("#aiBody");
+  if (AI.tab === "ask") { if (!$("#aiQ")) setHTML(body, aiAskHTML()); else aiChatPaint(); return; }
+  setHTML(body, AI.tab === "brief" ? aiBriefHTML() : AI.tab === "prod" ? aiProdHTML() : aiCustHTML());
+}
+const tile = (lab, val, sub) => `<div class="metric"><div class="lab">${lab}</div><div class="val" style="font-size:17px">${val}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
+function aiBriefHTML() {
+  const f = aiFacts(), now = new Date(), rows = crmRows();
+  const due = rows.filter((r) => (r.due || (r.sleepy && ["vvip", "vip", "regular"].includes(r.grade))) && !r.avoid && !r.cRecent && r.days > 0);
+  const hi = `${now.getMonth() + 1}월 ${now.getDate()}일 ${DOW_K[now.getDay()]}요일`;
+  const todo = [];
+  if (f.unpaid.length) todo.push([`💸 미입금 <b>${f.unpaid.length}명</b> · ${won(f.unpaidSum)} — 가장 오래된 건 ${esc(f.unpaid[0][1].d)} ${esc(f.unpaid[0][0])}님`, "unpaid", "미입금만 보기"]);
+  if (f.keepLate.length) todo.push([`🔖 킵 보관 기한 지난 고객 <b>${f.keepLate.length}명</b> (${f.keepLate.slice(0, 3).map(([n]) => esc(n)).join(", ")}${f.keepLate.length > 3 ? " 외" : ""})`, "keep", "킵 고객 보기"]);
+  if (due.length) todo.push([`⏰ 다시 연락할 단골·VIP <b>${due.length}명</b>`, "contact", "연락할 고객"]);
+  if (f.hold) todo.push([`📦 보관 중인 상품 <b>${f.hold}건</b> — 보낼 때가 된 건 「택배」로 바꿔요`, "hold", "보관만 보기"]);
+  if (f.noCost.length) todo.push([`🧾 최근 30일 판매 상품 중 원가 미등록 <b>${f.noCost.length}개</b> — 넣으면 순이익이 정확해져요`, "cost", "원가표로"]);
+  const ins = [];
+  if (f.lmLoaded && f.lmonth > 0) { const v = Math.round(((f.month - f.lmonth) / f.lmonth) * 100); ins.push(v >= 0 ? `이번 달은 지난달 같은 기간보다 <b class="up">${v}% 좋아요</b>. 이 흐름 그대로 가요!` : `이번 달은 지난달 같은 기간보다 <b class="dn">${Math.abs(v)}% 적어요</b>. 단골 연락·뜨는 상품으로 만회해 봐요.`); }
+  const ts = timeStats(60); if (ts.bestDow.length) ins.push(`최근 60일 방송 하루 평균 매출이 가장 높은 요일은 <b>${DOW_K[ts.bestDow[0][0]]}요일</b>(${won(Math.round(ts.bestDow[0][1]))})이에요.`);
+  if (ts.bestHr) ins.push(`주문이 가장 몰리는 시간은 <b>${ts.bestHr[0]}~${(ts.bestHr[0] + 2) % 24}시</b>예요.`);
+  const p30 = prodStats(dshift(-30), dshift(0)), topP = [...p30].sort((a, b) => b[1].q - a[1].q)[0]; if (topP) ins.push(`최근 30일 1등 상품은 <b>${esc(topP[0])}</b> (${topP[1].q}개 · ${topP[1].c.size}명)이에요.`);
+  const newC = rows.filter((r) => r.grade === "new" && r.firstAgo != null && r.firstAgo <= 7).length; if (newC) ins.push(`지난 7일 동안 <b>새 고객 ${newC}명</b>이 처음 주문했어요. 감사 인사로 단골로 만들어요.`);
+  return `<div class="card pad ai-hero"><div class="ai-hi">☀️ ${hi} 브리핑</div><div class="muted" style="font-size:12.5px">${f.lastLive ? `마지막 방송 ${esc(f.lastLive)}` : "아직 주문 기록이 없어요"} · 숫자는 불러온 주문 기준이에요</div></div>
+    <div class="metrics ai-tiles">${tile("오늘", won(f.today), "")}${tile("어제", won(f.yday), "")}${tile("이번 주", won(f.week), `지난주 같은 요일까지 ${won(f.lweek)} ${pctTxt(f.week, f.lweek)}`)}${tile("이번 달", won(f.month), f.lmLoaded ? `지난달 같은 날까지 ${won(f.lmonth)} ${pctTxt(f.month, f.lmonth)}` : "")}</div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">✅ 오늘 할 일</h3>${todo.length ? todo.map(([t, go, l]) => `<div class="ai-todo"><span>${t}</span><button type="button" class="btn sm" data-ago="${go}"><span class="always" style="display:inline">${l} →</span></button></div>`).join("") : `<div class="muted" style="padding:6px 0">급한 일은 없어요. 다음 라방 준비만 하면 돼요 👍</div>`}</div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">💡 비서의 한마디</h3>${ins.length ? `<ul class="ai-ins">${ins.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<div class="muted">주문이 쌓이면 분석을 알려 드려요.</div>`}</div>`;
+}
+function aiProdHTML() {
+  const a = prodStats(dshift(-30), dshift(0)), prev = prodStats(dshift(-60), dshift(-31)), r14 = prodStats(dshift(-14), dshift(0)), p14 = prodStats(dshift(-28), dshift(-15));
+  const top = [...a].sort((x, y) => y[1].q - x[1].q || y[1].t - x[1].t).slice(0, 10);
+  const rising = [...r14].filter(([k, v]) => v.q >= 2 && v.q >= ((p14.get(k) || { q: 0 }).q) * 1.5 + 1).sort((x, y) => y[1].q - ((p14.get(y[0]) || { q: 0 }).q) - (x[1].q - ((p14.get(x[0]) || { q: 0 }).q))).slice(0, 6);
+  const cooling = [...p14].filter(([k, v]) => v.q >= 3 && !r14.has(k)).sort((x, y) => y[1].q - x[1].q).slice(0, 6);
+  // 단골템: 같은 고객이 다른 날 또 산 상품
+  const rep = new Map(); ordIn(dshift(-90), dshift(0)).forEach((o) => { if (isExtra(o)) return; const k = String(o.productNumber || "").trim(); if (!k) return; const m = rep.get(k) || new Map(); const s = m.get(o.customerName) || new Set(); s.add(o.date); m.set(o.customerName, s); rep.set(k, m); });
+  const repeat = [...rep].map(([k, m]) => [k, [...m.values()].filter((s) => s.size >= 2).length, m.size]).filter((x) => x[1] >= 1).sort((x, y) => y[1] - x[1] || y[2] - x[2]).slice(0, 6);
+  const rate = Number(S.config.profitRate); const pr = isNaN(rate) ? 20 : rate;
+  const marg = top.map(([k, v]) => { const c = (S.costs || {})[k]; const m = c != null ? v.t - c * v.q : null; return [k, v, m]; });
+  const ts = timeStats(90);
+  const plan = [];
+  if (ts.bestDow.length) plan.push(`📅 <b>${DOW_K[ts.bestDow[0][0]]}요일</b>${ts.bestDow[1] ? `·${DOW_K[ts.bestDow[1][0]]}요일` : ""} 방송이 하루 매출이 가장 높아요${ts.bestHr ? ` · 주문은 <b>${ts.bestHr[0]}~${(ts.bestHr[0] + 2) % 24}시</b>에 가장 많아요` : ""}.`);
+  if (rising.length) plan.push(`🚀 뜨는 상품 <b>${rising.slice(0, 3).map(([k]) => esc(k)).join(", ")}</b>를 방송 앞부분에 배치해 보세요.`);
+  if (repeat.length) plan.push(`🔁 단골이 다시 사는 <b>${repeat.slice(0, 3).map(([k]) => esc(k)).join(", ")}</b>는 재입고·색상 추가를 알려 주면 좋아요.`);
+  if (cooling.length) plan.push(`🧊 요즘 안 나가는 <b>${cooling.slice(0, 3).map(([k]) => esc(k)).join(", ")}</b>는 묶음·할인으로 정리해 봐요.`);
+  const t2 = (x) => `<span class="muted">${x}</span>`;
+  const list = (L, f) => (L.length ? L.map(f).join("") : `<div class="muted" style="padding:6px 0">아직 없어요</div>`);
+  return `<div class="card pad"><h3 class="ttl" style="font-size:15px">🎯 다음 라방 추천</h3>${plan.length ? `<ul class="ai-ins">${plan.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<div class="muted">주문이 더 쌓이면 추천해 드려요.</div>`}</div>
+    <div class="ai-2"><div class="card pad"><h3 class="ttl" style="font-size:15px">🏆 최근 30일 TOP 10</h3>${list(marg, ([k, v, m], i) => { const pq = (prev.get(k) || { q: 0 }).q; return `<div class="ai-li"><span><b class="muted">${i + 1}</b> ${esc(k)}</span><span>${v.q}개 · ${won(v.t)} ${pctTxt(v.q, pq)} ${m != null ? t2(`순이익 ${won(m)}`) : t2(`예상 순이익 ${won(Math.round((v.t * pr) / 100))}`)}</span></div>`; })}</div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">🚀 뜨는 상품 <small class="muted" style="font-weight:400">최근 14일 vs 그 전 14일</small></h3>${list(rising, ([k, v]) => `<div class="ai-li"><span>${esc(k)}</span><span>${(p14.get(k) || { q: 0 }).q}개 → <b>${v.q}개</b></span></div>`)}
+      <h3 class="ttl" style="font-size:15px;margin-top:12px">🔁 단골템 <small class="muted" style="font-weight:400">같은 고객이 다른 날 또 산 상품 (90일)</small></h3>${list(repeat, ([k, n, all]) => `<div class="ai-li"><span>${esc(k)}</span><span>또 산 고객 <b>${n}명</b> / ${all}명</span></div>`)}
+      <h3 class="ttl" style="font-size:15px;margin-top:12px">🧊 식은 상품 <small class="muted" style="font-weight:400">2주 전엔 팔렸는데 최근 14일 0개</small></h3>${list(cooling, ([k, v]) => `<div class="ai-li"><span>${esc(k)}</span><span>${v.q}개 → 0개</span></div>`)}</div></div>
+    <div class="card pad"><h3 class="ttl" style="font-size:15px">📅 요일별 방송 하루 평균 매출 <small class="muted" style="font-weight:400">최근 90일</small></h3><div class="ai-dow">${[1, 2, 3, 4, 5, 6, 0].map((i) => { const mx = Math.max(...ts.avgDow, 1); const v = ts.avgDow[i]; return `<div><div class="bar" style="height:${Math.max(3, Math.round((v / mx) * 80))}px" title="${DOW_K[i]}요일 하루 평균 ${won(Math.round(v))}"></div><small>${DOW_K[i]}</small><small class="muted">${v ? Math.round(v / 10000) + "만" : "-"}</small></div>`; }).join("")}</div></div>`;
+}
+function aiCustHTML() {
+  const rows = crmRows().filter((r) => !r.avoid && r.days > 0), cfg = crmCfg();
+  const m0 = toShort(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  const mtot = new Map(); S.orders.forEach((o) => { if (o.date >= m0 && o.customerName) mtot.set(o.customerName, (mtot.get(o.customerName) || 0) + amt(o)); });
+  const thanks = [...mtot].filter(([, t]) => t > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const due = rows.filter((r) => r.due && !r.cRecent).sort((a, b) => b.total - a.total).slice(0, 8);
+  const sleepV = rows.filter((r) => r.sleepy && !r.cRecent && ["vvip", "vip", "regular"].includes(r.grade)).sort((a, b) => b.total - a.total).slice(0, 8);
+  const fresh = rows.filter((r) => r.firstAgo != null && r.firstAgo <= 7).sort((a, b) => cmp(b.first, a.first)).slice(0, 8);
+  const unp = rows.filter((r) => r.unpaid > 0).sort((a, b) => cmp(a.last, b.last)).slice(0, 8);
+  const blk = (ttl, why, L, f, btn) => `<div class="card pad"><h3 class="ttl" style="font-size:15px">${ttl} <small class="muted" style="font-weight:400">${why}</small></h3>${L.length ? L.map(f).join("") : `<div class="muted" style="padding:6px 0">지금은 없어요 👍</div>`}${btn || ""}</div>`;
+  const nm = (n) => `<button type="button" class="linkbtn crm-nm" data-acust="${esc(n)}">${esc(n)}</button>`;
+  return `<div class="ai-2">${blk("💛 이번 달 고마운 고객", "감사 인사로 단골 굳히기", thanks, ([n, t]) => `<div class="ai-li"><span>${nm(n)}</span><span>${won(t)} <button type="button" class="btn sm" data-athx="${esc(n)}"><span class="always" style="display:inline">💛 인사 복사</span></button></span></div>`)}
+    ${blk("⏰ 다시 올 때 된 단골", "평소 주기보다 늦어요", due, (r) => `<div class="ai-li"><span>${nm(r.n)} ${gradeBadge(r)}</span><span class="muted" style="font-size:12px">${agoTxt(r.since)} · 평균 ${Math.round(r.gap)}일 <button type="button" class="btn sm" data-amsg="${esc(r.n)}"><span class="always" style="display:inline">💬 문구</span></button></span></div>`)}
+    ${blk("💤 돌아와 주면 좋은 VIP·단골", `${cfg.sleep}일 넘게 주문 없음`, sleepV, (r) => `<div class="ai-li"><span>${nm(r.n)} ${gradeBadge(r)}</span><span class="muted" style="font-size:12px">${agoTxt(r.since)} · 누적 ${won(r.total)} <button type="button" class="btn sm" data-amsg="${esc(r.n)}"><span class="always" style="display:inline">💬 문구</span></button></span></div>`)}
+    ${blk("🌱 이번 주 처음 온 고객", "두 번째 주문이 단골의 시작", fresh, (r) => `<div class="ai-li"><span>${nm(r.n)}</span><span class="muted" style="font-size:12px">${esc(r.first)} 첫 주문 <button type="button" class="btn sm" data-athx="${esc(r.n)}"><span class="always" style="display:inline">💛 인사 복사</span></button></span></div>`)}
+    ${blk("💸 입금 확인이 필요한 고객", "오래된 순", unp, (r) => `<div class="ai-li"><span>${nm(r.n)}</span><span><b class="c-danger">${won(r.unpaid)}</b> <span class="muted" style="font-size:12px">${esc(r.last)}</span></span></div>`)}</div>
+    <div class="row" style="justify-content:center"><button class="btn" data-aact="crmContact"><span class="always" style="display:inline">👥 고객관리 「다시 연락할 고객」 전체 보기 →</span></button></div>`;
+}
+// 💬 물어보기 — 규칙으로 알아듣는 질문 (진짜 AI 대화는 API 키 준비되면 연결)
+const AI_EX = ["오늘 매출 얼마야?", "이번 달 매출", "지난달 밴드 매출", "이번 주 베스트 상품", "미입금 누구야?", "VIP 고객 알려줘", "휴면 고객 몇 명?", "가장 잘 팔리는 요일은?", "이번 달 순이익"];
+function aiAskHTML() {
+  return `<div class="card pad ai-chatwrap"><div class="ai-chat" id="aiChat"></div>
+    <div class="ai-ex">${AI_EX.map((x) => `<button type="button" class="tchip" data-aex="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+    <div class="row" style="gap:8px;flex-wrap:nowrap"><input class="inp" id="aiQ" placeholder="예) 지난달 인스타 매출 얼마야? / 뚜찌뿌꾸 고객 알려줘" autocomplete="off" enterkeyhint="send"><button class="btn primary" data-aact="send"><span class="always" style="display:inline">보내기</span></button></div>
+    <div class="muted" style="font-size:11px;margin-top:6px">지금은 주문 기록을 계산해서 답하는 자동 비서예요(요금 없음). 진짜 AI 대화는 API 키를 준비하면 연결할 수 있어요.</div></div>`;
+}
+function aiChatPaint() {
+  const el = $("#aiChat"); if (!el) return;
+  if (!AI.chat.length) AI.chat.push({ me: false, h: `안녕하세요, 사장님! 🤖 매출·상품·고객을 물어보세요.<br><span class="muted" style="font-size:12px">아래 예시를 눌러도 돼요.</span>` });
+  el.innerHTML = AI.chat.map((m) => `<div class="msg ${m.me ? "me" : "bot"}"><div>${m.h}</div></div>`).join(""); el.scrollTop = el.scrollHeight;
+}
+function aiPeriod(s) {
+  const now = new Date(), Y = now.getFullYear(), M = now.getMonth();
+  const md = (y, m) => [toShort(new Date(y, m, 1)), toShort(new Date(y, m + 1, 0))];
+  if (/오늘/.test(s)) return { a: dshift(0), b: dshift(0), lab: "오늘" };
+  if (/어제/.test(s)) return { a: dshift(-1), b: dshift(-1), lab: "어제" };
+  const dow = (now.getDay() + 6) % 7;
+  if (/지난\s*주|저번\s*주/.test(s)) return { a: dshift(-dow - 7), b: dshift(-dow - 1), lab: "지난주" };
+  if (/이번\s*주|금주/.test(s)) return { a: dshift(-dow), b: dshift(0), lab: "이번 주" };
+  if (/지난\s*달|저번\s*달|전월/.test(s)) { const [a, b] = md(Y, M - 1); return { a, b, lab: "지난달", m: true }; }
+  const mm = s.match(/(\d{1,2})\s*월/); if (mm) { const m = Number(mm[1]) - 1; const y = m > M ? Y - 1 : Y; const [a, b] = md(y, m); return { a, b, lab: `${y}년 ${m + 1}월`, m: true }; }
+  if (/작년|지난\s*해/.test(s)) return { a: toShort(new Date(Y - 1, 0, 1)), b: toShort(new Date(Y - 1, 11, 31)), lab: `${Y - 1}년`, m: true };
+  if (/올해|금년|이번\s*해/.test(s)) return { a: toShort(new Date(Y, 0, 1)), b: dshift(0), lab: `${Y}년`, m: true };
+  if (/최근\s*(\d+)\s*일/.test(s)) { const n = Number(s.match(/최근\s*(\d+)\s*일/)[1]); return { a: dshift(-n + 1), b: dshift(0), lab: `최근 ${n}일` }; }
+  if (/이번\s*달|이달|금월/.test(s)) { const [a] = md(Y, M); return { a, b: dshift(0), lab: "이번 달" }; }
+  return null;
+}
+// 기간 매출: 불러온 범위는 주문으로, 그 이전 달은 서버 월 합계로
+function salesIn(p, ch) {
+  const loadedFrom = S.cutoff && !S.allLoaded ? S.cutoff : "";
+  if (!loadedFrom || p.a >= loadedFrom) return { v: sumO(ordIn(p.a, p.b, ch)), ok: true };
+  const m = chMonthData(); let v = 0;
+  m.forEach((r, ym) => { if (ym + "-01" >= p.a.slice(0, 5) + "-01" && ym + "-01" <= p.b) for (const c in r) if (!ch || c === ch) v += r[c]; });
+  return { v, ok: !!p.m, note: p.m ? "" : `(${esc(loadedFrom)} 이전은 불러오지 않아 빠질 수 있어요)` };
+}
+function aiAnswer(raw) {
+  const s = raw.replace(/\s+/g, " ").trim(); if (!s) return "";
+  const p = aiPeriod(s), chs = chList().filter((c) => s.includes(c)).sort((a, b) => b.length - a.length), ch = chs[0] || "";
+  const rows = crmRows(), names = rows.map((r) => r.n).filter((n) => n.length >= 2 && s.includes(n)).sort((a, b) => b.length - a.length);
+  const P = p || { a: toShort(new Date(new Date().getFullYear(), new Date().getMonth(), 1)), b: dshift(0), lab: "이번 달" };
+  if (names.length && !/매출|베스트|요일/.test(s)) {
+    const r = rows.find((x) => x.n === names[0]);
+    const ps = new Map(); S.orders.filter((o) => o.customerName === r.n && !isExtra(o)).forEach((o) => { const k = String(o.productNumber || "").trim(); if (k) ps.set(k, (ps.get(k) || 0) + (Number(o.quantity) || 0)); });
+    const tp = [...ps].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    return `<b>${esc(r.n)}</b> ${gradeBadge(r)} ${stateBadges(r)}<br>누적 구매 <b>${won(r.total)}</b> · 방송 ${r.days}번 · 상품 ${r.items}개<br>처음 ${esc(r.first || "-")} · 마지막 ${esc(r.last || "-")} (${agoTxt(r.since)})${r.gap ? ` · 평균 ${Math.round(r.gap)}일마다` : ""}${r.unpaid > 0 ? `<br>미입금 <b class="c-danger">${won(r.unpaid)}</b>` : ""}${tp.length ? `<br>자주 산 상품: ${tp.map(([k, q]) => `${esc(k)} ${q}개`).join(", ")}` : ""}${r.tags.length ? `<br>태그: ${r.tags.map((t) => `#${esc(t)}`).join(" ")}` : ""}<br><button type="button" class="btn sm" data-acust="${esc(r.n)}" style="margin-top:6px"><span class="always" style="display:inline">👤 고객 카드 열기</span></button>`;
+  }
+  if (/미입금|입금\s*안|안\s*낸|돈\s*안/.test(s)) { const f = aiFacts(); return f.unpaid.length ? `미입금 고객 <b>${f.unpaid.length}명</b> · 합계 <b class="c-danger">${won(f.unpaidSum)}</b> (불러온 주문 기준)<br>${f.unpaid.slice(0, 10).map(([n, v]) => `· ${esc(n)} ${won(v.t)} <span class="muted">${esc(v.d)}부터</span>`).join("<br>")}${f.unpaid.length > 10 ? `<br>… 외 ${f.unpaid.length - 10}명` : ""}` : "미입금 고객이 없어요 👍"; }
+  if (/순이익|마진|이익|원가/.test(s)) {
+    const L = ordIn(P.a, P.b, ch).filter((o) => o.isPaid || o.isCard), rate = isNaN(Number(S.config.profitRate)) ? 20 : Number(S.config.profitRate); let m = 0, hit = 0, n = 0;
+    L.forEach((x) => { const k = String(x.productNumber || "").trim(); if (isExtra(x)) { m += amt(x); return; } n++; if (k in (S.costs || {})) { m += amt(x) - S.costs[k] * (Number(x.quantity) || 0); hit++; } else m += (amt(x) * rate) / 100; });
+    return `${P.lab}${ch ? ` ${esc(ch)}` : ""} 입금된 매출 ${won(sumO(L))} 기준 예상 순이익은 <b>${won(Math.round(m))}</b>이에요.<br><span class="muted" style="font-size:12px">원가표가 있는 상품 ${hit}/${n}건은 원가로, 나머지는 순이익 비율 ${rate}%로 계산 · 카드 수수료·택배비는 빠져 있어요</span>`;
+  }
+  if (/요일|시간|언제\s*(방송|라방)|몇\s*시/.test(s)) { const ts = timeStats(90); return ts.bestDow.length ? `최근 90일 방송 하루 평균 매출 순위: ${ts.bestDow.slice(0, 3).map(([i, v], k) => `${k + 1}위 <b>${DOW_K[i]}요일</b> ${won(Math.round(v))}`).join(" · ")}${ts.bestHr ? `<br>주문이 가장 몰리는 시간은 <b>${ts.bestHr[0]}~${(ts.bestHr[0] + 2) % 24}시</b>예요.` : ""}` : "아직 분석할 주문이 부족해요."; }
+  if (/베스트|잘\s*팔|인기|top|많이\s*팔|1등|순위/i.test(s)) { const ps = prodStats(P.a, P.b); const t = [...ps].sort((a, b) => b[1].q - a[1].q).slice(0, 10); return t.length ? `${P.lab} 잘 팔린 상품 TOP ${t.length}<br>${t.map(([k, v], i) => `${i + 1}. ${esc(k)} — <b>${v.q}개</b> · ${won(v.t)} · ${v.c.size}명`).join("<br>")}` : `${P.lab}에는 판매 기록이 없어요.`; }
+  if (/vvip|vip|단골|휴면|신규|등급/i.test(s)) {
+    const key = /vvip/i.test(s) ? "vvip" : /vip/i.test(s) ? "vip" : /단골/.test(s) ? "regular" : /신규/.test(s) ? "new" : /휴면/.test(s) ? "sleep" : "";
+    const pick = key === "sleep" ? rows.filter((r) => r.sleepy) : key ? rows.filter((r) => r.grade === key) : [];
+    if (!key) { const c = (g) => rows.filter((r) => r.grade === g).length; return `고객 등급: 👑VVIP ${c("vvip")} · 💎VIP ${c("vip")} · 🟢단골 ${c("regular")} · 🌱신규 ${c("new")} · ⚪일반 ${c("normal")} · 💤휴면 ${rows.filter((r) => r.sleepy).length}명`; }
+    const lab = key === "sleep" ? "💤 휴면" : GRADE[key].slice(0, 2).join(" ");
+    return `${lab} 고객 <b>${pick.length}명</b><br>${pick.sort((a, b) => b.total - a.total).slice(0, 12).map((r) => `· ${esc(r.n)} ${won(r.total)} <span class="muted">${agoTxt(r.since)}</span>`).join("<br>")}${pick.length > 12 ? `<br>… 외 ${pick.length - 12}명 — 👥 고객관리에서 전체를 볼 수 있어요` : ""}`;
+  }
+  if (/몇\s*(건|명)|주문\s*수|건수|고객\s*수/.test(s)) { const L = ordIn(P.a, P.b, ch).filter((o) => !isExtra(o)); return `${P.lab}${ch ? ` ${esc(ch)}` : ""} 주문 <b>${L.length}건</b> · 상품 ${L.reduce((t, o) => t + (Number(o.quantity) || 0), 0)}개 · 고객 <b>${new Set(L.map((o) => o.customerName)).size}명</b>${S.cutoff && !S.allLoaded && P.a < S.cutoff ? `<br><span class="muted" style="font-size:12px">${esc(S.cutoff)} 이전 주문은 불러오지 않아 빠져 있어요</span>` : ""}`; }
+  if (/채널|비율/.test(s) && !ch) { const L = ordIn(P.a, P.b); const m = new Map(); L.forEach((o) => m.set(chOf(o), (m.get(chOf(o)) || 0) + amt(o))); const tot = sumO(L) || 1; return `${P.lab} 채널별 매출<br>${[...m].sort((a, b) => b[1] - a[1]).map(([c, v]) => `· ${esc(c)} <b>${won(v)}</b> ${Math.round((v / tot) * 100)}%`).join("<br>") || "기록 없음"}`; }
+  if (/매출|얼마|팔았|벌었|합계|총액/.test(s) || p || ch) {
+    const r = salesIn(P, ch); let cmpTxt = "";
+    if (P.lab === "이번 달") { const f = aiFacts(); if (f.lmLoaded && f.lmonth && !ch) cmpTxt = `<br>지난달 같은 날까지 ${won(f.lmonth)} ${pctTxt(f.month, f.lmonth)}`; }
+    if (P.lab === "이번 주") { const f = aiFacts(); if (!ch) cmpTxt = `<br>지난주 같은 요일까지 ${won(f.lweek)} ${pctTxt(f.week, f.lweek)}`; }
+    return `${P.lab}${ch ? ` <b>${esc(ch)}</b>` : ""} 매출은 <b>${won(r.v)}</b>이에요.${cmpTxt}${r.note ? `<br><span class="muted" style="font-size:12px">${r.note}</span>` : ""}`;
+  }
+  return `아직 이 질문은 잘 못 알아들어요 🙏<br>이렇게 물어봐 주세요: ${AI_EX.slice(0, 6).map((x) => `「${esc(x)}」`).join(" ")}<br><span class="muted" style="font-size:12px">고객 이름을 넣으면 그 고객 카드를 알려 드려요.</span>`;
+}
+function aiAsk(text) {
+  const t = String(text || "").trim(); if (!t) return; const i = $("#aiQ"); if (i) i.value = "";
+  AI.chat.push({ me: true, h: esc(t) }); let a; try { a = aiAnswer(t); } catch (e) { console.error(e); a = "계산하다가 문제가 생겼어요. 다시 물어봐 주세요."; }
+  AI.chat.push({ me: false, h: a }); if (AI.chat.length > 60) AI.chat.splice(1, AI.chat.length - 60); aiChatPaint();
+}
+async function aiClick(e) {
+  const b = e.target.closest("[data-aact],[data-atab],[data-ago],[data-aex],[data-acust],[data-amsg],[data-athx]"); if (!b) return;
+  if (b.dataset.atab) { AI.tab = b.dataset.atab; if (AI.tab !== "ask") setHTML($("#aiBody"), ""); else setHTML($("#aiBody"), aiAskHTML()); aiPaint(); if (AI.tab === "ask") setTimeout(() => { const i = $("#aiQ"); if (i) i.focus(); }, 40); return; }
+  if (b.dataset.aex) { aiAsk(b.dataset.aex); return; }
+  if (b.dataset.acust) { await openCustomer(b.dataset.acust); aiPaint(); return; }
+  if (b.dataset.amsg) { crmCopy([b.dataset.amsg]); return; }
+  if (b.dataset.athx) { const r = crmRows().find((x) => x.n === b.dataset.athx) || { n: b.dataset.athx }; if (await copyText(fillMsg(crmCfg().thx, r))) toast(`💛 ${r.n}님께 보낼 감사 인사를 복사했어요`); return; }
+  const go = b.dataset.ago;
+  if (go) {
+    if (go === "contact") { closeAI(); openCRM("contact"); return; }
+    closeAI();
+    if (go === "unpaid" || go === "hold" || go === "keep") { S.payFilter = go === "keep" ? "keep" : go; const pf = $("#payFilter"); if (pf) pf.value = S.payFilter; S.showAll = true; S.tableLimit = 0; render(); setTimeout(() => { const t = $("#tableCard"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120); }
+    else if (go === "cost") setTimeout(() => { const c = $("#costPanel"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+    return;
+  }
+  const a = b.dataset.aact;
+  if (a === "close") closeAI();
+  else if (a === "crm") { closeAI(); openCRM(); }
+  else if (a === "crmContact") { closeAI(); openCRM("contact"); }
+  else if (a === "help") openHelp("ai");
+  else if (a === "send") aiAsk(($("#aiQ") || {}).value);
+}
+// 버튼 · 주소(#고객 #비서) · Esc
+(function crmAiBind() {
+  const bc = document.getElementById("bCrm"), ba = document.getElementById("bAi");
+  if (bc) bc.addEventListener("click", () => openCRM());
+  if (ba) ba.addEventListener("click", () => openAI());
+  const byHash = () => { const h = decodeURIComponent(location.hash); if (h === "#고객" || h === "#crm") openCRM(); else if (h === "#비서" || h === "#ai") openAI(); };
+  window.addEventListener("hashchange", byHash); let n = 0; const iv = setInterval(() => { const app = document.getElementById("app"); if (app && !app.classList.contains("hide")) { clearInterval(iv); byHash(); } else if (++n > 120) clearInterval(iv); }, 500);
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape" || document.querySelector(".overlay")) return; const c = $("#crmRoot"), a = $("#aiRoot"); if (a && !a.classList.contains("hide")) closeAI(); else if (c && !c.classList.contains("hide")) closeCRM(); });
+})();
+// ===== 👥 고객관리 · 🤖 AI 경영비서 끝 =====
+
 // ohye-news-bar — 새 업데이트가 있으면 24시간 동안 주문 화면이 뜰 때마다 알려 줘요 (scripts/news.py)
 (function () {
-  const ID = "2612111", K = "ohye-news", DAY = 86400000;
+  const ID = "2612151", K = "ohye-news", DAY = 86400000;
   // 이 기기가 이 업데이트를 처음 본 때부터 24시간
   let at = 0; try { const v = JSON.parse(localStorage.getItem(K + "-at") || "null"); if (v && v.id === ID && v.at > 0) at = v.at; else { at = Date.now(); localStorage.setItem(K + "-at", JSON.stringify({ id: ID, at })); } } catch (e) {}
   const live = () => at > 0 && Date.now() - at < DAY;
@@ -4779,7 +5302,7 @@ async function boot() {
     const b = document.createElement("div"); b.id = "ohNews";
     b.style.cssText = "position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:290;display:flex;align-items:center;gap:8px;max-width:94vw;box-sizing:border-box;padding:9px 10px 9px 14px;border-radius:14px;background:#2b2236;color:#fff;font:600 13px/1.35 Pretendard,system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.28)";
     b.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><button type="button" data-n="go" style="flex:none;border:0;border-radius:9px;padding:6px 10px;background:#e9789a;color:#fff;font-weight:800;cursor:pointer">자세히</button><button type="button" data-n="x" aria-label="닫기" style="flex:none;border:0;background:none;color:#cfc6dc;font-size:16px;cursor:pointer">✕</button>`;
-    b.firstChild.textContent = "🆕 업데이트 · 12월 11일 · 고객 정산서 카톡 문구는 그날 주문만";
+    b.firstChild.textContent = "🆕 업데이트 · 12월 15일 · 👥 고객관리 · 🤖 AI 경영비서";
     b.addEventListener("click", (e) => { const x = e.target.closest("[data-n]"); if (!x) return; close(); if (x.dataset.n === "go") openHelp("news"); });
     document.body.appendChild(b);
   }, 1000);

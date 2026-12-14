@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script data-nozoom>(function(n,m){if(m&&/iPhone|iPad|iPod|Macintosh/.test(n.userAgent)&&(n.maxTouchPoints>1||!/Macintosh/.test(n.userAgent)))m.setAttribute("content",m.getAttribute("content").replace(/,\s*maximum-scale=[\d.]+/g,"")+",maximum-scale=1")})(navigator,document.querySelector('meta[name="viewport"]'))</script>
 <meta name="google" content="notranslate">
-<meta name="app-build" content="2612150152">
+<meta name="app-build" content="2612150155">
 <title>오더혜 PRO</title>
 <script>try{if(/^#(parcel|택배)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("pc-only");document.title="오더혜 택배센터 PRO";}if(/^#(printer|라벨)$/.test(decodeURIComponent(location.hash))){document.documentElement.classList.add("lp-only");document.title="오더혜 라벨 출력";}}catch(e){}</script>
 <meta name="theme-color" content="#11151b">
@@ -4902,7 +4902,7 @@ function openCRM(tab) {
     document.body.appendChild(root);
     root.addEventListener("click", crmClick); root.addEventListener("input", crmInput); root.addEventListener("change", crmInput);
   }
-  root.classList.remove("hide"); document.body.style.overflow = "hidden"; crmPaint(); crmLoad();
+  root.classList.remove("hide"); document.body.style.overflow = "hidden"; crmPaint(); crmLoad(); if (typeof aixStatus === "function") aixStatus(); // 🧠 맞춤 문구 창이 바로 뜨도록 미리 연결 확인
 }
 function closeCRM() { const r = $("#crmRoot"); if (r) r.classList.add("hide"); if (!$("#aiRoot") || $("#aiRoot").classList.contains("hide")) document.body.style.overflow = ""; if (/^#(고객|crm)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
 function crmPaint() {

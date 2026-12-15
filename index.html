@@ -997,6 +997,64 @@ body:not(.light) .pmb.gg.on{color:#f08ad6}
 .rx-form label.w{grid-column:1/-1}.rx-form label.ck{flex-direction:row;align-items:center;gap:6px;color:var(--text)}.rx-form .inp{width:100%}
 @media(max-width:520px){.rx-row{flex-wrap:wrap}.rx-p{flex-basis:100%;order:9;padding-left:2px}.rx-n{max-width:none}.rx-st{margin-left:auto}}
 </style>
+<style id="ohye-premium-login">
+/* ══ Order Hye 고급 톤 · 로그인 화면만 (scripts/premium_look.py --login) ══ */
+#login{background:#dcddd8!important}
+#login .lgwrap{background:#ecece8!important;border:1px solid #c6c7c1!important;box-shadow:0 18px 48px rgba(40,40,32,.10)!important;color:#2a2b28}
+#login .lgcard,#login #lgForm{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#login .lgside{background-color:#2a2b28!important;color:#ecece6!important}
+#login .lgside::before{background:rgba(255,255,255,.14)!important}
+#login .ohlogo{width:30px;height:33px;padding:0!important;border:0!important;border-radius:0;font-size:0!important;color:transparent!important;background:url(../vendor-order-pro/app/icons/logo-mark.png) center/contain no-repeat;flex:none}
+#login .ohlogo b{color:transparent!important}
+#login .lgside .ohlogo{filter:invert(1) brightness(1.7)}
+#login #lgForm>.ohlogo{width:84px;height:93px;margin:0 auto 14px!important;align-self:center}
+#login #lgForm h1{justify-content:center;color:#23241f;letter-spacing:-.02em}
+#login .lgsub,#login .lgf span{color:#6b6c65}
+#login .pro{border-radius:4px!important;background:#2a2b28!important;color:#f4f4f0!important;font-weight:600;letter-spacing:.06em}
+#login .lgside .pro{background:#ecece6!important;color:#2a2b28!important}
+#login .inp{background:#f6f6f2!important;border-color:#c6c7c1!important;color:#23241f!important}
+#login .inp:focus{border-color:#2a2b28!important;box-shadow:0 0 0 3px rgba(42,43,40,.12)!important}
+#login #lgBtn{background:#2a2b28!important;border-color:#2a2b28!important;color:#f4f4f0!important;box-shadow:none!important}
+#login #lgBtn:hover{background:#3b3c37!important}
+#login a{color:#5f605b}
+</style>
+<style id="ohye-premium">
+/* ══ Order Hye 고급 톤 (scripts/premium_look.py) ══ */
+body.light{--bg:#ebebe6;--card:#f8f8f5;--card2:#f1f1ec;--border:#d9d9d2;--line:#e6e6e0;--text:#23241f;--muted:#6b6c65;--success:#2e7a57;--danger:#b4433b;--warn:#93680f;
+  --primary:#2a2b28;--primary-ink:#f6f6f2;--ck-acc:#2a2b28;--ck-soft:#e5e5de;--ck-hov:#eeeee8;--ck-nav:#2a2b28;--ck-nav2:#3b3c37;--ck-sub:#a6a79f;--shadow:none}
+body:not(.light){--bg:#141512;--card:#1c1d1a;--card2:#23241f;--border:#30312c;--line:#282924;--text:#ecece6;--muted:#9a9b93;
+  --primary:#e8e8e1;--primary-ink:#1b1c19;--ck-acc:#dcdcd4;--ck-soft:rgba(255,255,255,.07);--ck-hov:rgba(255,255,255,.05);--ck-nav:#10110e;--ck-nav2:#1c1d1a;--ck-sub:#85867e}
+body{font-feature-settings:"tnum" 1}
+/* 로고: Order Hye 그림 */
+.ohlogo{width:30px;height:33px;padding:0!important;border:0!important;border-radius:0;font-size:0!important;color:transparent!important;background:url(../vendor-order-pro/app/icons/logo-mark.png) center/contain no-repeat;flex:none}
+.ohlogo b{color:transparent!important}
+body:not(.light) .ohlogo{filter:invert(1) brightness(1.6)}
+#lgForm>.ohlogo,.lgcard>.ohlogo{width:84px;height:93px;margin:0 auto 14px!important}
+/* 로그인 화면: 종이 카드 */
+body.light #login{background:#dcddd8}
+body.light .lgcard,body.light #lgForm{background:#ecece8;border:1px solid #c6c7c1;border-radius:18px;box-shadow:none}
+#lgForm h1,.lgcard h1{justify-content:center;letter-spacing:-.02em}
+.pro,.ed{border-radius:4px!important;background:var(--primary)!important;color:var(--primary-ink)!important;font-weight:600;letter-spacing:.06em}
+/* 로그인: 왼쪽 먹색 판 + 오른쪽 종이 카드 한 장 (이중 테두리 없음) */
+.lgwrap{background:#ecece8!important;border-color:#c6c7c1!important;box-shadow:0 18px 48px rgba(40,40,32,.10)!important}
+body:not(.light) .lgwrap{background:var(--card)!important;border-color:var(--border)!important}
+.lgwrap .lgcard,.lgwrap #lgForm{border:0!important;border-radius:0!important;background:transparent!important}
+.lgside{background-color:#2a2b28!important;color:#ecece6!important}
+.lgside::before{background:rgba(255,255,255,.14)!important}
+.lgside .ohlogo{filter:invert(1) brightness(1.7)}
+.lgside .pro,.lgside .ed{background:#ecece6!important;color:#2a2b28!important}
+/* 카톡 노랑·송금 초록 → 얇은 선 버튼 (뜻은 글씨로) */
+.btn.ask,.btn.pay,.btn.pay.lgpay{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--border)!important;font-weight:600}
+.btn.ask:hover,.btn.pay:hover{background:var(--card2)!important;filter:none!important}
+header .ask{background:var(--card)!important;color:var(--ink,var(--text))!important;border:1px solid var(--line)!important}
+@media(min-width:1100px){.hbtns .btn.ask,.hbtns .btn.pay{background:transparent!important;color:rgba(255,255,255,.66)!important;border-color:transparent!important}
+  .hbtns .btn.ask:hover,.hbtns .btn.pay:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}}
+/* 분홍·원색 버튼 → 먹색 */
+[style*="#e9789a"],[style*="#E9789A"]{background:var(--primary)!important;color:var(--primary-ink)!important}
+.btn.primary,.btn-primary,button.primary{box-shadow:none}
+/* 숫자 카드·표: 그림자 없이 얇은 선 */
+.card,.metric,.mcard{box-shadow:none}
+</style>
 </head>
 <body class="notranslate" translate="no">
 
@@ -4815,28 +4873,7 @@ const LBP = (() => {
 .i{font-size:${u.toFixed(2)}mm;line-height:1.25;display:flex;gap:1mm;white-space:nowrap;overflow:hidden}.i em{font-style:normal;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.i b{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;font-weight:800}.i i{font-style:normal;flex:none;font-weight:800}.i span{flex:none;margin-left:auto;font-weight:700}
 .ad{border:.25mm dashed #000;border-radius:.8mm;padding:.3mm 1mm;font-size:${(u * 0.85).toFixed(2)}mm;line-height:1.25;flex:none;overflow:hidden}.ad div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .th{text-align:center;font-size:${(u * 0.8).toFixed(2)}mm;line-height:1.25;flex:none;border-top:.2mm solid #000;padding-top:.4mm;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.f{display:flex;justify-content:space-between;align-items:flex-end;font-size:${(u * 0.9).toFixed(2)}mm;border-top:.25mm solid #000;padding-top:.3mm;white-space:nowrap;flex:none;gap:1mm}.f b{font-size:${(u * 1.1).toFixed(2)}mm}</style><style id="ohye-premium-login">
-/* ══ Order Hye 고급 톤 · 로그인 화면만 (scripts/premium_look.py --login) ══ */
-#login{background:#dcddd8!important}
-#login .lgwrap{background:#ecece8!important;border:1px solid #c6c7c1!important;box-shadow:0 18px 48px rgba(40,40,32,.10)!important;color:#2a2b28}
-#login .lgcard,#login #lgForm{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#login .lgside{background-color:#2a2b28!important;color:#ecece6!important}
-#login .lgside::before{background:rgba(255,255,255,.14)!important}
-#login .ohlogo{width:30px;height:33px;padding:0!important;border:0!important;border-radius:0;font-size:0!important;color:transparent!important;background:url(../vendor-order-pro/app/icons/logo-mark.png) center/contain no-repeat;flex:none}
-#login .ohlogo b{color:transparent!important}
-#login .lgside .ohlogo{filter:invert(1) brightness(1.7)}
-#login #lgForm>.ohlogo{width:84px;height:93px;margin:0 auto 14px!important;align-self:center}
-#login #lgForm h1{justify-content:center;color:#23241f;letter-spacing:-.02em}
-#login .lgsub,#login .lgf span{color:#6b6c65}
-#login .pro{border-radius:4px!important;background:#2a2b28!important;color:#f4f4f0!important;font-weight:600;letter-spacing:.06em}
-#login .lgside .pro{background:#ecece6!important;color:#2a2b28!important}
-#login .inp{background:#f6f6f2!important;border-color:#c6c7c1!important;color:#23241f!important}
-#login .inp:focus{border-color:#2a2b28!important;box-shadow:0 0 0 3px rgba(42,43,40,.12)!important}
-#login #lgBtn{background:#2a2b28!important;border-color:#2a2b28!important;color:#f4f4f0!important;box-shadow:none!important}
-#login #lgBtn:hover{background:#3b3c37!important}
-#login a{color:#5f605b}
-</style>
-</head>
+.f{display:flex;justify-content:space-between;align-items:flex-end;font-size:${(u * 0.9).toFixed(2)}mm;border-top:.25mm solid #000;padding-top:.3mm;white-space:nowrap;flex:none;gap:1mm}.f b{font-size:${(u * 1.1).toFixed(2)}mm}</style></head>
 <body><div class="l">${store ? `<div class="hd">♥ ${esc(store)} ♥</div>` : ""}${meta}${grB ? `<div class="gr">소중한 고객님</div>` : ""}<div class="nw"><span class="n fitw">${esc(nm)}<small>님</small></span></div>${tagB ? `<div class="tg"><b>${esc(tag)}</b></div>` : ""}${box}${inf && (inf.ph || inf.ad) ? `<div class="ad">${inf.nm ? `<div><b>${esc(inf.nm)}</b> ${esc(inf.ph || "")}</div>` : `<div>${esc(inf.ph || "")}</div>`}${inf.ad ? `<div>${esc(inf.ad)}</div>` : ""}</div>` : ""}${thx ? `<div class="th">${esc(thx)}</div>` : ""}<div class="f"><span>${esc(d)}${j.paid ? " · 입금✓" : ""}</span>${c.price !== false && j.total ? `<b>${won(j.total)}</b>` : `<span>${its.length > 1 ? its.length + "가지" : ""}</span>`}</div></div><script>(function(){function w(n,m){var f=parseFloat(getComputedStyle(n).fontSize),k=0;while(n.scrollWidth>n.clientWidth+1&&f>m&&k++<120){f-=.5;n.style.fontSize=f+"px"}}var n=document.querySelector(".n");n.style.maxWidth=n.parentNode.clientWidth+"px";w(n,6);
 var L=document.querySelector(".l"),q=document.querySelector.bind(document);function ov(){return L.scrollHeight>L.clientHeight+1}
 [".ad",".gr",".th",".tg"].forEach(function(s){var e=q(s);if(e&&ov()){e.remove();if(s===".tg"){var m=q(".mtg");if(m)m.style.display=""}}});

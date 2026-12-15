@@ -4815,7 +4815,28 @@ const LBP = (() => {
 .i{font-size:${u.toFixed(2)}mm;line-height:1.25;display:flex;gap:1mm;white-space:nowrap;overflow:hidden}.i em{font-style:normal;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.i b{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;font-weight:800}.i i{font-style:normal;flex:none;font-weight:800}.i span{flex:none;margin-left:auto;font-weight:700}
 .ad{border:.25mm dashed #000;border-radius:.8mm;padding:.3mm 1mm;font-size:${(u * 0.85).toFixed(2)}mm;line-height:1.25;flex:none;overflow:hidden}.ad div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .th{text-align:center;font-size:${(u * 0.8).toFixed(2)}mm;line-height:1.25;flex:none;border-top:.2mm solid #000;padding-top:.4mm;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.f{display:flex;justify-content:space-between;align-items:flex-end;font-size:${(u * 0.9).toFixed(2)}mm;border-top:.25mm solid #000;padding-top:.3mm;white-space:nowrap;flex:none;gap:1mm}.f b{font-size:${(u * 1.1).toFixed(2)}mm}</style></head>
+.f{display:flex;justify-content:space-between;align-items:flex-end;font-size:${(u * 0.9).toFixed(2)}mm;border-top:.25mm solid #000;padding-top:.3mm;white-space:nowrap;flex:none;gap:1mm}.f b{font-size:${(u * 1.1).toFixed(2)}mm}</style><style id="ohye-premium-login">
+/* ══ Order Hye 고급 톤 · 로그인 화면만 (scripts/premium_look.py --login) ══ */
+#login{background:#dcddd8!important}
+#login .lgwrap{background:#ecece8!important;border:1px solid #c6c7c1!important;box-shadow:0 18px 48px rgba(40,40,32,.10)!important;color:#2a2b28}
+#login .lgcard,#login #lgForm{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#login .lgside{background-color:#2a2b28!important;color:#ecece6!important}
+#login .lgside::before{background:rgba(255,255,255,.14)!important}
+#login .ohlogo{width:30px;height:33px;padding:0!important;border:0!important;border-radius:0;font-size:0!important;color:transparent!important;background:url(../vendor-order-pro/app/icons/logo-mark.png) center/contain no-repeat;flex:none}
+#login .ohlogo b{color:transparent!important}
+#login .lgside .ohlogo{filter:invert(1) brightness(1.7)}
+#login #lgForm>.ohlogo{width:84px;height:93px;margin:0 auto 14px!important;align-self:center}
+#login #lgForm h1{justify-content:center;color:#23241f;letter-spacing:-.02em}
+#login .lgsub,#login .lgf span{color:#6b6c65}
+#login .pro{border-radius:4px!important;background:#2a2b28!important;color:#f4f4f0!important;font-weight:600;letter-spacing:.06em}
+#login .lgside .pro{background:#ecece6!important;color:#2a2b28!important}
+#login .inp{background:#f6f6f2!important;border-color:#c6c7c1!important;color:#23241f!important}
+#login .inp:focus{border-color:#2a2b28!important;box-shadow:0 0 0 3px rgba(42,43,40,.12)!important}
+#login #lgBtn{background:#2a2b28!important;border-color:#2a2b28!important;color:#f4f4f0!important;box-shadow:none!important}
+#login #lgBtn:hover{background:#3b3c37!important}
+#login a{color:#5f605b}
+</style>
+</head>
 <body><div class="l">${store ? `<div class="hd">♥ ${esc(store)} ♥</div>` : ""}${meta}${grB ? `<div class="gr">소중한 고객님</div>` : ""}<div class="nw"><span class="n fitw">${esc(nm)}<small>님</small></span></div>${tagB ? `<div class="tg"><b>${esc(tag)}</b></div>` : ""}${box}${inf && (inf.ph || inf.ad) ? `<div class="ad">${inf.nm ? `<div><b>${esc(inf.nm)}</b> ${esc(inf.ph || "")}</div>` : `<div>${esc(inf.ph || "")}</div>`}${inf.ad ? `<div>${esc(inf.ad)}</div>` : ""}</div>` : ""}${thx ? `<div class="th">${esc(thx)}</div>` : ""}<div class="f"><span>${esc(d)}${j.paid ? " · 입금✓" : ""}</span>${c.price !== false && j.total ? `<b>${won(j.total)}</b>` : `<span>${its.length > 1 ? its.length + "가지" : ""}</span>`}</div></div><script>(function(){function w(n,m){var f=parseFloat(getComputedStyle(n).fontSize),k=0;while(n.scrollWidth>n.clientWidth+1&&f>m&&k++<120){f-=.5;n.style.fontSize=f+"px"}}var n=document.querySelector(".n");n.style.maxWidth=n.parentNode.clientWidth+"px";w(n,6);
 var L=document.querySelector(".l"),q=document.querySelector.bind(document);function ov(){return L.scrollHeight>L.clientHeight+1}
 [".ad",".gr",".th",".tg"].forEach(function(s){var e=q(s);if(e&&ov()){e.remove();if(s===".tg"){var m=q(".mtg");if(m)m.style.display=""}}});

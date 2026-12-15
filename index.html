@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script data-xlsx>window.ohXLSX=function(){if(window.XLSX||window.__ohX)return;window.__ohX=1;var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onerror=function(){window.__ohX=0;s.remove()};document.head.appendChild(s)};addEventListener("load",function(){setTimeout(window.ohXLSX,30000)})</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 /* ══════════════════ 설정 (여기만 바꾸면 돼요) ══════════════════
    1) title        : 로그인 화면에 보일 업체 이름
@@ -1275,6 +1275,7 @@ const loaders = {
 const TABLES = Object.keys(loaders);
 const W = { dirty: new Set(), t: null };
 function touch(...tables) {
+  try { performance.mark("oh-t"); } catch (e) {}
   tables.forEach((t) => W.dirty.add(t)); clearTimeout(W.t);
   W.t = setTimeout(async () => { const ts = [...W.dirty]; W.dirty.clear(); try { await Promise.all(ts.map((t) => (t === "orders" ? deltaOrders() : loaders[t]()))); } catch (e) { console.error(e); } render(); }, 250);
 }
@@ -1292,6 +1293,7 @@ async function quietReload() {
   try { await deltaOrders(); render(); } catch (e) { console.warn(e); }
 }
 function applyOrderEvent(p) {
+  try { performance.mark("oh-ev"); } catch (e) {}
   if (!p || !p.eventType) { touch("orders"); return; }
   if (p.eventType === "DELETE") {
     const id = p.old && p.old.id; if (!id) { touch("orders"); return; }
@@ -1834,7 +1836,7 @@ function panelW(el) {
 }
 function invalidateHTML() { HTML_V++; }
 function setHTML(el, html) { if (!el) return false; const k = HTML_V + "\u0000" + html; if (el.__html === k) return false; el.__html = k; el.innerHTML = html; return true; }
-function renderNow() {
+function renderNow() { try { performance.mark("oh-r"); } catch (e) {}
   RENDER_PENDING = false;
   if (S.mode === "loading") return;
   $("#loading").classList.add("hide"); $("#app").classList.remove("hide");
@@ -5076,6 +5078,7 @@ async function logout() {
   location.reload();
 }
 async function boot() {
+  try { performance.mark("oh-boot"); } catch (e) {}
   if (lsGet("lo-theme", "light") === "light") document.body.classList.add("light");
   $("#lgTitle").innerHTML = `오더혜<span class="pro">PRO</span>`; $("#lgBrand").textContent = "";
   { const d = new Date(); $("#lgDate").textContent = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`; $("#lgDow").textContent = "오늘 · " + "일월화수목금토"[d.getDay()] + "요일"; }
@@ -5099,7 +5102,7 @@ async function boot() {
     finally { $("#lgBtn").disabled = false; }
   });
   sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT" && started) location.reload(); });
-  const { data } = await sb.auth.getSession();
+  const { data } = await sb.auth.getSession(); try { performance.mark("oh-sess"); } catch (e) {}
   if (data && data.session) startApp(data.session); else showLogin();
 }
 // ===== 👥 고객관리 · 🤖 AI 경영비서 (혜마켓 오더혜 PRO) =====
@@ -5870,14 +5873,22 @@ boot();
     var nav = (performance.getEntriesByType("navigation") || [])[0] || {}, start = t0 || 0, paint = m("oh-paint");
     var after = LT.filter(function (x) { return x[0] >= paint; }), sum = 0, max = 0; after.forEach(function (x) { sum += x[1]; if (x[1] > max) max = x[1]; });
     var c = navigator.connection || {}, s = function (v) { return v > 0 ? (v / 1000).toFixed(2) + "초" : "-"; };
+    var cnt = function (n) { return performance.getEntriesByName(n).filter(function (e) { return e.startTime >= paint && e.startTime < paint + 10000; }).length; };
+    var sj = performance.getEntriesByType("resource").filter(function (r) { return /supabase-js|supabase\.js/.test(r.name); })[0];
+    var top = after.slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4).map(function (x) { return "+" + ((x[0] - paint) / 1000).toFixed(1) + "초 " + (x[1] / 1000).toFixed(2); }).join(", ");
     var rows = [
       ["화면 파일 받기", s(nav.responseEnd - nav.requestStart) + (nav.transferSize ? " (" + Math.round(nav.transferSize / 1024) + "KB" + (nav.transferSize < 1000 ? ", 저장본" : "") + ")" : "")],
+      ["서버 도구(supabase.js)", sj ? s(sj.duration) + (sj.transferSize === 0 ? " (저장본)" : " (" + Math.round(sj.transferSize / 1024) + "KB 받음)") : "-"],
+      ["앱 준비(파일 읽기 끝)", s(m("oh-boot"))],
       ["로그인 화면 뜨기(열고 나서)", s(lgAt)],
+      ["로그인 기억 확인", m("oh-sess") ? s(m("oh-sess") - m("oh-boot")) : "-"],
       ["로그인 확인(서버)", t0 && m("oh-auth") ? s(m("oh-auth") - t0) : "자동 로그인"],
-      ["주문·고객 받기(서버)", s(m("oh-data") - (m("oh-auth") || start))],
+      ["주문·고객 받기(서버)", s(m("oh-data") - (m("oh-auth") || m("oh-sess") || start))],
       ["첫 화면 그리기", s(paint - m("oh-data"))],
-      ["로그인 → 화면 합계", s(paint - start)],
+      ["로그인 → 화면 합계", s(paint - start) + (t0 ? "" : " (열고 나서)")],
       ["그 뒤 10초 멈칫", after.length + "번 · 합계 " + s(sum) + " · 가장 길게 " + s(max)],
+      ["멈칫 큰 순서", top || "-"],
+      ["그 뒤 10초 다시 그리기", cnt("oh-r") + "번 · 다시 받기 " + cnt("oh-t") + "번 · 실시간 주문 " + cnt("oh-ev") + "건"],
       ["기기", (navigator.hardwareConcurrency || "?") + "코어 · " + (navigator.deviceMemory ? navigator.deviceMemory + "GB" : "?") + " · " + (c.effectiveType || "?") + (c.rtt ? " " + c.rtt + "ms" : "") + " · " + innerWidth + "px"],
       ["브라우저", (navigator.userAgent.match(/(SM-[A-Z0-9]+|iPad|iPhone|Android [0-9.]+|Windows NT [0-9.]+|Mac OS X [0-9_]+)/g) || []).join(" ") + " " + ((navigator.userAgent.match(/(Chrome|Safari|SamsungBrowser|Edg)\/[0-9]+/) || [""])[0])]
     ];

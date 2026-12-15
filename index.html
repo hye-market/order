@@ -3426,7 +3426,7 @@ const HELP = [
     ["③ 주문 가져오기", "「미니몰 주문 N건 오더혜로 안 가져옴」 옆 <b>「오더혜로 가져오기」</b>를 누르면 미니몰 주문이 <b>오늘 날짜 주문</b>으로 들어오고(입금 확인한 주문은 입금 완료로), 택배비도 한 줄로 들어와요. 손님 <b>연락처·주소는 고객 정보</b>로 옮겨져서 택배센터·라벨에 바로 쓰여요."],
     ["④ 홈에서 닉네임 주문", "미니몰 첫 화면 라이브 화면 아래 <b>「① 주문하기」</b>: 손님이 방송 댓글에 쓴 <b>닉네임</b>을 넣고 상품을 담아 → 배송지(한 번만) → 계좌 복사·입금 → <b>입금 캡처 사진</b>을 올려 제출해요. 주문 이름은 닉네임이라 오더혜로 가져오면 고객 이름이 닉네임으로 들어가요(받는 분 성함은 요청사항에 「받는 분 ○○」로). 지금 방송이 없으면 「다시보기 주문」을 켠 끝난 방송(24시간 안)으로 받아요."],
     ["⑤ 입금 캡처 확인", "미니몰 관리 <b>주문관리</b>에서 주문을 누르면 아래에 <b>「📎 손님이 올린 입금 캡처」</b> 사진이 보여요. 사진을 누르면 크게 열려요. 캡처는 셀러만 볼 수 있어요."],
-    ["④-1 상시 상품 (방송 없이)", "미니몰 관리 <b>「내 라이브」</b> 위 <b>「＋ 상시 상품」</b>을 누르면 「상시 상품 (방송 없이 판매)」 칸이 생기고 바로 그 화면으로 가요. 방송 상품과 똑같이 사진·가격·재고·옵션으로 등록하면, 방송이 없을 때도 손님이 미니몰 첫 화면 「① 주문하기」에서 닉네임을 넣고 담아 주문할 수 있어요(오른쪽에 「상시 판매」). 방송 중에는 방송 상품이 먼저 나와요. 다음부터 「＋ 상시 상품」은 같은 칸을 열어요. 주문은 주문관리·「오더혜로 가져오기」에 똑같이 들어와요."],
+    ["④-1 상시 상품 (방송 없이)", "이 쇼핑몰 창의 <b>「상시 상품 등록 (방송 없이)」</b> 버튼(또는 미니몰 관리 「내 라이브」 위 「＋ 상시 상품 등록」)을 누르면 「상시 상품 (방송 없이 판매)」 칸이 생기고 바로 그 화면으로 가요. 방송 상품과 똑같이 사진·가격·재고·옵션으로 등록하면, 방송이 없을 때도 손님이 미니몰 첫 화면 「① 주문하기」에서 닉네임을 넣고 담아 주문할 수 있어요(오른쪽에 「상시 판매」). 방송 중에는 방송 상품이 먼저 나와요. 다음부터 「＋ 상시 상품」은 같은 칸을 열어요. 주문은 주문관리·「오더혜로 가져오기」에 똑같이 들어와요."],
     ["⑤-1 무료배송 미션", "미니몰 관리 → <b>설정 → 입금·배송</b>의 <b>「무료배송 미션 안내」</b>에 문구를 적으면(예: 유튜브 구독·카카오 채널 추가 시 배송비 무료) 손님 「③ 입금 안내」 위에 미션 칸이 보여요. 설정에 넣은 유튜브·인스타·틱톡·문의(카카오 채널) 주소가 버튼으로 붙고, 「미진행 시 배송비 ○원」은 설정의 배송비로 표시돼요. 비우면 칸이 사라져요. 손님이 올린 입금 캡처는 「크게 보기」로 확대해 확인하고 제출해요."],
     ["⑥ 끝난 라이브 지우기", "미니몰 관리 <b>「내 라이브」</b>에서 끝난 방송 오른쪽 위 <b>「🗑 삭제」</b>(방송 화면 맨 아래 「이 방송 삭제」도 같아요). 주문이 없는 방송은 상품·채팅까지 완전히 지워지고, 주문이 있는 방송은 <b>목록·홈에서만 사라지고 주문은 주문관리·「오더혜로 가져오기」에 그대로</b> 남아요. 방송 중에는 먼저 「■ 방송 종료」를 눌러요."],
     ["개인정보 자동 삭제", "미니몰 서버에 남은 손님 주소는 <b>48시간 뒤 자동으로 지워져요</b>(오더혜로 가져오지 않은 주문은 7일 뒤). 전화번호는 손님이 「주문 조회」를 할 수 있게 남겨요. 그래서 주문은 <b>48시간 안에 「오더혜로 가져오기」</b>를 눌러 주세요."],
@@ -5031,7 +5031,7 @@ const MALL = (() => {
       ${err ? `<div class="cm-msg">미니몰 정보를 불러오지 못했어요: ${esc(err)}</div>` : ""}
       <div class="ml-grid">${row("🛍 쇼핑몰 주소 (항상 같은 주소)", base(), "쇼핑몰-QR")}${live ? row(`📺 방송 주소 · ${esc(live.title || "방송")} <small>${esc(SLB[live.status] || live.status || "")}</small>`, roomUrl(live), "방송-QR") : `<div class="ml-box"><div class="ml-h">📺 방송 주소</div><div class="muted">아직 만든 방송이 없어요. 「미니몰 관리」에서 방송을 만들고 상품을 올려요.</div></div>`}</div>
       <div class="ml-pull"><b>미니몰 주문 ${wait}건</b> 오더혜로 안 가져옴 <button type="button" class="btn sm primary always" data-ml="pull" ${wait ? "" : "disabled"}><span class="lbl">오더혜로 가져오기</span></button></div>
-      <div class="ml-acts"><button type="button" class="btn sm always" data-ml="studio"><span class="lbl">⚙ 미니몰 관리 (방송·상품·주문·계좌)</span></button></div>
+      <div class="ml-acts"><button type="button" class="btn sm primary always" data-ml="alw"><span class="lbl">상시 상품 등록 (방송 없이)</span></button><button type="button" class="btn sm always" data-ml="studio"><span class="lbl">⚙ 미니몰 관리 (방송·상품·주문·계좌)</span></button></div>
       <p class="muted ml-note">손님은 주소나 QR로 들어와 상품을 담고 이름·연락처·주소·입금자명을 넣어 주문해요. 「오더혜로 가져오기」를 누르면 주문이 오늘 날짜로 들어오고 <b>연락처·주소는 고객 정보</b>로 옮겨져요. 개인정보 보호를 위해 <b>미니몰 서버의 손님 주소는 48시간 뒤 자동으로 지워져요</b>(가져오지 않은 주문은 7일 뒤).</p></div>`;
     modal({ title: "🛍 쇼핑몰 · QR", okText: "닫기", cancelText: "", bodyHTML: body, onMount: (r) => {
       (r || document).querySelector(".ml").addEventListener("click", async (e) => {
@@ -5041,6 +5041,7 @@ const MALL = (() => {
         else if (b.dataset.ml === "save") saveQR(u, cap, b.dataset.f);
         else if (b.dataset.ml === "print") printQR(u, cap);
         else if (b.dataset.ml === "studio") window.open(base() + "#/studio", "_blank");
+        else if (b.dataset.ml === "alw") window.open(base() + "#/studio?alw=1", "_blank");
         else if (b.dataset.ml === "pull") { b.disabled = true; await pull(rs); b.closest(".ml-pull").querySelector("b").textContent = "미니몰 주문 0건"; }
       });
     } });

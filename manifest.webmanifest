@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "혜마켓 오더",
+  "short_name": "혜마켓 오더",
+  "description": "혜마켓 라방 주문·입금·출고 관리",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dcddd8",
+  "theme_color": "#ffffff",
+  "lang": "ko",
+  "icons": [
+    { "src": "../vendor-order-pro/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../vendor-order-pro/app/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../vendor-order-pro/app/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
